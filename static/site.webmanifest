@@ -1,7 +1,7 @@
 {
   "name": "voix",
   "short_name": "voix",
-  "description": "Documentation migration to open-source stacks you own, with no vendor lock-in.",
+  "description": "Docs-as-code migrations and AI-ready documentation. Senior work, EU rates.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#faf9f5",

@@ -5,7 +5,7 @@ description: Extract, deduplicate, rename and relocate documentation media durin
 sidebar_position: 2
 keywords:
   - documentation images migration
-  - image optimisation docs
+  - image optimization docs
   - Git LFS documentation
   - alt text audit
   - static assets Docusaurus
@@ -77,7 +77,7 @@ pull request, greppable when the UI changes, and diagnosable when one goes
 missing. Do it as a table in the media manifest, applied by a script; do not
 rename by hand.
 
-**4. Optimise.** Documentation screenshots are routinely shipped far wider than
+**4. Optimize.** Documentation screenshots are routinely shipped far wider than
 they render. Cap the width, strip metadata, and re-encode:
 
 ```bash
@@ -89,7 +89,7 @@ npx svgo --multipass --input diagram.svg --output diagram.svg
 ```
 
 The `1600x>` form only shrinks images wider than 1600 pixels, which is the
-behaviour you want for a mixed corpus. Check the result at full size before
+behavior you want for a mixed corpus. Check the result at full size before
 committing the whole batch: text inside screenshots is the first thing to go
 illegible.
 
@@ -133,7 +133,7 @@ policy, because they are the files that make a repository unpleasant to clone.
 | --- | --- |
 | Small samples under about 100 KB | Commit normally, colocated |
 | Large binaries, repeatedly updated | Git LFS, or host outside the repository and link |
-| Generated artefacts (installers, builds) | Never in the docs repository; link to the release |
+| Generated artifacts (installers, builds) | Never in the docs repository; link to the release |
 | Documents that should be pages | Convert them; a PDF is not documentation, it is a page in a costume |
 
 The last row deserves a real decision during the inventory. Every PDF in a
@@ -167,3 +167,10 @@ Media paths are also URLs, and moving them breaks the ones customers linked to
 directly. Fold image paths into the [redirect map](./redirect-mapping.md) if any
 of them are hot-linked, then verify everything together in
 [QA and link checking](./qa-and-link-checking.md).
+
+## Related guides
+
+- [Confluence to Docusaurus migration guide](/blog/confluence-to-docusaurus-migration-guide)
+  — including what happens to Confluence attachments and embedded images.
+- [Confluence to Docusaurus migration service](/services/confluence-to-docusaurus)
+  — media extraction, renaming and alt text as part of a fixed-price migration.

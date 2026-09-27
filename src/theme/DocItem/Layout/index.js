@@ -13,6 +13,7 @@ import Layout from '@theme-original/DocItem/Layout';
 import Head from '@docusaurus/Head';
 import {useDoc} from '@docusaurus/plugin-content-docs/client';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import {ORGANIZATION_REF, WEBSITE_ID} from '@site/src/site.mjs';
 
 export default function DocItemLayout(props) {
   const {metadata, frontMatter} = useDoc();
@@ -30,10 +31,10 @@ export default function DocItemLayout(props) {
     description: metadata.description,
     url: canonical,
     mainEntityOfPage: {'@type': 'WebPage', '@id': canonical},
-    inLanguage: 'en',
-    isPartOf: {'@id': `${url}/#website`},
-    publisher: {'@id': `${url}/#organization`},
-    author: {'@id': `${url}/#organization`},
+    inLanguage: 'en-US',
+    isPartOf: {'@id': WEBSITE_ID},
+    publisher: ORGANIZATION_REF,
+    author: ORGANIZATION_REF,
     ...(frontMatter.keywords?.length
       ? {keywords: frontMatter.keywords.join(', ')}
       : {}),

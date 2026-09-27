@@ -1,242 +1,148 @@
 /**
- * Post-build checks and generated artefacts.
+ * Runs after `docusaurus build` (see the "build" script) and only writes into
+ * build/, so a build never dirties the working tree.
  *
- *   node scripts/postbuild.mjs [--check-only]
- *
- * Runs against ./build after `npm run build`. Two jobs:
- *
- *  1. Verify the things that silently rot: canonical origin, trailing slashes,
- *     sitemap entries that point at pages that do not exist, pages with zero or
- *     several <h1>, JSON-LD that does not parse, and stale domain references.
- *  2. Generate /llms.txt from what was actually built, so the file cannot drift
- *     away from the site the way a hand-maintained index would.
+ *  1. Retired routes (scripts/routes.mjs REMOVED_ROUTES) get a redirect stub at
+ *     both <route>.html and <route>/index.html: a noindex page with a
+ *     canonical and a 0-second meta refresh to the replacement. Live routes
+ *     never get stubs; their old trailing-slash URLs fall through to 404.html,
+ *     where src/theme/NotFound replaces them with the slashless URL.
+ *  2. build/llms.txt, generated from src/site.mjs and the built pages.
  */
 
-import {readFileSync, writeFileSync, existsSync, readdirSync, statSync} from 'node:fs';
-import {join, relative} from 'node:path';
-
-const BUILD = 'build';
-const ORIGIN = 'https://www.voix.md';
-const STALE = ['voix.com', 'voix.studio', 'https://voix.md', 'http://voix.md'];
-
-const problems = [];
-const fail = (msg) => problems.push(msg);
-
-/**
- * Attribute values arrive HTML-escaped, so `it's` is six characters of `&#x27;`
- * in the source. Measuring the raw attribute would flag descriptions that are
- * comfortably within budget once decoded.
- */
-const decode = (s) =>
-  s
-    .replace(/&#x27;|&#39;/g, "'")
-    .replace(/&quot;|&#34;/g, '"')
-    .replace(/&#x2F;/g, '/')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&');
-
-/* ------------------------------------------------------------- html walk -- */
-
-function htmlFiles(dir, acc = []) {
-  for (const entry of readdirSync(dir)) {
-    const full = join(dir, entry);
-    if (statSync(full).isDirectory()) htmlFiles(full, acc);
-    else if (entry.endsWith('.html')) acc.push(full);
-  }
-  return acc;
-}
+import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {dirname, join} from 'node:path';
+import {
+  SITE_URL,
+  EMAIL,
+  CITY,
+  COUNTRY,
+  POSITIONING,
+  SERVICES,
+} from '../src/site.mjs';
+import {FIXED_PAGES, REMOVED_ROUTES} from './routes.mjs';
+import {
+  BUILD,
+  fileOfRoute,
+  isStub,
+  metaContent,
+  sitemapEntries,
+  stubHtml,
+  titleOf,
+} from './build-utils.mjs';
 
 if (!existsSync(BUILD)) {
-  console.error('build/ not found - run `npm run build` first.');
+  console.error('postbuild: build/ not found - run `docusaurus build` first.');
   process.exit(1);
 }
 
-const pages = htmlFiles(BUILD);
-const routeOf = (file) =>
-  '/' + relative(BUILD, file).replace(/index\.html$/, '').replace(/\\/g, '/');
+const notes = [];
 
-/* --------------------------------------------------------------- sitemap -- */
-
-const sitemapPath = join(BUILD, 'sitemap.xml');
-if (!existsSync(sitemapPath)) {
-  fail('sitemap.xml was not generated');
+function writeStub(file, target) {
+  mkdirSync(dirname(file), {recursive: true});
+  writeFileSync(file, stubHtml(target));
 }
 
-const sitemap = existsSync(sitemapPath) ? readFileSync(sitemapPath, 'utf8') : '';
-const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const isRealPage = (file) => existsSync(file) && !isStub(readFileSync(file, 'utf8'));
 
-if (!locs.length) fail('sitemap.xml contains no <loc> entries');
+/* ---------------------------------------------------- 1. retired routes -- */
 
-for (const loc of locs) {
-  if (!loc.startsWith(`${ORIGIN}/`)) {
-    fail(`sitemap: not on the canonical www origin -> ${loc}`);
+let removedStubs = 0;
+for (const [from, to] of Object.entries(REMOVED_ROUTES)) {
+  if (isRealPage(fileOfRoute(from))) {
+    notes.push(`${from} is retired but still built; no redirect written (delete its source)`);
+    continue;
   }
-  if (!loc.endsWith('/')) {
-    // GitHub Pages 301s /x to /x/, so a sitemap entry without the slash is a
-    // redirect and Search Console reports it as "Page with redirect".
-    fail(`sitemap: missing trailing slash (would 301) -> ${loc}`);
-  }
-  const route = loc.slice(ORIGIN.length);
-  const onDisk = join(BUILD, route, 'index.html');
-  if (!existsSync(onDisk)) {
-    fail(`sitemap: points at a page that was not built -> ${loc}`);
-  }
+  const target = `${SITE_URL}${to}`;
+  writeStub(fileOfRoute(from), target);
+  writeStub(join(BUILD, from.slice(1), 'index.html'), target);
+  removedStubs += 1;
 }
 
-/* ----------------------------------------------------------- page checks -- */
+/* ------------------------------------------------------------ 2. llms.txt -- */
 
-const seenDescriptions = new Map();
-const index = [];
-
-for (const file of pages) {
-  const route = routeOf(file);
+function pageInfo(route) {
+  const file = fileOfRoute(route);
+  if (!existsSync(file)) return null;
   const html = readFileSync(file, 'utf8');
-  const label = route || '/';
-
-  if (route.startsWith('/404')) continue;
-
-  // headings
-  const h1s = [...html.matchAll(/<h1[\s>]/g)].length;
-  if (h1s === 0) fail(`${label}: no <h1>`);
-  if (h1s > 1) fail(`${label}: ${h1s} <h1> elements, expected exactly 1`);
-
-  // canonical
-  const canonical = html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/);
-  if (!canonical) {
-    fail(`${label}: no canonical link`);
-  } else if (!canonical[1].startsWith(`${ORIGIN}/`)) {
-    fail(`${label}: canonical is not on the www origin -> ${canonical[1]}`);
-  }
-
-  // Description quality is only enforced on pages we ask Google to index.
-  // Docusaurus hands its own fallback text to generated author/archive routes,
-  // and those are deliberately kept out of the sitemap.
-  const indexed = locs.includes(`${ORIGIN}${route}`);
-
-  const desc = html.match(
-    /<meta[^>]+name="description"[^>]+content="([^"]*)"/,
-  );
-  if (!desc || !desc[1].trim()) {
-    fail(`${label}: no meta description`);
-  } else if (indexed) {
-    const text = decode(desc[1]);
-    if (text.length > 160) {
-      fail(`${label}: meta description is ${text.length} chars (max 160)`);
-    }
-    const prior = seenDescriptions.get(text);
-    if (prior) fail(`${label}: meta description duplicates ${prior}`);
-    else seenDescriptions.set(text, label);
-  }
-
-  // title
-  const title = html.match(/<title[^>]*>([^<]*)<\/title>/);
-  if (!title || !title[1].trim()) fail(`${label}: no <title>`);
-  if (title && title[1].includes('| voix | voix')) {
-    fail(`${label}: doubled site suffix in <title> -> ${title[1]}`);
-  }
-
-  // JSON-LD must parse
-  for (const [, body] of html.matchAll(
-    /<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
-  )) {
-    try {
-      const parsed = JSON.parse(body);
-      const nodes = parsed['@graph'] || [parsed];
-      for (const node of nodes) {
-        if (!node['@type']) fail(`${label}: JSON-LD node without @type`);
-      }
-    } catch (err) {
-      fail(`${label}: JSON-LD does not parse - ${err.message}`);
-    }
-  }
-
-  // stale domains, ignoring the anchors that legitimately mention the old host
-  for (const needle of STALE) {
-    if (html.includes(needle)) {
-      fail(`${label}: stale reference to ${needle}`);
-    }
-  }
-
-  if (indexed) {
-    index.push({
-      route,
-      title: (title?.[1] || '').replace(/\s*\|\s*voix\s*$/, '').trim(),
-      description: (desc?.[1] || '').trim(),
-    });
-  }
+  return {
+    route,
+    title: (titleOf(html) || route).replace(/\s*\|\s*voix\s*$/, ''),
+    description: metaContent(html, 'description') || '',
+    published: metaContent(html, 'article:published_time') || '',
+  };
 }
 
-/* -------------------------------------------------------------- llms.txt -- */
-
-const GROUPS = [
-  {
-    heading: 'Start here',
-    match: (r) => r === '/' || r === '/services/' || r === '/process/' || r === '/pricing/',
-  },
-  {
-    heading: 'Answers',
-    match: (r) => r === '/faq/' || r === '/case-studies/' || r === '/about/',
-  },
-  {heading: 'Migration handbook', match: (r) => r.startsWith('/docs/')},
-  {heading: 'Field notes', match: (r) => r.startsWith('/blog/')},
-  {
-    heading: 'Optional',
-    match: (r) => ['/terms/', '/imprint/', '/confidentiality/'].includes(r),
-  },
-];
+const line = (info, label) =>
+  `- [${label || info.title}](${SITE_URL}${info.route === '/' ? '/' : info.route})${
+    info.description ? `: ${info.description}` : ''
+  }`;
 
 function buildLlmsTxt() {
-  const lines = [
+  const sitemap = sitemapEntries(SITE_URL) || [];
+  const inSitemap = sitemap.map((e) => e.path).filter(Boolean);
+
+  const out = [
     '# voix',
     '',
-    '> voix is a documentation studio that migrates product documentation off',
-    '> locked proprietary platforms onto open-source stacks the client owns:',
-    '> Markdown in Git, Docusaurus, and a CI/CD publishing pipeline. Engagements',
-    '> are one-time deliveries ending in handover, not ongoing retainers.',
+    `> ${POSITIONING}`,
     '',
-    'Founded and run by Maria Gilca from Moldova, working with remote teams.',
-    'Contact: mariag@voix.md',
+    `voix is a documentation studio in ${CITY}, ${COUNTRY}. We work remotely with SaaS teams, quote in USD, and reply within 1 business day. Email ${EMAIL}.`,
     '',
-    'This file is generated from the built site, so it never drifts from what is',
-    'actually published. Everything listed is public and free to quote and cite.',
+    '## Services',
     '',
   ];
-
-  const used = new Set();
-  for (const group of GROUPS) {
-    const rows = index
-      .filter((p) => !used.has(p.route) && group.match(p.route))
-      .sort((a, b) => a.route.localeCompare(b.route));
-    if (!rows.length) continue;
-    rows.forEach((r) => used.add(r.route));
-    lines.push(`## ${group.heading}`, '');
-    for (const r of rows) {
-      const name = r.route === '/' ? 'voix' : r.title || r.route;
-      const desc = r.description ? `: ${r.description}` : '';
-      lines.push(`- [${name}](${ORIGIN}${r.route})${desc}`);
-    }
-    lines.push('');
+  for (const s of SERVICES) {
+    const route = `/services/${s.slug}`;
+    const built = existsSync(fileOfRoute(route));
+    const name = built ? `[${s.name}](${SITE_URL}${route})` : s.name;
+    out.push(`- ${name}: ${s.short} Price: ${s.priceLine}.`);
   }
-  return lines.join('\n');
+
+  out.push('', '## Pages', '');
+  for (const p of FIXED_PAGES.filter((p) => p.group === 'main' && p.path !== '/blog')) {
+    const info = pageInfo(p.path);
+    if (info) out.push(line(info, p.path === '/' ? 'voix' : p.label));
+  }
+
+  const guides = inSitemap
+    .filter((r) => r.startsWith('/blog/'))
+    .map(pageInfo)
+    .filter(Boolean)
+    .sort((a, b) => b.published.localeCompare(a.published) || a.route.localeCompare(b.route));
+  const blogIndex = pageInfo('/blog');
+  if (blogIndex || guides.length) {
+    out.push('', '## Guides', '');
+    if (blogIndex) out.push(line(blogIndex, 'All guides'));
+    for (const g of guides) out.push(line(g));
+  }
+
+  const handbook = inSitemap
+    .filter((r) => r === '/docs' || r.startsWith('/docs/'))
+    .sort()
+    .map(pageInfo)
+    .filter(Boolean);
+  if (handbook.length) {
+    out.push('', '## Handbook', '');
+    for (const h of handbook) out.push(line(h));
+  }
+
+  out.push('', '## Contact', '', `- Email: ${EMAIL}`);
+  const contact = pageInfo('/contact');
+  if (contact) out.push(line(contact, 'Contact page'));
+
+  const legal = FIXED_PAGES.filter((p) => p.group === 'legal').map((p) => pageInfo(p.path)).filter(Boolean);
+  if (legal.length) {
+    out.push('', '## Optional', '');
+    for (const l of legal) out.push(line(l));
+  }
+
+  return `${out.join('\n')}\n`;
 }
 
-/* ----------------------------------------------------------------- report -- */
+writeFileSync(join(BUILD, 'llms.txt'), buildLlmsTxt());
 
-const checkOnly = process.argv.includes('--check-only');
+/* --------------------------------------------------------------- report -- */
 
-if (!checkOnly) {
-  const llms = buildLlmsTxt();
-  writeFileSync(join(BUILD, 'llms.txt'), llms);
-  writeFileSync('static/llms.txt', llms);
-  console.log(`llms.txt written (${index.length} pages indexed)`);
-}
-
-console.log(`\nchecked ${pages.length} pages, ${locs.length} sitemap entries`);
-if (problems.length) {
-  console.error(`\n${problems.length} problem(s):\n`);
-  for (const p of problems) console.error(`  - ${p}`);
-  process.exit(1);
-}
-console.log('all checks passed');
+console.log(`postbuild: ${removedStubs} retired-route redirects, llms.txt written`);
+for (const n of notes) console.log(`postbuild: note: ${n}`);

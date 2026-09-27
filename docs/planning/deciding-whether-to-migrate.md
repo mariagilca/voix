@@ -39,7 +39,7 @@ migration pays for itself:
 4. **Publishing is manual and therefore late.** Release notes go out the day
    after release because a person has to click publish.
 5. **Cost scales with editors, not with value.** Per-seat pricing makes the
-   correct behaviour — more contributors — the expensive one.
+   correct behavior — more contributors — the expensive one.
 
 Two signals that look decisive and usually are not: search quality, and
 appearance. Bad search is more often bad information architecture than a bad
@@ -55,7 +55,7 @@ estimate the rows you can measure.
 
 | Cost line | How to measure it |
 | --- | --- |
-| Licence and seats | Current annual invoice, plus the vendor's published uplift, plus seats you would add if seats were free |
+| License and seats | Current annual invoice, plus the vendor's published uplift, plus seats you would add if seats were free |
 | Editor time lost to the tool | Ask three authors to time one typical page edit end to end |
 | Engineer time not contributed | Count code PRs that shipped with no docs change and should not have |
 | Late or missing release notes | Count releases in the last two quarters with no docs update within a week |
@@ -64,8 +64,8 @@ estimate the rows you can measure.
 
 The last row is the one that changes decisions. Migration cost is roughly
 linear in page count and content complexity. If the documentation set is
-growing 30% a year, waiting a year makes the same project meaningfully larger
-while delivering nothing in the meantime.
+growing, waiting a year makes the same project larger by everything added in
+that year, while delivering nothing in the meantime.
 
 ## What makes a migration go badly?
 

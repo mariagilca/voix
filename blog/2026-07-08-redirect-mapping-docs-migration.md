@@ -1,7 +1,7 @@
 ---
 slug: redirect-mapping-docs-migration
-title: Redirect mapping is the part of a docs migration that breaks
-authors: [maria]
+title: Redirect mapping is where docs migrations break
+authors: [voix]
 tags: [docs-migration, redirects, information-architecture]
 description: Why URL continuity decides whether a docs migration hurts, how to build a redirect map from real traffic sources, and how to test it before cutover.
 keywords:
@@ -11,6 +11,7 @@ keywords:
   - url continuity
   - documentation migration seo
   - broken links after migration
+image: /img/og-default.png
 ---
 
 Content conversion is the visible part of a migration and the part that rarely
@@ -72,7 +73,7 @@ exports, then deduplicate:
 6. A grep of the product source and the helpdesk macros for the docs domain —
    catches the links you are contractually stuck with.
 
-Then normalise before you map anything: decide on trailing slash, lowercase
+Then normalize before you map anything: decide on trailing slash, lowercase
 paths if the old platform was case-insensitive, and strip tracking query
 strings. Do this once, in a script, so the same rules apply to the map and to
 the test suite.
@@ -98,7 +99,7 @@ the site root — a root redirect is the map's way of saying nobody decided.
 
 ## Keep the map in the repository
 
-The map is a reviewable artefact, not a console UI. A CSV in the docs repo,
+The map is a reviewable artifact, not a console UI. A CSV in the docs repo,
 changed through pull requests, means the redirect list is diffable and the
 reason for each row survives the person who wrote it.
 
@@ -150,7 +151,7 @@ traffic behind a real 301 at the edge.
 ## Test the map before cutover, then keep testing it
 
 A redirect map that nobody executed is a hypothesis. Run it against staging, and
-keep the same script in CI so a later reorganisation cannot quietly break it:
+keep the same script in CI so a later reorganization cannot quietly break it:
 
 ```bash
 #!/usr/bin/env bash
@@ -184,7 +185,7 @@ the week the content moved.
 ## Cutover checklist
 
 - [ ] Source list is the union of sitemap, analytics, logs, Search Console, a
-      crawl and a source grep, deduplicated and normalised
+      crawl and a source grep, deduplicated and normalized
 - [ ] Every source URL has a row with a target and a reason
 - [ ] Zero chains, zero rows pointing at the site root
 - [ ] The map lives in the repo and changes through review
@@ -205,8 +206,15 @@ uncomfortable, add hit counting at the edge and review annually — retire only
 rows with no requests in a full year, and never retire a row that a released
 client hardcodes.
 
-The [migration handbook](/docs/) covers where the map fits in the cutover
-sequence, and the [content audit post](/blog/documentation-content-audit/)
-covers the inventory it is generated from. If you want redirects, link checks
-and QA handled as part of the move rather than bolted on at the end, that scope
-is described on the [services page](/services/).
+The handbook page on [redirect mapping](/docs/migration/redirect-mapping) covers
+where the map fits in the cutover sequence, and the
+[content audit post](/blog/documentation-content-audit) covers the inventory it
+is generated from. If the old site is a Zendesk help center, the
+[Zendesk to Docusaurus guide](/blog/zendesk-to-docusaurus-without-losing-seo)
+covers the article-ID patterns and Zendesk's own redirect rules.
+
+If you want redirects, link checks and QA handled as part of the move rather
+than bolted on at the end, they are part of every
+[documentation migration](/services/documentation-migration) we run, with a
+30-day fix window after delivery. Send us your current docs URL through the
+[contact page](/contact). We reply within 1 business day.

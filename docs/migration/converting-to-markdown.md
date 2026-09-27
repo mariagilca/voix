@@ -21,7 +21,7 @@ the next run, and you will do the next run.
 
 ## What is the fastest reliable way to convert HTML to Markdown?
 
-Run pandoc over the exported HTML with GitHub-flavoured Markdown as the target,
+Run pandoc over the exported HTML with GitHub-flavored Markdown as the target,
 then apply your own post-processing passes for the things pandoc cannot know
 about. Pandoc handles the structural translation correctly and predictably;
 everything platform-specific is your job.
@@ -80,14 +80,14 @@ independently re-runnable:
    3 that is a directive:
 
    ```markdown
-   :::warning Rotating a key invalidates the old one
+   :::warning[Rotating a key invalidates the old one]
 
    Requests using the previous key start failing immediately.
 
    :::
    ```
 
-4. **Normalise links.** Absolute vendor URLs pointing at other documentation
+4. **Normalize links.** Absolute vendor URLs pointing at other documentation
    pages become relative Markdown links; everything else stays absolute. This
    pass produces the raw material for the
    [redirect map](./redirect-mapping.md), so log every rewrite.
@@ -188,3 +188,10 @@ Each of these should return nothing at the end of the run. Track the counts
 across runs; a pipeline is finished when all four have been zero for two
 consecutive full-corpus runs. Then, and only then, start
 [QA and link checking](./qa-and-link-checking.md) with human reviewers.
+
+## Related guides
+
+- [Confluence to Docusaurus migration guide](/blog/confluence-to-docusaurus-migration-guide)
+  — this conversion pipeline applied to a Confluence export end to end.
+- [Confluence to Docusaurus migration service](/services/confluence-to-docusaurus)
+  — the same work, done for you as a fixed-price project.

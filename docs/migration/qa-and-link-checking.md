@@ -54,7 +54,7 @@ onBrokenMarkdownLinks: 'throw',
 ```
 
 Set all three to `throw` on the first day of the migration, not the last. The
-default warning behaviour produces a scroll of messages nobody reads, and by
+default warning behavior produces a scroll of messages nobody reads, and by
 the time you tighten it there are hundreds. Failing from the start means you
 never accumulate more than one broken link at a time.
 
@@ -131,7 +131,7 @@ You cannot read four hundred pages twice. Sample deliberately instead:
   the reader impact.
 - **Everything with disposition `rewrite`**, because those pages changed
   substantively and the change needs a second pair of eyes.
-- **Ten per cent of `keep` pages, chosen randomly.** If the defect rate in the
+- **Ten percent of `keep` pages, chosen randomly.** If the defect rate in the
   sample is above roughly one page in ten, the conversion pipeline has a
   systematic problem — go fix the pipeline and re-sample rather than
   hand-patching.
@@ -162,3 +162,10 @@ collecting reader-reported problems. Then hand the whole apparatus to whoever
 owns it going forward, with the checks wired into
 [CI/CD publishing](../operations/ci-cd-publishing.md) so they keep running long
 after anyone remembers why.
+
+## Related guides
+
+- [Common WCAG issues on Docusaurus sites](/blog/docusaurus-accessibility-wcag-issues)
+  — the accessibility checks to add to the same QA pass.
+- [Documentation accessibility audit](/services/docs-accessibility-audit) — a
+  WCAG 2.2 AA review of a docs site, with fixes.

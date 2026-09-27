@@ -1,0 +1,95 @@
+---
+title: Turn support tickets into a knowledge base and FAQ
+description: We mine resolved Zendesk or Zoho Desk tickets for the questions customers really ask and turn them into deflection articles and structured Q&A.
+keywords:
+  - support ticket mining
+  - support tickets to knowledge base
+  - ticket deflection articles
+  - knowledge base from support tickets
+  - Zendesk ticket analysis
+  - Zoho Desk knowledge base
+  - FAQ from support tickets
+hide_table_of_contents: true
+wrapperClassName: servicePage
+---
+
+import ServicePage, {PriceRow} from '@site/src/components/ServicePage';
+
+<ServicePage
+  slug="support-ticket-knowledge-base"
+  title="Support tickets into a knowledge base"
+  faq={[
+    {
+      q: "How many tickets do you need to start?",
+      a: "Enough to show patterns. A single batch of recent, resolved tickets usually shows the main ones. Older tickets help only if the product has not changed much since, so we normally start with the newest and work backward if the backlog is worth it.",
+    },
+    {
+      q: "Do you use AI to read the tickets?",
+      a: "For sorting and first-pass grouping, yes, and only with tools and settings that do not train third-party models on your data. The clustering decisions, the gap analysis and every article are our own work. If your policy rules out AI tooling on customer data, we work without it.",
+    },
+    {
+      q: "What about personal data inside the tickets?",
+      a: "Ideally the export leaves it out. We send a short field guide so you can drop names, email addresses and attachments before exporting, and the articles never quote customers or copy their details.",
+    },
+    {
+      q: "Can the Q&A pairs feed our support bot?",
+      a: "Yes. Each pair comes in a structured format with the product area, the question as customers phrase it and a self-contained answer. If the bot needs deeper restructuring of the whole knowledge base, that is the AI-ready documentation service.",
+    },
+    {
+      q: "Which helpdesks do you work with?",
+      a: "Zendesk and Zoho Desk most often, but any helpdesk that can export tickets with their conversation text works, whether as CSV, JSON or through an API.",
+    },
+  ]}
+  related={[
+    {to: '/blog/support-tickets-to-knowledge-base-method', label: 'Guide: turning support tickets into a knowledge base'},
+    {to: '/docs/architecture/content-types-and-templates', label: 'Handbook: content types and templates'},
+    {to: '/blog/documentation-content-audit', label: 'Guide: what a documentation content audit actually finds'},
+    {to: '/services/ai-ready-documentation', label: 'Service: AI-ready documentation'},
+    {to: '/services/zendesk-to-docusaurus', label: 'Service: Zendesk to Docusaurus migration'},
+  ]}>
+
+This is for SaaS support teams sitting on a backlog of resolved tickets that nobody has turned into documentation. Every ticket an agent answers by hand is a question the help center failed to answer first. We read those tickets in bulk, group them by the question behind them, and write the articles and structured Q&A that let customers, and your support bot, get the answer without opening a ticket.
+
+## Who it's for
+
+- **Heads of support** watching the same questions arrive every week, answered by agents who copy and paste from old replies.
+- **Support operations leads** preparing a help center relaunch or an AI assistant, who need content grounded in real customer language rather than guesses from the product team.
+- **Docs leads** who suspect the knowledge base explains what the product team wanted to explain, not what customers actually get stuck on.
+- **Early-stage leadership teams** where the people building the product still answer support, and every repeated ticket is time taken away from building.
+
+It works best on a backlog where agents wrote real answers. If most tickets close with a macro and no explanation, the mining still finds the questions, but the answers need more input from your team, and we tell you that after the first batch.
+
+## What you get
+
+The output is written for customers, not a slide deck about tickets. For each batch you receive:
+
+- A question map: tickets clustered by the underlying question, with the phrasing customers actually use and the product area each cluster belongs to.
+- A gap list that compares the map against your existing help center: questions with no article, articles that exist but do not answer the question, and articles that contradict what agents tell customers.
+- New deflection articles for the uncovered questions, written from the resolutions that worked, with clear steps, notes on where screenshots belong, and titles in the customer's own words.
+- Rewrites of existing articles that the tickets show are failing readers.
+- Structured Q&A pairs in a clean format, ready for an FAQ page, FAQ markup, or the knowledge source behind a support bot.
+- Suggested macro updates for your agents, so their replies link to the new articles instead of retyping them.
+
+Every article is traceable to the cluster it came from, so your team can see which tickets justified it and check the answer against real cases before publishing.
+
+## How it runs
+
+1. **Export.** You export resolved tickets from Zendesk, Zoho Desk or another helpdesk, as CSV, JSON or through the API. We send a short guide on which fields to include and which to strip before sharing.
+2. **Clean and cluster.** We remove noise such as auto-replies, spam and one-off billing requests, then read and group the rest by the question behind them. Tooling helps with the sorting; the reading and the judgment are ours.
+3. **Gap analysis.** We compare the clusters with your current articles and send the gap list with a proposed writing order, starting with the questions that come in most often.
+4. **Writing and review.** We write the articles and Q&A pairs in your help center's voice and format. Your support lead reviews them for accuracy before anything is published. Articles arrive as drafts in your help center, or as pull requests if your docs live in Git, so publishing stays in your hands.
+5. **30-day fix window.** For 30 days after delivery, we correct anything your team finds inaccurate or unclear, at no charge.
+
+Customer data stays under your control. We work only from the export you choose to send, sign your NDA if you have one, and delete the raw export when the project closes, as the [confidentiality policy](/confidentiality) describes.
+
+## Pricing
+
+<PriceRow />
+
+Each batch of 500 resolved tickets is priced from $1,800. That covers cleaning, clustering, the gap analysis and the articles and Q&A pairs the batch justifies. We agree the number of batches before we start, and you can stop after any of them. The quote lists what each batch includes and what we need from your team, so there are no surprises halfway through.
+
+What moves the price: long, multi-threaded tickets rather than short ones; tickets written in several languages; a product with many distinct areas, which produces more clusters and more articles; and whether the articles go into an existing help center or into a new structure that we also have to design. Most teams start with one batch of their most recent tickets, which shows quickly whether the rest of the backlog is worth mining.
+
+Prices are in US dollars; the euro figures are approximate conversions for reference. If your help center is also moving platforms, the mining can run alongside a [Zendesk to Docusaurus migration](/services/zendesk-to-docusaurus), so the new site launches with the missing articles already in place.
+
+</ServicePage>

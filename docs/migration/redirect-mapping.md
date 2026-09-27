@@ -16,7 +16,7 @@ keywords:
 Every URL you have ever published is a promise. Support macros, in-product help
 buttons, forum answers, customer runbooks and the search index all hold copies
 of your old paths, and none of them will be updated when you launch. The
-redirect map is the artefact that keeps those promises, and it is the one part
+redirect map is the artifact that keeps those promises, and it is the one part
 of a migration whose failure is visible to customers on the first day.
 
 Treat it as an acceptance criterion with a number attached: zero URLs from the
@@ -177,3 +177,10 @@ Finally, monitor 404s in production from day one and treat each distinct path
 with more than a handful of hits as a bug with a fix, which is a new row in the
 map. Expect a tail of URLs you never knew existed; that is not a planning
 failure, it is what the tail is.
+
+## Related guides
+
+- [Moving from Zendesk to Docusaurus without losing SEO](/blog/zendesk-to-docusaurus-without-losing-seo)
+  — redirect mapping for help-center URLs you do not control.
+- [Zendesk to Docusaurus migration service](/services/zendesk-to-docusaurus)
+  — a migration with the redirect map and its verification included.

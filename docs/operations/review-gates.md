@@ -22,7 +22,7 @@ justify each one.
 ## Which documentation checks should block a merge?
 
 Block on anything objectively wrong and cheap to verify; warn on anything
-stylistic; leave anything requiring judgement to a human reviewer. The test for
+stylistic; leave anything requiring judgment to a human reviewer. The test for
 "objectively wrong" is whether two reasonable people would agree without
 discussion — a broken link, yes; a passive sentence, no.
 
@@ -34,7 +34,7 @@ discussion — a broken link, yes; a passive sentence, no.
 | Two h1 elements or a skipped heading level | Block | Breaks accessibility and the table of contents |
 | Banned terminology | Block | Objective once the vocabulary is agreed |
 | Spelling against a project dictionary | Block | Objective, with an easy escape via the dictionary |
-| Style suggestions (voice, length, hedging) | Warn | Judgement; useful as a prompt, hostile as a gate |
+| Style suggestions (voice, length, hedging) | Warn | Judgment; useful as a prompt, hostile as a gate |
 | External link availability | Warn, nightly | Fails for reasons unrelated to the change |
 | Technical accuracy | Human | Not checkable by a machine, ever |
 | Structure and content type fit | Human | Requires knowing what the page is for |
@@ -127,7 +127,7 @@ on a page whose steps are wrong.
    defect is two pages that disagree.
 5. **Does it need a redirect?** Any moved or renamed page does.
 6. **Is anything now stale because of this change?** Screenshots, release
-   notes, the page that used to describe the old behaviour.
+   notes, the page that used to describe the old behavior.
 
 Reviewers should be explicit about which of these they checked. "Approved,
 verified steps 1-4 on 4.2" is a useful review; a bare approval on a technical
@@ -152,3 +152,10 @@ merge, and the share of pull requests that stall for more than a week. If
 either is climbing, the review process is the problem, whatever the quality
 numbers say. That measurement belongs to whoever owns the docs, which is the
 subject of [ownership and governance](./ownership-and-governance.md).
+
+## Related guides
+
+- [A SaaS release notes template with a review gate](/blog/saas-release-notes-template-review-gate)
+  — these gates applied to release notes, where lateness is the usual defect.
+- [Release notes and release ops](/services/release-notes) — a monthly retainer
+  that runs the review gate for you.

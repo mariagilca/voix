@@ -15,12 +15,12 @@ keywords:
 
 A content inventory is a row per page with enough attributes attached that you
 can decide, in bulk, what happens to it. It is the single highest-leverage
-artefact in a migration: it converts "the docs are a mess" into "412 pages, 118
-of which had fewer than ten views last year", and it is what makes scoping,
-sequencing and redirect mapping possible instead of guesswork.
+artifact in a migration, because it converts "the docs are a mess" into a count.
+As a hypothetical worked example, "412 pages, 118 of which had fewer than ten
+views last year" is a sentence you can plan against. Counts like that make
+scoping, sequencing and redirect mapping possible instead of guesswork.
 
-Budget one to three days for a set under a thousand pages. Do it before you
-choose a navigation model, not after.
+Do it before you choose a navigation model, not after.
 
 ## What is a content inventory and what goes in it?
 
@@ -107,15 +107,16 @@ Score, then decide. A workable first pass:
   parent.
 
 Run the pass with the person who owns the product area, not alone, and do it in
-one sitting per area with a timebox. Judgement improves after about thirty
-pages and then plateaus.
+one sitting per area with a timebox. Decisions get faster over the first batch
+of pages and then level off.
 
 ## How long does a content inventory take?
 
-Plan on roughly one working day per two hundred pages for the crawl, join and
-first-pass disposition, plus a review session per product area. The crawl and
-join are minutes of compute; the disposition column is where all the time goes
-because it needs someone who knows whether the content is still true.
+It takes as long as the disposition column takes. The crawl and join are
+minutes of compute; the disposition column is where all the time goes, because
+it needs someone who knows whether the content is still true, plus a review
+session per product area. Time the disposition pass on your first area and
+extrapolate from your own rate rather than from anyone else's.
 
 Two ways to compress it: type-check in bulk before you read individual pages
 (sorting by title pattern catches most content types), and let word count carry
@@ -123,7 +124,7 @@ the effort estimate instead of reading every page to judge.
 
 ## What the inventory unlocks
 
-Three downstream artefacts come straight out of these columns and cannot be
+Three downstream artifacts come straight out of these columns and cannot be
 built without them: the effort estimate in
 [scoping and sequencing](./scoping-and-sequencing.md), the content-type counts
 that drive [templates](../architecture/content-types-and-templates.md), and the
@@ -131,5 +132,13 @@ that drive [templates](../architecture/content-types-and-templates.md), and the
 [redirect map](../migration/redirect-mapping.md).
 
 Keep the CSV updated during the migration itself. Add a `status` column, move
-rows through it, and you have a burndown that a sceptical stakeholder can read
+rows through it, and you have a burndown that a skeptical stakeholder can read
 without a status meeting.
+
+## Related guides
+
+- [Documentation migration checklist](/blog/documentation-migration-checklist)
+  — where the inventory sits in the full sequence of migration work.
+- [Turning support tickets into a knowledge base](/blog/support-tickets-to-knowledge-base-method)
+  — the same row-per-item method applied to a support queue instead of a page
+  tree.

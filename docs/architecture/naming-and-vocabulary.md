@@ -38,7 +38,7 @@ and is short enough to paste into a support reply without wrapping. Concretely:
 - **Three segments after the base path, maximum.** Deeper paths are almost
   always the navigation tree leaking into the URL.
 
-Decouple the slug from the file location so that reorganising the sidebar is
+Decouple the slug from the file location so that reorganizing the sidebar is
 free. In Docusaurus 3, set the slug in frontmatter and let the file live
 wherever it is convenient:
 
@@ -66,7 +66,7 @@ differ:
 
 Sentence case for everything. It is easier to be consistent about than title
 case, which requires a ruling on every preposition, and it makes product names
-stand out because they are the only capitalised words left.
+stand out because they are the only capitalized words left.
 
 Titles should be unambiguous when they appear alone in a search result. Four
 pages called "Overview" are four pages nobody can choose between; "Webhooks
@@ -79,7 +79,7 @@ alternatives. It is not a glossary — a glossary explains terms to readers, a
 controlled vocabulary constrains writers. You want both, and they are different
 files.
 
-Start it from your own content. Pull the most frequent capitalised phrases out
+Start it from your own content. Pull the most frequent capitalized phrases out
 of the corpus and look at what came back:
 
 ```bash
@@ -99,7 +99,7 @@ decision:
   note: The credential. "Token" means the short-lived OAuth token, not this.
 
 - term: workspace
-  banned: [Workspace, org, organisation, team account]
+  banned: [Workspace, org, organization, team account]
   note: Lowercase. The container for projects. Matches the UI label.
 
 - term: sign in
@@ -108,8 +108,8 @@ decision:
 ```
 
 Three rules keep the vocabulary usable. Match the product UI, always — if the
-interface says "workspace" and the docs say "organisation", the docs are wrong
-even if "organisation" is better. Include the reader's word as a searchable
+interface says "workspace" and the docs say "organization", the docs are wrong
+even if "organization" is better. Include the reader's word as a searchable
 alias rather than pretending they will learn yours. And keep the list under
 about fifty entries; beyond that nobody consults it and enforcement has to be
 automatic.
@@ -141,7 +141,7 @@ swap:
   'API Key': API key
   'APIKey': API key
   'log ?in': sign in
-  'organisation': workspace
+  'organization': workspace
 ```
 
 Run it in the same pull-request job as your other checks:

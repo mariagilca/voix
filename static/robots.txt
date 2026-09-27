@@ -1,4 +1,4 @@
-# https://www.voix.md/robots.txt
+# https://voix.md/robots.txt
 #
 # Everything here is public and meant to be read - by people, by search
 # crawlers, and by answer engines. Nothing on this site is gated, so there is
@@ -69,4 +69,4 @@ Allow: /
 
 # --- index -----------------------------------------------------------------
 
-Sitemap: https://www.voix.md/sitemap.xml
+Sitemap: https://voix.md/sitemap.xml

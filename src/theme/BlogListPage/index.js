@@ -51,7 +51,7 @@ function BlogListPageContent(props) {
   return (
     <BlogLayout sidebar={sidebar}>
       <header className={styles.header}>
-        <p className={styles.eyebrow}>Field notes</p>
+        <p className={styles.eyebrow}>Guides</p>
         <h1 className={styles.title}>{blogTitle}</h1>
         <p className={styles.description}>{blogDescription}</p>
         {isPaginated && (

@@ -321,13 +321,14 @@ export function PageRail({sections}) {
 /* --------------------------------------------------- signature: the diff -- */
 
 /**
- * A real unified diff from a real migration: one page of vendor HTML export
- * becoming Markdown in a Git repository. It is the whole pitch, stated in the
- * only language that cannot be marketing copy.
+ * An illustrative unified diff of the kind every migration produces: one
+ * Zendesk Guide article export becoming Markdown with frontmatter in a Git
+ * repository. It is the whole pitch, stated in the only language that cannot
+ * be marketing copy.
  */
 const DIFF_LINES = [
-  {type: 'meta', text: '@@ vendor export → docs/ in your repo @@'},
-  {type: 'minus', text: '<div class="wysiwyg" data-block-id="b71f0e2">'},
+  {type: 'meta', text: '@@ Zendesk Guide export → docs/ in your repo @@'},
+  {type: 'minus', text: '<div class="article-body">'},
   {type: 'minus', text: '  <h2 style="font-size:18px;color:#333">Authentication</h2>'},
   {type: 'minus', text: '  <p><span style="font-family:Arial,sans-serif">Send your'},
   {type: 'minus', text: '  key in the </span><code style="background:#eee">'},

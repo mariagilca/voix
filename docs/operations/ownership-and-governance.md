@@ -27,9 +27,9 @@ somebody looks at the numbers.
 
 The team that owns the product area owns its documentation, and a small central
 group owns the platform, the standards and the review of last resort.
-Centralising the writing does not scale past a few products; decentralising it
+Centralizing the writing does not scale past a few products; decentralizing it
 entirely produces twelve dialects and no navigation. The split that works is
-ownership by area, standards by centre.
+ownership by area, standards by center.
 
 | Responsibility | Product team | Docs owner or central group |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ review_by: 2026-09-30
 
 The frontmatter `owner` field lets you generate a report — pages by owner,
 pages with no owner, pages past their review date — with one script. An
-ownership model you cannot query is an ownership model nobody honours.
+ownership model you cannot query is an ownership model nobody honors.
 
 ## Freshness without a fantasy
 
@@ -148,6 +148,6 @@ the part that must be handed over deliberately: named owners accepted in
 writing, the review job running, the standards documented, and at least two
 people who have each published a change end to end without help. A pipeline
 somebody else built and nobody else has run is not a handover. What that
-handover contains in practice is described in
-[our services](/services/), and the standards side of it is
+handover contains in practice is described on the
+[services page](/services), and the standards side of it is
 [authoring standards](./authoring-standards.md).

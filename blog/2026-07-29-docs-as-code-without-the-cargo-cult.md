@@ -1,9 +1,9 @@
 ---
 slug: docs-as-code-without-the-cargo-cult
 title: Docs as code without the cargo cult
-authors: [maria]
+authors: [voix]
 tags: [docs-as-code, developer-experience, governance]
-description: Which parts of the docs-as-code toolchain earn their keep, what has to be true before you adopt each one, and which practices are pure theatre.
+description: Which parts of the docs-as-code toolchain earn their keep, what has to be true before you adopt each one, and which practices are pure theater.
 keywords:
   - docs as code
   - documentation ci cd
@@ -11,13 +11,14 @@ keywords:
   - docusaurus workflow
   - documentation tooling
   - technical writing pipeline
+image: /img/og-default.png
 ---
 
 Docs as code is a shipping model, not a shopping list. Copying another company's
 toolchain gives you their cost structure without their constraints, and most of
 the cost lands on the person maintaining the pipeline rather than the person
 writing the page. This is which parts pay for themselves, what has to be true
-before each one does, and what is theatre.
+before each one does, and what is theater.
 
 <!-- truncate -->
 
@@ -39,7 +40,7 @@ it should be judged on its own terms.
 | --- | --- | --- |
 | Markdown or MDX in Git | Day one | History, blame, branches, and an exit from any vendor |
 | Build on every commit, publish on merge | Day one | Nobody publishes by hand at 6pm on a Friday |
-| Internal link checking in the build | Day one | Reorganisations stop producing silent 404s |
+| Internal link checking in the build | Day one | Reorganizations stop producing silent 404s |
 | Pull request review with CODEOWNERS | As soon as two people can edit the same page | The right reviewer is assigned without anyone remembering to |
 | Preview deployment per pull request | As soon as reviewers are not the writers | Subject-matter experts review rendered pages, not diffs |
 | External link checking, scheduled | Once you link out to third parties | Rot in other people's URLs surfaces weekly instead of in a ticket |
@@ -49,7 +50,7 @@ it should be judged on its own terms.
 | Docs versioning | When you support more than one released version at once | Users on the old release stop reading the new instructions |
 | Custom MDX components | When a layout pattern repeats across many pages | Consistency without copy-pasted markup |
 | Executable code samples | When users copy samples and they break silently | Samples fail in CI instead of in production |
-| Localisation pipeline | When translation is funded and continuous | Translations track the source instead of forking from it |
+| Localization pipeline | When translation is funded and continuous | Translations track the source instead of forking from it |
 
 Read the middle column as a precondition, not a recommendation. Docs versioning
 without a second supported release multiplies your maintenance surface for
@@ -138,11 +139,11 @@ Google.WordList = YES
 Google.Passive = NO
 ```
 
-`Google.Passive = NO` is not an oversight. Passive voice is a judgement call a
+`Google.Passive = NO` is not an oversight. Passive voice is a judgment call a
 reviewer should make, and a linter that fails builds over it teaches writers to
 route around the linter.
 
-## What is usually theatre
+## What is usually theater
 
 - **A style guide nobody enforces.** A 40-page document that no build checks and
   no reviewer cites. Either encode three rules in the linter or accept that
@@ -189,8 +190,15 @@ matters least.
 
 A migration is the cheapest moment to make these choices, because the pipeline
 is being built once anyway and nobody has habits in the new system yet. The
-[migration handbook](/docs/) covers the operational side of that build, and
-[contributor onboarding and CI/CD delivery](/services/) are two of the four
-things a voix engagement covers. If you are earlier than that and still deciding
-whether the move is worth it, the [content audit post](/blog/documentation-content-audit/)
-is the honest first step.
+handbook page on [CI/CD publishing](/docs/operations/ci-cd-publishing) covers the
+operational side of that build. If you are earlier than that and still deciding
+whether the move is worth it, the [content audit post](/blog/documentation-content-audit)
+is the honest first step, and [what outlasts cutover](/blog/docs-migration-playbook)
+covers the ownership side of keeping the pipeline healthy.
+
+CI/CD delivery and contributor onboarding are part of the handover in every
+[documentation migration](/services/documentation-migration) we run, and
+[Docusaurus engineering](/services/docusaurus-development) covers the pipeline
+work on its own, at $75/hr or $560/day, if you are not migrating. Tell us what
+your current setup looks like through the [contact page](/contact).
+We reply within 1 business day.

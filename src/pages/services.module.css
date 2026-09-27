@@ -59,9 +59,9 @@
   color: var(--voix-ink-3);
 }
 
-/* The secondary portfolio service keeps its list clear of the paragraph
-   above it without needing a card around it. */
+/* The guides list keeps clear of the paragraph above it without needing a
+   card around it. */
 
-.portfolioList {
+.linkList {
   margin-top: var(--voix-s5);
 }

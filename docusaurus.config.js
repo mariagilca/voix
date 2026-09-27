@@ -1,145 +1,219 @@
 // @ts-check
+import {execFileSync} from 'node:child_process';
+import {existsSync, readFileSync} from 'node:fs';
 import {themes as prismThemes} from 'prism-react-renderer';
+import {
+  SITE_URL,
+  SITE_NAME,
+  EMAIL,
+  CITY,
+  COUNTRY,
+  COUNTRY_CODE,
+  POSITIONING,
+  OG_IMAGE_PATH,
+  ORG_ID,
+  WEBSITE_ID,
+  SERVICES,
+  SERVICE_LINES,
+  KNOWS_ABOUT,
+} from './src/site.mjs';
+import {isSitemapPath, sitemapRank} from './scripts/routes.mjs';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
-const SITE_URL = 'https://www.voix.md';
-const EMAIL = 'mariag@voix.md';
-const TAGLINE =
-  'Documentation migration to open-source stacks you own, with no vendor lock-in.';
-// Site-wide fallback description. Kept under 155 characters because Docusaurus
-// hands it to every generated page that has none of its own, and kept distinct
-// from the homepage's so the two do not collide as duplicates.
+// Site-wide fallback description, kept under 155 characters because
+// Docusaurus hands it to every generated page that has none of its own.
 const DESCRIPTION =
-  'voix is a documentation studio that migrates product docs onto open-source stacks teams own, with no vendor lock-in and no recurring licence.';
+  'voix moves SaaS docs to docs-as-code and makes them AI-ready: Docusaurus migrations, support knowledge bases, localization. Senior work, EU rates.';
 
-// The longer form, for structured data and social cards, where length is fine.
+// The longer form, for structured data, where length is fine.
 const LONG_DESCRIPTION =
-  'voix migrates product documentation off locked proprietary platforms onto open-source stacks your team owns. Content audit, information architecture, Docusaurus implementation, CI/CD publishing, and contributor training.';
+  'voix is a documentation studio in Chișinău, Moldova, working with SaaS teams. It migrates product documentation to docs-as-code, structures content so AI assistants answer correctly, mines support tickets into knowledge bases, and handles localization, docs-site engineering, accessibility, release notes and multilingual AI evaluation.';
+
+/* ---------------------------------------------------------- structured data */
+
+function priceSpecification(offer) {
+  if (offer.kind === 'from') {
+    return {
+      '@type': offer.unitText ? 'UnitPriceSpecification' : 'PriceSpecification',
+      minPrice: offer.minPrice,
+      priceCurrency: 'USD',
+      ...(offer.unitText ? {unitText: offer.unitText} : {}),
+    };
+  }
+  return {
+    '@type': 'UnitPriceSpecification',
+    price: offer.price,
+    priceCurrency: 'USD',
+    ...(offer.unitCode ? {unitCode: offer.unitCode} : {}),
+    unitText: offer.unitText,
+  };
+}
 
 /**
  * Site-wide structured data. One @graph so every node can cross-reference the
  * others by @id; page-level schema (FAQPage, Service, Article) links back to
- * #organization rather than restating it.
+ * ORG_ID rather than restating it.
  */
-const ORGANIZATION_SCHEMA = {
+const SITE_SCHEMA = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': ['Organization', 'ProfessionalService'],
-      '@id': `${SITE_URL}/#organization`,
-      name: 'voix',
-      alternateName: 'voix documentation studio',
+      '@id': ORG_ID,
+      name: SITE_NAME,
       url: `${SITE_URL}/`,
       email: EMAIL,
       description: LONG_DESCRIPTION,
-      slogan: TAGLINE,
+      slogan: POSITIONING,
       logo: {
         '@type': 'ImageObject',
         '@id': `${SITE_URL}/#logo`,
         url: `${SITE_URL}/img/logo.svg`,
         contentUrl: `${SITE_URL}/img/logo.svg`,
-        caption: 'voix',
+        caption: SITE_NAME,
       },
-      image: {'@id': `${SITE_URL}/#logo`},
-      founder: {
-        '@type': 'Person',
-        '@id': `${SITE_URL}/#maria-gilca`,
-        name: 'Maria Gilca',
-        jobTitle: 'Documentation architect',
-        email: EMAIL,
-      },
+      image: `${SITE_URL}${OG_IMAGE_PATH}`,
+      // TODO_ADDRESS, TODO_IDNO, TODO_VAT: add streetAddress, postalCode and
+      // the registration identifiers once they are confirmed.
       address: {
         '@type': 'PostalAddress',
-        addressCountry: 'MD',
+        addressLocality: CITY,
+        addressCountry: COUNTRY_CODE,
       },
-      areaServed: {'@type': 'Place', name: 'Worldwide, remote'},
-      // No priceRange: /pricing/ deliberately refuses to publish a band
-      // ("a single published price would be wrong in both directions"), so
-      // asserting one in structured data would contradict the visible site.
-      knowsAbout: [
-        'Documentation migration',
-        'Docs as code',
-        'Docusaurus',
-        'Information architecture',
-        'Technical writing',
-        'CI/CD publishing pipelines',
-        'Documentation governance',
-        'Content audits',
-      ],
-      makesOffer: [
-        {
+      areaServed: {'@type': 'Country', name: 'United States'},
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        email: EMAIL,
+        areaServed: 'US',
+        availableLanguage: ['en', 'ro', 'ru'],
+      },
+      knowsAbout: KNOWS_ABOUT,
+      makesOffer: SERVICE_LINES.map((line) => {
+        const url = `${SITE_URL}/services/${line.primarySlug}`;
+        const primary = SERVICES.find((s) => s.slug === line.primarySlug);
+        return {
           '@type': 'Offer',
+          url,
           itemOffered: {
             '@type': 'Service',
-            name: 'Documentation migration',
-            description:
-              'Move documentation off a proprietary platform onto an open-source stack the client owns.',
+            name: line.name,
+            description: primary?.short,
+            url,
+            provider: {'@id': ORG_ID},
           },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Information architecture redesign',
-            description:
-              'Restructure documentation into a navigation model that survives product growth.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'CI/CD documentation delivery',
-            description:
-              'Set up review gates, link checking, and automated publishing for docs in Git.',
-          },
-        },
-      ],
+          priceSpecification: priceSpecification(line.offer),
+        };
+      }),
     },
     {
       '@type': 'WebSite',
-      '@id': `${SITE_URL}/#website`,
+      '@id': WEBSITE_ID,
       url: `${SITE_URL}/`,
-      name: 'voix',
-      description: LONG_DESCRIPTION,
-      publisher: {'@id': `${SITE_URL}/#organization`},
-      inLanguage: 'en',
+      name: SITE_NAME,
+      description: DESCRIPTION,
+      publisher: {'@id': ORG_ID},
+      inLanguage: 'en-US',
     },
   ],
 };
 
-/**
- * Sitemap priority by route. Sitemaps should list canonical, indexable pages
- * only; thin generated routes (author pages, archives, pagination) are dropped
- * so crawl budget goes to pages that can actually rank.
- */
-const SITEMAP_RULES = [
-  {test: (p) => p === '/', priority: 1.0, changefreq: 'weekly'},
-  {
-    test: (p) =>
-      ['/services/', '/pricing/', '/process/', '/faq/', '/case-studies/'].includes(p),
-    priority: 0.9,
-    changefreq: 'monthly',
-  },
-  {test: (p) => p === '/blog/', priority: 0.8, changefreq: 'weekly'},
-  {test: (p) => p.startsWith('/docs/'), priority: 0.7, changefreq: 'monthly'},
-  {test: (p) => p === '/about/', priority: 0.7, changefreq: 'monthly'},
-  {test: (p) => p.startsWith('/blog/'), priority: 0.6, changefreq: 'monthly'},
-  {
-    test: (p) => ['/terms/', '/imprint/', '/confidentiality/'].includes(p),
-    priority: 0.2,
-    changefreq: 'yearly',
-  },
-];
+/* ------------------------------------------------------------------ sitemap */
+
+const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
 /**
- * prism-react-renderer applies token colours as inline styles, so CSS cannot
+ * Last commit time (ms) of a source file: `git log -1 --format=%cI -- <file>`.
+ * null when the file is not committed yet or this is not a git checkout.
+ */
+function gitLastModified(file) {
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', file], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    return out ? new Date(out).getTime() : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Copies the route tree, filling lastUpdatedAt from git for every route that
+ * has a source file but no date yet (src/pages routes, blog posts). A null
+ * tells the sitemap plugin to skip its own git lookup, which would otherwise
+ * warn about every file that is not committed yet.
+ */
+function withGitDates(routes) {
+  return routes.map((route) => {
+    const next = {...route};
+    if (route.routes) next.routes = withGitDates(route.routes);
+    const meta = route.metadata;
+    if (meta?.sourceFilePath && meta.lastUpdatedAt === undefined) {
+      next.metadata = {...meta, lastUpdatedAt: gitLastModified(meta.sourceFilePath)};
+    }
+    return next;
+  });
+}
+
+const newest = (dates) => dates.filter(Boolean).sort().at(-1) ?? null;
+
+/**
+ * Allowlists the route map and gives every item a lastmod: docs from the docs
+ * plugin, pages and posts from git, the blog index and the generated docs
+ * categories from their newest child, anything left from the build date.
+ */
+async function createSitemapItems({defaultCreateSitemapItems, routes, ...rest}) {
+  const items = await defaultCreateSitemapItems({routes: withGitDates(routes), ...rest});
+  const kept = items
+    .map((item) => ({...item, path: new URL(item.url).pathname}))
+    .filter((item) => isSitemapPath(item.path));
+
+  const newestUnder = (prefix) =>
+    newest(kept.filter((i) => i.path.startsWith(prefix)).map((i) => i.lastmod));
+
+  return kept.map(({path, ...item}) => {
+    let lastmod = item.lastmod;
+    if (!lastmod && path === '/blog') lastmod = newestUnder('/blog/');
+    if (!lastmod && path.startsWith('/docs')) lastmod = newestUnder(`${path}/`);
+    return {...item, ...sitemapRank(path), lastmod: lastmod || BUILD_DATE};
+  });
+}
+
+/* -------------------------------------------------------------------- fonts */
+
+// static/fonts/fonts.css with comments and indentation stripped, for inlining.
+const FONT_FACE_CSS = readFileSync(new URL('./static/fonts/fonts.css', import.meta.url), 'utf8')
+  .replace(/\/\*[\s\S]*?\*\//g, '')
+  .replace(/\s*\n\s*/g, '')
+  .trim();
+
+/* ------------------------------------------------------------------- footer */
+
+// Service pages are linked from the footer once they exist, so the footer
+// never points at a route that has not been built yet.
+const PAGE_EXTENSIONS = ['.js', '.jsx', '.md', '.mdx', '/index.js', '/index.md', '/index.mdx'];
+const servicePageExists = (slug) =>
+  PAGE_EXTENSIONS.some((ext) => existsSync(`./src/pages/services/${slug}${ext}`));
+
+const FOOTER_SERVICE_LINKS = [
+  {label: 'All services', to: '/services'},
+  ...SERVICE_LINES.filter((l) => servicePageExists(l.primarySlug)).map((l) => ({
+    label: l.name,
+    to: `/services/${l.primarySlug}`,
+  })),
+];
+
+/* -------------------------------------------------------------------- prism */
+
+/**
+ * prism-react-renderer applies token colors as inline styles, so CSS cannot
  * override them without `!important`. Patching the theme object instead keeps
  * the fix declarative.
  *
- * Several stock token colours fail WCAG AA against their own code-block
- * background - github's comment grey (#999988) sits at 2.6:1 and vsDark's
+ * Several stock token colors fail WCAG AA against their own code-block
+ * background - github's comment gray (#999988) sits at 2.6:1 and vsDark's
  * constant (#646695) at 3.1:1. On a handbook that is largely code samples that
  * is the most-read text on the page, so each one below is replaced with the
  * nearest hue that clears 4.5:1.
@@ -168,35 +242,32 @@ const PRISM_DARK = withAccessibleTokens(prismThemes.vsDark, [
   {when: (t) => t.includes('prolog'), color: '#7ba7dc'}, // was navy on near-black
 ]);
 
+/* ------------------------------------------------------------------- config */
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'voix',
-  tagline: TAGLINE,
+  title: SITE_NAME,
+  tagline: POSITIONING,
   favicon: 'img/favicon.ico',
 
   future: {
+    // All v4 flags, except Docusaurus Faster: it needs @docusaurus/faster,
+    // which is not installed. mdx1Compat is pinned below for the same reason:
+    // v4 would otherwise turn off `<!-- truncate -->` comment support.
     v4: true,
+    faster: false,
   },
 
   url: SITE_URL,
   baseUrl: '/',
-
-  // GitHub Pages serves /about/ and 301-redirects /about, so every internal
-  // link, canonical tag and sitemap entry has to carry the trailing slash.
-  // Without this every sitemap URL is a redirect.
-  trailingSlash: true,
-
-  organizationName: 'mariagilca',
-  projectName: 'voix',
-  deploymentBranch: 'gh-pages',
+  trailingSlash: false,
 
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
 
   markdown: {
+    mdx1Compat: {comments: true, admonitions: true, headingIds: true},
     hooks: {
-      // Moved off the deprecated top-level siteConfig.onBrokenMarkdownLinks,
-      // which Docusaurus v4 removes.
       onBrokenMarkdownLinks: 'throw',
     },
   },
@@ -206,12 +277,18 @@ const config = {
     locales: ['en'],
   },
 
-  // Self-hosted, so no third-party font CDN on the critical path.
-  stylesheets: [{href: '/fonts/fonts.css', rel: 'stylesheet'}],
 
   scripts: [{src: '/js/navbar-scroll.js', defer: true}],
 
   headTags: [
+    // Self-hosted fonts. The @font-face rules from static/fonts/fonts.css are
+    // inlined so they cost no extra render-blocking request; the two faces
+    // used above the fold are preloaded below.
+    {
+      tagName: 'style',
+      attributes: {},
+      innerHTML: FONT_FACE_CSS,
+    },
     {
       tagName: 'link',
       attributes: {
@@ -251,7 +328,7 @@ const config = {
     {
       tagName: 'script',
       attributes: {type: 'application/ld+json'},
-      innerHTML: JSON.stringify(ORGANIZATION_SCHEMA),
+      innerHTML: JSON.stringify(SITE_SCHEMA),
     },
   ],
 
@@ -267,24 +344,24 @@ const config = {
           breadcrumbs: true,
         },
         blog: {
-          blogTitle: 'Documentation migration notes',
+          blogTitle: 'Guides for SaaS documentation teams',
           blogDescription:
-            'Field notes on migrating documentation off proprietary platforms: information architecture, docs-as-code workflows, CI/CD publishing, and governance.',
+            'Practical guides on docs-as-code migrations, AI-ready documentation, support knowledge bases, localization and release notes for SaaS teams.',
           showReadingTime: true,
           postsPerPage: 10,
-          blogSidebarTitle: 'Recent posts',
+          blogSidebarTitle: 'Recent guides',
           blogSidebarCount: 8,
           feedOptions: {
             type: ['rss', 'atom'],
-            title: 'voix - documentation migration notes',
+            title: 'voix guides for SaaS documentation teams',
             description:
-              'Field notes on documentation migration, docs-as-code, and information architecture.',
+              'Guides on docs-as-code migrations, AI-ready documentation, support knowledge bases and localization.',
             copyright: `Copyright © ${new Date().getFullYear()} voix`,
             xslt: true,
           },
-          onInlineTags: 'warn',
-          onInlineAuthors: 'warn',
-          onUntruncatedBlogPosts: 'warn',
+          onInlineTags: 'throw',
+          onInlineAuthors: 'throw',
+          onUntruncatedBlogPosts: 'throw',
         },
         theme: {
           customCss: './src/css/custom.css',
@@ -293,31 +370,19 @@ const config = {
           lastmod: 'date',
           changefreq: 'monthly',
           priority: 0.5,
-          // Both the bare path and the /** form: a single `/x/**` glob does not
-          // match `/x/` itself, so the index route would survive the filter.
+          // Belt and braces: createSitemapItems allowlists the route map, so
+          // listings, archives and author pages never reach the sitemap.
           ignorePatterns: [
+            '/blog/tags',
+            '/blog/tags/**',
             '/blog/authors',
             '/blog/authors/**',
             '/blog/archive',
-            '/blog/archive/**',
             '/blog/page/**',
-            // The tag index is a list of lists with no description of its own.
-            // Both forms are needed: with trailingSlash the route is
-            // '/blog/tags/', which the bare pattern does not match.
-            '/blog/tags',
-            '/blog/tags/',
+            '/search',
           ],
           filename: 'sitemap.xml',
-          createSitemapItems: async ({defaultCreateSitemapItems, ...rest}) => {
-            const items = await defaultCreateSitemapItems(rest);
-            return items.map((item) => {
-              const path = new URL(item.url).pathname;
-              const rule = SITEMAP_RULES.find((r) => r.test(path));
-              return rule
-                ? {...item, priority: rule.priority, changefreq: rule.changefreq}
-                : item;
-            });
-          },
+          createSitemapItems,
         },
         googleTagManager: {
           containerId: 'GTM-NCHBVPPT',
@@ -329,24 +394,24 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      image: 'img/voix-social-card.png',
+      image: OG_IMAGE_PATH.replace(/^\//, ''),
       metadata: [
         {name: 'description', content: DESCRIPTION},
         {
           name: 'keywords',
           content:
-            'documentation migration, docs as code, Docusaurus migration, open source documentation, technical writing agency, information architecture, CI/CD documentation, vendor lock-in, documentation consulting',
+            'docs-as-code migration, documentation migration, Confluence to Docusaurus, Zendesk to Docusaurus, support ticket knowledge base, AI-ready documentation, localization and LQA, Docusaurus development, documentation accessibility audit, WCAG 2.2, release notes, multilingual AI evaluation',
         },
-        {name: 'author', content: 'voix'},
+        {name: 'author', content: SITE_NAME},
         // twitter:card only. A hard-coded twitter:title/description here would
-        // be emitted on all 70 pages, and X prefers twitter:* over og:* - so
-        // every shared doc or blog post would render as the homepage. Left
-        // absent, X falls back to og:title/og:description, which Docusaurus
-        // already sets per page.
+        // be emitted on every page, and X prefers twitter:* over og:* - so
+        // every shared doc or guide would render as the homepage. Left absent,
+        // X falls back to og:title/og:description, which Docusaurus sets per
+        // page.
         {name: 'twitter:card', content: 'summary_large_image'},
         {property: 'og:type', content: 'website'},
-        {property: 'og:site_name', content: 'voix'},
-        {property: 'og:locale', content: 'en'},
+        {property: 'og:site_name', content: SITE_NAME},
+        {property: 'og:locale', content: 'en_US'},
       ],
       colorMode: {
         respectPrefersColorScheme: true,
@@ -359,29 +424,33 @@ const config = {
         sidebar: {hideable: true, autoCollapseCategories: false},
       },
       navbar: {
-        title: 'voix',
+        title: SITE_NAME,
         logo: {
-          alt: 'voix',
+          alt: SITE_NAME,
           src: 'img/logo-nav.svg',
           srcDark: 'img/logo-nav-dark.svg',
+          // 172x102 viewBox, shown 26px tall by custom.css.
+          width: 44,
+          height: 26,
         },
         items: [
-          {to: '/services/', label: 'Services', position: 'left'},
-          {to: '/process/', label: 'Process', position: 'left'},
-          {to: '/pricing/', label: 'Pricing', position: 'left'},
+          {to: '/services', label: 'Services', position: 'left'},
+          {to: '/pricing', label: 'Pricing', position: 'left'},
+          {to: '/process', label: 'Process', position: 'left'},
           {
             label: 'Resources',
             position: 'left',
             items: [
-              {to: '/case-studies/', label: 'Case studies'},
-              {to: '/faq/', label: 'FAQ'},
-              {to: '/docs/', label: 'Migration handbook'},
-              {to: '/blog/', label: 'Blog'},
+              {to: '/docs', label: 'Handbook'},
+              {to: '/blog', label: 'Guides'},
+              {to: '/faq', label: 'FAQ'},
+              {to: '/case-studies', label: 'Case studies'},
             ],
           },
+          {to: '/about', label: 'About', position: 'left'},
           {
-            href: `mailto:${EMAIL}`,
-            label: 'Start a migration',
+            to: '/contact',
+            label: 'Contact',
             position: 'right',
             className: 'navbar-cta',
           },
@@ -390,7 +459,7 @@ const config = {
       footer: {
         style: 'light',
         logo: {
-          alt: 'voix',
+          alt: SITE_NAME,
           src: 'img/logo.svg',
           srcDark: 'img/logo-dark.svg',
           href: '/',
@@ -399,42 +468,40 @@ const config = {
         },
         links: [
           {
-            title: 'Work with us',
-            items: [
-              {label: 'Services', to: '/services/'},
-              {label: 'Process', to: '/process/'},
-              {label: 'Pricing', to: '/pricing/'},
-              {label: 'Case studies', to: '/case-studies/'},
-            ],
+            title: 'Services',
+            items: FOOTER_SERVICE_LINKS,
           },
           {
-            title: 'Learn',
+            title: 'Resources',
             items: [
-              {label: 'Migration handbook', to: '/docs/'},
-              {label: 'FAQ', to: '/faq/'},
-              {label: 'Blog', to: '/blog/'},
-              // Absolute on purpose: with trailingSlash: true a root-relative
-              // href gets normalised to /blog/rss.xml/, which does not exist.
+              {label: 'Handbook', to: '/docs'},
+              {label: 'Guides', to: '/blog'},
+              {label: 'FAQ', to: '/faq'},
+              {label: 'Case studies', to: '/case-studies'},
               {label: 'RSS feed', href: `${SITE_URL}/blog/rss.xml`},
             ],
           },
           {
             title: 'Studio',
             items: [
-              {label: 'About', to: '/about/'},
+              {label: 'About', to: '/about'},
+              {label: 'Process', to: '/process'},
+              {label: 'Pricing', to: '/pricing'},
+              {label: 'Contact', to: '/contact'},
               {label: EMAIL, href: `mailto:${EMAIL}`},
             ],
           },
           {
             title: 'Legal',
             items: [
-              {label: 'Imprint', to: '/imprint/'},
-              {label: 'Terms and conditions', to: '/terms/'},
-              {label: 'Confidentiality policy', to: '/confidentiality/'},
+              {label: 'Privacy and cookie notice', to: '/privacy'},
+              {label: 'Terms of service', to: '/terms'},
+              {label: 'Imprint', to: '/imprint'},
+              {label: 'Confidentiality policy', to: '/confidentiality'},
             ],
           },
         ],
-        copyright: `© ${new Date().getFullYear()} voix. Built on an open-source stack, like everything we ship.`,
+        copyright: `© ${new Date().getFullYear()} voix, ${CITY}, ${COUNTRY}. Senior documentation work at EU rates.`,
       },
       prism: {
         theme: PRISM_LIGHT,

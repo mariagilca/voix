@@ -45,7 +45,7 @@ If the answer to any of these is no, use one of the cheaper models below.
 | Model | What it is | Maintenance cost | Use when |
 | --- | --- | --- | --- |
 | Single version | One live set, no history | Lowest | Continuous delivery, one live release |
-| Inline annotation | One set, with per-feature version notes | Low | Small number of behavioural differences |
+| Inline annotation | One set, with per-feature version notes | Low | Small number of behavioral differences |
 | Snapshot on major | Frozen copies of majors only | Medium | Semantic versioning, slow major cadence |
 | Version per minor | A copy per released minor | High | Regulated or self-hosted with long support windows |
 | Branch per release | Docs versioned with the code branch | High, but engineering-owned | Docs live in the product repository |
@@ -158,3 +158,10 @@ release are not comparing your platforms.
 Once the versioning model is settled, the structure is complete and the actual
 content movement can start:
 [converting content to Markdown](../migration/converting-to-markdown.md).
+
+## Related guides
+
+- [Docusaurus vs MkDocs vs GitBook for help centers](/blog/docusaurus-vs-mkdocs-vs-gitbook-help-centers)
+  — how each platform handles versioned documentation.
+- [Docusaurus development](/services/docusaurus-development) — versioning,
+  multi-instance setups and build tuning as hourly or daily work.

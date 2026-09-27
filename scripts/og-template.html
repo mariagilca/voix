@@ -1,0 +1,132 @@
+<!doctype html>
+<!--
+  Source for static/img/og-default.png (1200x630), the site-wide social card.
+  Colors and fonts mirror the tokens in src/css/custom.css and static/fonts.
+  Regenerate after editing (from the repo root):
+
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+      --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
+      --window-size=1200,630 --screenshot="$PWD/static/img/og-default.png" \
+      "file://$PWD/scripts/og-template.html"
+    sips -g pixelWidth -g pixelHeight static/img/og-default.png
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>voix social card</title>
+<style>
+  @font-face {
+    font-family: 'Source Serif 4';
+    font-weight: 400 700;
+    src: url('../static/fonts/source-serif-4-400-700-latin.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Hanken Grotesk';
+    font-weight: 400 700;
+    src: url('../static/fonts/hanken-grotesk-400-700-latin.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'IBM Plex Mono';
+    font-weight: 400;
+    src: url('../static/fonts/ibm-plex-mono-400-latin.woff2') format('woff2');
+  }
+  :root {
+    --voix-ivory: #faf9f5;
+    --voix-ink: #191919;
+    --voix-ink-2: #5c5a54;
+    --voix-ink-3: #6e6a60;
+    --voix-clay: #d97757;
+    --voix-minus: #a8443a;
+    --voix-minus-wash: #f8ebe8;
+    --voix-plus: #3f6b52;
+    --voix-plus-wash: #e9f1ec;
+    --voix-rule: #e5e1d8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: var(--voix-ivory);
+    color: var(--voix-ink);
+    font-family: 'Hanken Grotesk', sans-serif;
+    border-top: 8px solid var(--voix-clay);
+    padding: 64px 80px 0;
+    position: relative;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand svg { width: 52px; height: 31px; }
+  .brand span {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 700;
+    font-size: 36px;
+    letter-spacing: -0.01em;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 640px 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-top: 76px;
+  }
+  h1 {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 700;
+    font-size: 60px;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+  }
+  .rule { width: 64px; height: 3px; background: var(--voix-clay); margin: 30px 0 22px; }
+  .sub { font-size: 26px; color: var(--voix-ink-2); }
+  .diff {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 17px;
+    line-height: 1.5;
+    border: 1px solid var(--voix-rule);
+  }
+  .diff div { padding: 0 16px; white-space: pre; }
+  .minus { background: var(--voix-minus-wash); color: var(--voix-minus); }
+  .plus { background: var(--voix-plus-wash); color: var(--voix-plus); }
+  .path { font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: var(--voix-ink-3); margin-top: 12px; }
+  .domain {
+    position: absolute;
+    left: 80px;
+    bottom: 52px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 22px;
+    color: var(--voix-ink-3);
+  }
+</style>
+</head>
+<body>
+  <div class="brand">
+    <svg viewBox="14 50 172 102" aria-hidden="true">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M58 62l42 78 42-78" stroke="#191919" stroke-width="16"/>
+        <path d="M60 88c-10 10-16 24-16 40" stroke="#D97757" stroke-width="10" opacity="0.85"/>
+        <path d="M140 88c10 10 16 24 16 40" stroke="#D97757" stroke-width="10" opacity="0.85"/>
+        <path d="M44 80c-14 14-22 33-22 54" stroke="#D97757" stroke-width="6" opacity="0.5"/>
+        <path d="M156 80c14 14 22 33 22 54" stroke="#D97757" stroke-width="6" opacity="0.5"/>
+      </g>
+    </svg>
+    <span>voix</span>
+  </div>
+  <div class="grid">
+    <div>
+      <h1>Docs-as-code migrations and AI-ready documentation.</h1>
+      <div class="rule"></div>
+      <p class="sub">Senior work, EU rates.</p>
+    </div>
+    <div>
+      <div class="diff">
+        <div class="minus">- &lt;ac:structured-macro</div>
+        <div class="minus">-   ac:name="info"&gt;</div>
+        <div class="plus">+ ---</div>
+        <div class="plus">+ title: Rotate API keys</div>
+        <div class="plus">+ ---</div>
+        <div class="plus">+ :::info</div>
+      </div>
+      <p class="path">docs/security/rotate-keys.md</p>
+    </div>
+  </div>
+  <p class="domain">voix.md</p>
+</body>
+</html>

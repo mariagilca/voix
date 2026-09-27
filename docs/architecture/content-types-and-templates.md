@@ -178,3 +178,10 @@ work and belongs in the `rewrite` disposition in your inventory, not in
 
 Once types are settled, they determine how the sidebar is grouped, which is
 the subject of [navigation models](./navigation-models.md).
+
+## Related guides
+
+- [Why your support bot hallucinates](/blog/why-your-support-bot-hallucinates)
+  — what mixed-type pages do to retrieval and AI answers.
+- [AI-ready documentation](/services/ai-ready-documentation) — content types,
+  templates and metadata structured for search and AI assistants.

@@ -1,7 +1,7 @@
 ---
 slug: documentation-content-audit
 title: What a documentation content audit actually finds
-authors: [maria]
+authors: [voix]
 tags: [content-audit, docs-migration, content-structure, governance]
 description: The categories of rot a documentation content audit turns up, how to count each one, and what decision each category earns before a migration starts.
 keywords:
@@ -11,6 +11,7 @@ keywords:
   - stale documentation
   - duplicate documentation
   - documentation migration planning
+image: /img/og-default.png
 ---
 
 Every migration proposal contains the phrase "content audit", and almost nobody
@@ -20,6 +21,11 @@ decision per page, a count next to each decision, and a named person who agreed
 to it.
 
 <!-- truncate -->
+
+Throughout this post we use one worked example, not a client result: an invented
+help center of roughly 500 pages, audited before a move to docs as code. Every
+count below comes from that fictional inventory, and the full table appears
+further down.
 
 ## Why the audit comes first
 
@@ -31,7 +37,7 @@ The audit is also the only honest input to the rest of the plan. You cannot size
 an information architecture redesign without knowing how many pages exist. You
 cannot build a redirect map without a list of source URLs. You cannot promise a
 cutover date when nobody has counted what is being cut over. Every downstream
-artefact in a migration is a projection of the inventory.
+artifact in a migration is a projection of the inventory.
 
 ## The categories of rot
 
@@ -44,12 +50,12 @@ politically expensive to resolve, because merging them means one team's page
 loses.
 
 **Stale pages.** The last meaningful edit predates a release that changed the
-behaviour the page describes. Stale is not the same as old: a page about an API
+behavior the page describes. Stale is not the same as old: a page about an API
 that has not changed in three years is fine. Compare the last edit against the
 product's release history, not against today's date.
 
 **Orphans.** Reachable by URL, not reachable by navigation, and not surfaced by
-search. Orphans are usually the residue of a previous reorganisation. Some of
+search. Orphans are usually the residue of a previous reorganization. Some of
 them still get traffic from Google, which is exactly why you find them before
 cutover rather than after.
 
@@ -57,7 +63,7 @@ cutover rather than after.
 years ago. Stubs cost more than they return: they occupy a navigation slot and
 a search result, and they teach readers that the docs do not answer questions.
 
-**Vendor artefacts.** Content whose structure only exists because the old editor
+**Vendor artifacts.** Content whose structure only exists because the old editor
 produced it. Nested tables used for layout, styled spans wrapping every second
 word, screenshots of text, macro-generated tables of contents, anchor names like
 `id-a71f0e2`. The information is fine; the container is not.
@@ -131,7 +137,7 @@ who owns the decision.
 | Duplicate of another page | 61 | 12% | Merge, redirect the loser | Docs owner |
 | Stale, product moved on | 78 | 16% | Rewrite or retire before cutover | Product manager |
 | Stub | 40 | 8% | Cut, keep the title in a backlog | Docs owner |
-| Vendor artefact only | 33 | 7% | Migrate, strip markup, re-cut sections | Migration engineer |
+| Vendor artifact only | 33 | 7% | Migrate, strip markup, re-cut sections | Migration engineer |
 | Wrong audience | 22 | 4% | Move to the internal space | Support lead |
 | Contradictory pair | 18 | 4% | Escalate, one owner picks the truth | Engineering owner |
 | Dead weight | 30 | 6% | Cut, redirect to the parent section | Docs owner |
@@ -183,9 +189,16 @@ The last two are why the audit pays for itself. The redirect map and the
 navigation model both fall out of a table you had to build anyway, and both are
 much more expensive to reconstruct in the week before launch.
 
-If you are running this yourself, the [migration handbook](/docs/) covers the
-same pass in more detail, including how the target information architecture
-comes out of the inventory. If you would rather hand it over, the inventory is
-the first deliverable of a migration engagement — see what that covers on the
-[services page](/services/), and how it is scoped and quoted on
-[pricing](/pricing/).
+If you are running this yourself, the handbook page on
+[building a content inventory](/docs/planning/content-inventory) covers the same
+pass in more detail, including how the target information architecture comes out
+of the inventory. The redirect map seed is the input to the next step, which we
+cover in [redirect mapping is where docs migrations break](/blog/redirect-mapping-docs-migration),
+and the [documentation migration checklist](/blog/documentation-migration-checklist)
+shows where the audit sits in the whole sequence.
+
+If you would rather hand it over, the inventory is the first deliverable of every
+[documentation migration](/services/documentation-migration) we run, from $4,500
+for up to 150 pages and from $9,500 for up to 500; the tiers are on
+[pricing](/pricing). Send us a link to your current docs through the
+[contact page](/contact). We reply within 1 business day.

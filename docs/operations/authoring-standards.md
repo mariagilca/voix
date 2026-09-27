@@ -34,7 +34,7 @@ something; name them and name the action. Passive voice hides who acts, which
 in documentation is exactly the information the reader needs.
 
 **Sentence case for every heading.** Fewer decisions, and product names stay
-visually distinct because they are the only capitalised words left.
+visually distinct because they are the only capitalized words left.
 
 **One idea per paragraph, three sentences or fewer.** Documentation is scanned
 before it is read. Long paragraphs are skipped whole; short ones get read even
@@ -65,7 +65,7 @@ information. Ban them in the linter.
   two verbs, it is two steps.
 - **Do not nest deeper than three heading levels.** A fourth level means the
   page is two pages.
-- **Every page ends with where to go next**, and it is a real judgement about
+- **Every page ends with where to go next**, and it is a real judgment about
   what the reader will want, not an automatic list of siblings.
 
 ## Code samples are content, not decoration
@@ -115,7 +115,7 @@ Use admonitions sparingly and consistently. A page with five warning boxes has
 no warnings, only decoration:
 
 ```markdown
-:::warning Rotating a key invalidates the old one immediately
+:::warning[Rotating a key invalidates the old one immediately]
 
 Requests using the previous key start failing as soon as the new key is issued.
 Deploy the new key before rotating.

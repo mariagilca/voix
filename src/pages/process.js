@@ -15,12 +15,36 @@ import {
 } from '@site/src/components/site';
 import styles from './process.module.css';
 
-const ORIGIN = 'https://www.voix.md';
+import {
+  SITE_URL,
+  EMAIL,
+  PRICES,
+  SERVICE_LINES,
+  formatPrice,
+  ORG_ID,
+  WEBSITE_ID,
+} from '@site/src/site.mjs';
+
+const PAGE = `${SITE_URL}/process`;
+
+/** Spells a small count derived from a real array ("seven"), digits above ten. */
+const countWord = (n) =>
+  ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] ??
+  String(n);
+const capitalize = (word) => word.charAt(0).toUpperCase() + word.slice(1);
+
+const RETAINER = `${formatPrice(PRICES.releaseOps.retainerMonthlyFromUsd)}/month`;
+const LARGEST_TIER = PRICES.migration.tiers.at(-1).maxPages;
+const MIGRATION_LINE = SERVICE_LINES.find((line) => line.line === 1);
 
 /**
  * The seven phases, defined once. The visible sections, the phase index and
  * the HowTo steps in the structured data are all generated from this array, so
  * the schema can never drift from the page a reader actually sees.
+ *
+ * Each phase is described by its inputs (needs), its outputs (ends) and the
+ * review gate that closes it, never by a duration: how long a phase takes
+ * depends on the content, and the timeline is written into each quote.
  */
 const PHASES = [
   {
@@ -28,40 +52,40 @@ const PHASES = [
     id: 'audit',
     label: 'Content audit and migration map',
     title: 'Count what you have before you move any of it',
-    lead: 'Nothing gets migrated until every existing page has a row in a spreadsheet and a decision written next to it.',
+    lead: 'Nothing gets migrated until every existing page has a row in the inventory and a decision written next to it.',
     summary:
       'Inventory every existing page with its owner, last meaningful edit and traffic, then mark each one keep, merge, rewrite or retire. The output is a content inventory and a migration map from every current URL to its destination.',
     happens: (
       <>
         <p>
           We pull the current platform into one inventory: one row per page,
-          with its URL, title, section, owner, the date of its last meaningful
-          edit, its traffic if you have analytics, and a decision. The decision
-          is one of four words: keep, merge, rewrite, retire. The export is read
-          as data rather than as a website, so pages that no navigation reaches
+          with its URL, title, section, owner, the date of its last meaningful edit,
+          its traffic if you have analytics, and a decision. The decision is one
+          of four words: keep, merge, rewrite, retire. The export is read as
+          data rather than as a website, so pages that no navigation reaches
           still show up in the count.
         </p>
         <p>Four things are worth looking for by name:</p>
         <List
           items={[
-            'Duplicates. The same procedure written three times, in three tones, giving three different answers.',
+            'Duplicates. The same procedure written several times, in different tones, giving different answers.',
             'Orphans. Pages nothing links to and no menu reaches, still indexed and still wrong.',
-            'Stale pages. Screenshots of a screen that shipped two releases ago, endpoints that were deprecated, numbers that changed.',
-            'Undocumented features. Behaviour that exists in the changelog and in support replies but has no page at all.',
+            'Stale pages. Screenshots of a screen that has since been redesigned, endpoints that were deprecated, values that changed.',
+            'Undocumented features. Behavior that exists in the changelog and in support replies but has no page at all.',
           ]}
         />
         <p>
-          Retire is a real option and it is used. A page nobody opens and nobody
-          will own is cheaper to delete and redirect than to carry into a new
-          platform and maintain forever.
+          Retire is a real option and it gets used. A page nobody opens and
+          nobody will own is cheaper to delete and redirect than to carry into a
+          new platform and maintain forever.
         </p>
       </>
     ),
     needs: [
-      'An export of the current platform, or read access to it.',
-      'Analytics access if you have it. Six to twelve months of page views changes what is worth keeping.',
+      'An export of the current platform (Zendesk Guide, Confluence, Word or Google Docs), or read access to it.',
+      'Analytics access if you have it. Page-view history changes what is worth keeping.',
       'A named owner per product area who can settle a keep-or-cut disagreement in one message.',
-      'Your top support questions, or access to the ticket queue, so gaps surface now instead of after launch.',
+      'Your top support questions, or a ticket export, so gaps surface now instead of after launch.',
     ],
     ends: [
       'A content inventory: one row per page, with owner, decision and destination.',
@@ -69,8 +93,14 @@ const PHASES = [
       'A gap list: the features and questions your documentation does not currently answer.',
       <span key="scope">
         A page count and a complexity read, which is what the{' '}
-        <Link to="/pricing/">quote</Link> is scoped against.
+        <Link to="/pricing">fixed quote</Link> is scoped against.
       </span>,
+    ],
+    gate: 'You sign off the keep, merge, rewrite and retire decisions. Nothing is converted before that.',
+    reading: [
+      {to: '/docs/planning/content-inventory', text: 'Building a content inventory'},
+      {to: '/docs/planning/scoping-and-sequencing', text: 'Scoping and sequencing the work'},
+      {to: '/docs/planning/deciding-whether-to-migrate', text: 'Deciding whether to migrate'},
     ],
   },
   {
@@ -87,15 +117,16 @@ const PHASES = [
           Documentation is separated into content types, and each type gets a
           template: concept, task, reference, tutorial, troubleshooting, release
           note. A task page and a reference page are different shapes, and
-          mixing them is the reason pages grow long and stop being findable.
+          mixing them is the reason pages grow long and stop being findable,
+          by readers and by the retrieval systems behind AI assistants alike.
         </p>
         <p>Then the conventions that keep the structure stable:</p>
         <List
           items={[
             'Naming. One pattern for file names, directory names and page titles, so a new page has an obvious place to go.',
-            'Navigation. A sidebar organised around what a reader is trying to do, not around which team wrote the page.',
-            'URLs. A scheme that survives a reorganisation, because every URL you publish is a promise to someone.',
-            'Controlled vocabulary. One agreed word per concept and a list of the synonyms you are retiring. Search fails when one feature has three names.',
+            'Navigation. A sidebar organized around what a reader is trying to do, not around which team wrote the page.',
+            'URLs. A scheme that survives a reorganization, because every URL you publish is a promise to someone.',
+            'Controlled vocabulary. One agreed word per concept and a list of the synonyms you are retiring. Search fails when one feature has several names.',
           ]}
         />
         <p>
@@ -106,7 +137,7 @@ const PHASES = [
       </>
     ),
     needs: [
-      'Two hours with someone who knows the product taxonomy well enough to argue about it.',
+      'A working session with someone who knows the product taxonomy well enough to argue about it.',
       'A final decision on product and feature naming, including the names you are dropping.',
       'Approval of the top-level navigation. This is the one sign-off that blocks the build.',
       'A view on versioning: who still reads the previous version, and why.',
@@ -115,54 +146,72 @@ const PHASES = [
       'An approved navigation tree, specified down to the second level.',
       'A template per content type, listing the sections each type must contain.',
       'Naming and URL conventions, written down rather than remembered.',
-      'A terminology list: preferred term, retired synonyms, and how each one is capitalised.',
+      'A terminology list: preferred term, retired synonyms, and how each one is capitalized.',
+    ],
+    gate: 'You approve the top-level navigation and the templates. The build starts after that sign-off.',
+    reading: [
+      {to: '/docs/architecture/content-types-and-templates', text: 'Content types and templates'},
+      {to: '/docs/architecture/navigation-models', text: 'Navigation models'},
+      {to: '/docs/architecture/naming-and-vocabulary', text: 'Naming and controlled vocabulary'},
+      {to: '/docs/architecture/versioning-strategies', text: 'Versioning strategies'},
     ],
   },
   {
     n: '03',
     id: 'implementation',
-    label: 'Open-source platform build',
+    label: 'Docs-as-code platform build',
     title: 'Build the platform inside a repository you own',
-    lead: 'Docusaurus, in your Git repository, on your hosting, at your domain, standing up before any content lands in it.',
+    lead: 'Docusaurus, MkDocs/Zensical or GitBook, in your Git repository, on your hosting, at your domain, standing up before any content lands in it.',
     summary:
-      'Stand up Docusaurus in your own repository: a directory tree that mirrors the agreed architecture, theming through design tokens, search, versioning and reusable content blocks, running on a staging URL before content arrives.',
+      'Stand up the chosen generator (Docusaurus, MkDocs/Zensical or GitBook) in your own repository: a directory tree that mirrors the agreed architecture, theming, search, versioning and reusable content blocks, running on a staging URL before content arrives.',
     happens: (
       <>
         <p>
-          The platform is Docusaurus: Markdown and MDX in Git, built to static
-          files. The repository is yours from the first commit rather than
-          transferred at the end, so there is never a moment where the work
-          lives somewhere you cannot reach.
+          The default is Docusaurus: Markdown and MDX in Git, built to static
+          files, extendable with React. MkDocs with Zensical suits teams that
+          already live in Python; GitBook suits teams that want a hosted editor
+          on top of a Git repository. The choice is made in writing, with the
+          trade-offs spelled out, and the{' '}
+          <Link to="/blog/docusaurus-vs-mkdocs-vs-gitbook-help-centers">
+            Docusaurus, MkDocs and GitBook comparison
+          </Link>{' '}
+          covers the same ground if you want to decide first.
         </p>
         <List
           items={[
             'Repository structure. A docs tree that mirrors the approved navigation, so the file path and the published URL are the same thought.',
-            'Theming. Your brand applied through CSS custom properties and component slots instead of a fork, which keeps a Docusaurus upgrade an ordinary pull request.',
+            'Theming. Your brand applied through CSS custom properties and component slots instead of a fork, which keeps an upgrade an ordinary pull request.',
             'Search. Configured and tested against your real titles and headings, because most of what people call a search problem is a structure problem.',
             'Versioning. A current version that is writable and older versions frozen, or no versioning at all when the product does not need it.',
             'Reusable blocks. Admonitions, tabbed code samples and shared snippets, so a value that changes gets changed in one file.',
           ]}
         />
         <p>
-          Nothing in the stack is proprietary and nothing is licensed per seat.
-          Every dependency is open source and every configuration file sits in
-          the repository you own. The{' '}
-          <Link to="/docs/">migration handbook</Link> walks through how the
-          pieces fit together if you want to build it yourself.
+          The repository is yours from the first commit rather than transferred
+          at the end, so there is never a moment where the work lives somewhere
+          you cannot reach. Whichever generator renders it, the content stays in
+          Markdown in that repository, so the choice can be reversed later
+          without another migration.
         </p>
       </>
     ),
     needs: [
       'A repository, and a decision on where the site is built and hosted.',
       'The domain or subdomain, and someone who can change DNS records.',
-      'Brand assets: logo files, colour values, and web fonts you are licensed to use.',
+      'Brand assets: logo files, color values, and web fonts you are licensed to use.',
       'A decision on whether the documentation is public or sits behind authentication.',
     ],
     ends: [
       'A running site on a staging URL, built from your repository by your pipeline.',
       'Navigation, search, theming and versioning working, with content still to come.',
       'A local development setup your engineers can run themselves, documented in the repository.',
-      'A dependency list with no proprietary platform in it.',
+      'A dependency list you can read, with no content locked inside a vendor database.',
+    ],
+    gate: 'You review the staging site, with placeholder content, before any real page is converted into it.',
+    reading: [
+      {to: '/blog/docusaurus-vs-mkdocs-vs-gitbook-help-centers', text: 'Docusaurus vs MkDocs vs GitBook for help centers'},
+      {to: '/blog/material-for-mkdocs-maintenance-mode', text: 'Material for MkDocs in maintenance mode'},
+      {to: '/services/docusaurus-development', text: 'Docusaurus development as a service'},
     ],
   },
   {
@@ -177,15 +226,15 @@ const PHASES = [
       <>
         <p>
           Pages become Markdown or MDX. Wrapper markup, inline styles and editor
-          artefacts are dropped rather than translated. Tables and code blocks
+          artifacts are dropped rather than translated. Tables and code blocks
           are rebuilt as real tables and real code blocks. Images are
           re-exported, renamed to match the page they belong to and referenced
           by relative path. Front matter is added to every file: title,
           description, sidebar position, slug.
         </p>
         <p>
-          Then the part that decides whether your readers ever notice the
-          migration happened:
+          Then the part that decides whether your readers, and search engines,
+          ever notice the migration happened:
         </p>
         <List
           items={[
@@ -198,7 +247,16 @@ const PHASES = [
         <p>
           Bookmarks, inbound links from other sites and search results all still
           point at the old URLs. Redirects are the only thing keeping those
-          people from a 404, which is why this phase is not left until last.
+          readers from a 404, which is why this phase is not left until last.
+          The platform-specific details are in the{' '}
+          <Link to="/blog/confluence-to-docusaurus-migration-guide">
+            Confluence to Docusaurus guide
+          </Link>{' '}
+          and the{' '}
+          <Link to="/blog/zendesk-to-docusaurus-without-losing-seo">
+            Zendesk to Docusaurus guide
+          </Link>
+          .
         </p>
       </>
     ),
@@ -206,7 +264,7 @@ const PHASES = [
       'Sign-off on the keep, merge and retire decisions from the audit.',
       'A redirect owner: someone who can apply rules where they actually take effect, whether that is the CDN, the old platform or the new host.',
       'Subject-matter review for the pages marked rewrite and for anything the gap list added.',
-      'A decision on the old platform: switched to read-only, or kept live until the redirect window closes.',
+      'A decision on the old platform: switched to read-only, or kept live until the redirects are verified.',
     ],
     ends: [
       'Your content in Git, in Markdown, in the structure you approved.',
@@ -214,13 +272,20 @@ const PHASES = [
       'A build that passes internal link and anchor checks.',
       'A QA log recording what was checked, what was fixed and what was deliberately left out of scope.',
     ],
+    gate: 'You spot-check converted pages against the source, and the full redirect list passes before DNS moves.',
+    reading: [
+      {to: '/docs/migration/converting-to-markdown', text: 'Converting content to Markdown'},
+      {to: '/docs/migration/images-and-attachments', text: 'Handling images and attachments'},
+      {to: '/docs/migration/redirect-mapping', text: 'Redirect mapping'},
+      {to: '/docs/migration/qa-and-link-checking', text: 'QA and link checking'},
+    ],
   },
   {
     n: '05',
     id: 'enablement',
     label: 'Author and reviewer training',
     title: 'Train the people who will write the next page',
-    lead: 'A migration only voix can maintain has not finished. Authors publish a real page during training, not a practice one.',
+    lead: 'A migration only we can maintain has not finished. Authors publish a real page during training, not a practice one.',
     summary:
       'Run working sessions where every author branches, writes, previews and merges a real page, and write down the authoring standards, templates and review rubric the team will use after handoff.',
     happens: (
@@ -230,8 +295,7 @@ const PHASES = [
           brings a page that genuinely needs writing and, during the session,
           creates a branch, writes it in Markdown, previews the rendered result,
           opens a pull request, takes a review and merges it. The first pull
-          request is the one people remember, so it happens with someone in the
-          room.
+          request is the one people remember, so it happens with us on the call.
         </p>
         <List
           items={[
@@ -250,7 +314,7 @@ const PHASES = [
     ),
     needs: [
       'A list of authors and reviewers, with repository access granted before the session rather than during it.',
-      'Ninety uninterrupted minutes of their calendar.',
+      'One uninterrupted working session on their calendars.',
       'One reviewer per team who agrees to be the first point of review.',
       'A real page per author that needs writing anyway.',
     ],
@@ -259,6 +323,11 @@ const PHASES = [
       'A contributing guide in the repository, next to the content it describes.',
       'A copy-ready template for every content type.',
       'A review checklist your reviewers have actually agreed to.',
+    ],
+    gate: 'Every author has merged a real page under their own name, reviewed by your own reviewer.',
+    reading: [
+      {to: '/docs/operations/authoring-standards', text: 'Authoring standards'},
+      {to: '/docs/planning/stakeholder-buy-in', text: 'Getting stakeholder buy-in'},
     ],
   },
   {
@@ -272,9 +341,9 @@ const PHASES = [
     happens: (
       <>
         <p>
-          The pipeline runs in whatever CI your engineering team already uses.
-          Documentation gets the same delivery discipline as code because it now
-          lives in the same place as code.
+          The pipeline runs in whatever CI your engineering team already uses,
+          most often GitHub Actions. Documentation gets the same delivery
+          discipline as code because it now lives in the same place as code.
         </p>
         <List
           items={[
@@ -286,17 +355,18 @@ const PHASES = [
           ]}
         />
         <p>
-          This is the phase that stops the other six decaying. Once publishing
-          is a merge, updating the documentation stops being a project.{' '}
-          <Link to="/services/">CI/CD documentation delivery</Link> can also be
-          bought on its own if your content is already in Git.
+          This is the phase that stops the others decaying. Once publishing is a
+          merge, updating the documentation stops being a project. Pipeline work
+          can also be bought on its own as{' '}
+          <Link to="/services/docusaurus-development">docs-site engineering</Link>{' '}
+          if your content is already in Git.
         </p>
       </>
     ),
     needs: [
       'Permissions on the repository and its CI, including the ability to set branch protection.',
       'A decision on who can approve and who can merge.',
-      'Deploy tokens and any search API keys, placed in the repository secret store by someone authorised to hold them.',
+      'Deploy tokens and any search API keys, placed in the repository secret store by someone authorized to hold them.',
       'Agreement from engineering on where documentation builds run, so the pipeline is not a surprise to them.',
     ],
     ends: [
@@ -305,28 +375,33 @@ const PHASES = [
       'Publishing on merge, with a documented rollback.',
       'The pipeline definition in your repository, readable and editable by your own team.',
     ],
+    gate: 'A test pull request goes through the whole pipeline: checks, preview, review, merge, publish and revert.',
+    reading: [
+      {to: '/docs/operations/review-gates', text: 'Review gates and quality checks'},
+      {to: '/docs/operations/ci-cd-publishing', text: 'CI/CD publishing'},
+    ],
   },
   {
     n: '07',
     id: 'handoff',
     label: 'Ownership, governance and handoff',
     title: 'Hand over ownership, and mean it',
-    lead: 'The engagement ends with named owners, a written governance model and a playbook covering everything you would otherwise have to email us about.',
+    lead: 'The project ends with named owners, a written governance model and a playbook covering everything you would otherwise have to email us about.',
     summary:
-      'Record named owners per area of the documentation, agree governance for new pages and structural changes, deliver a handoff playbook covering local setup, theming, versions, redirects and deploys, and optionally hold five post-launch interventions in reserve.',
+      'Record named owners per area of the documentation, agree governance for new pages and structural changes, and deliver a handoff playbook covering local setup, theming, versions, redirects and deploys. A 30-day fix window follows delivery, with an optional release-ops retainer after it.',
     happens: (
       <>
         <p>
           Ownership is recorded in the repository, per area of the documentation
           tree, so a pull request reaches the person able to judge it.
-          Governance answers the questions that get argued about six months
+          Governance answers the questions that otherwise get argued about
           later: how a new page is proposed, who approves a change to the
           navigation, when the terminology list is updated, and how often each
           section is reviewed for staleness.
         </p>
         <p>
           The handoff playbook is written for the person who joins your team
-          next year:
+          after we have gone:
         </p>
         <List
           items={[
@@ -338,38 +413,49 @@ const PHASES = [
           ]}
         />
         <p>
-          The five interventions package is optional and costs a small extra
-          amount on top of the project fee. It covers five post-launch
-          maintenance interventions for fixes and minor updates, which is worth
-          having in the first months when the awkward questions are still
-          arriving. It is described in full on the{' '}
-          <Link to="/pricing/">pricing page</Link>.
+          Delivery is followed by a 30-day fix window: anything we delivered that
+          does not work as scoped is fixed at no charge. If you want ongoing
+          help after that, the optional release-ops retainer, from {RETAINER},
+          keeps changelogs, release notes, versioned docs and screenshots moving
+          with every release. It is described on the{' '}
+          <Link to="/services/release-notes">release notes service page</Link>.
         </p>
       </>
     ),
     needs: [
       'Named owners per documentation area, with the authority that implies.',
-      'A decision on the optional five interventions package.',
-      'A date for the handoff walkthrough, with those owners actually in the room.',
+      'A decision on whether you want the optional release-ops retainer once the fix window closes.',
+      'A date for the handoff walkthrough, with those owners actually on the call.',
       'Confirmation that your team can build, preview and deploy the site without us on the call.',
     ],
     ends: [
       'A documentation platform running in your repository, under your ownership.',
       'A governance model with named owners and a review cadence.',
       'A handoff playbook, checked into the repository next to the site it describes.',
-      'Five post-launch interventions held in reserve, if you took the package.',
+      'A 30-day fix window, starting on the delivery date.',
+    ],
+    gate: 'Your team builds, previews and deploys a change without us. That is the final sign-off.',
+    reading: [
+      {to: '/docs/operations/ownership-and-governance', text: 'Ownership and governance'},
+      {to: '/blog/saas-release-notes-template-review-gate', text: 'A SaaS release notes template with a review gate'},
     ],
   },
 ];
+
+const PHASE_COUNT = countWord(PHASES.length);
+const LINE_COUNT = countWord(SERVICE_LINES.length);
+
+const TITLE = 'How a documentation migration runs';
+const DESCRIPTION = `The ${PHASE_COUNT} phases of a docs-as-code migration, from content audit to handoff: what goes in, what comes out, and the review gate that closes each.`;
 
 const RAIL_SECTIONS = [
   {id: 'phases', label: 'The sequence'},
   {id: 'audit', label: '01 Audit'},
   {id: 'architecture', label: '02 Architecture'},
-  {id: 'implementation', label: '03 Implementation'},
-  {id: 'migration', label: '04 Migration'},
-  {id: 'enablement', label: '05 Enablement'},
-  {id: 'ci-cd', label: '06 CI/CD'},
+  {id: 'implementation', label: '03 Build'},
+  {id: 'migration', label: '04 Conversion'},
+  {id: 'enablement', label: '05 Training'},
+  {id: 'ci-cd', label: '06 Pipeline'},
   {id: 'handoff', label: '07 Handoff'},
   {id: 'what-we-need-from-you', label: 'What we need'},
   {id: 'how-long-does-a-documentation-migration-take', label: 'How long it takes'},
@@ -383,7 +469,7 @@ const CHECKLIST = [
       'A Git repository, and CI permissions including branch protection.',
       'DNS access for the domain or subdomain the documentation will live at.',
       'Analytics, if you have it.',
-      'The support ticket queue, or a list of the questions it keeps answering.',
+      'A support ticket export, or a list of the questions support keeps answering.',
     ],
   },
   {
@@ -397,11 +483,11 @@ const CHECKLIST = [
     ],
   },
   {
-    title: 'People and time',
+    title: 'People',
     items: [
       'A named owner per product area who can settle a disagreement.',
-      'Two hours for the information architecture session.',
-      'Ninety minutes for the author and reviewer training.',
+      'Someone who knows the product taxonomy, for the architecture session.',
+      'Every author and reviewer, for the training session.',
       'A subject-matter reviewer for pages marked rewrite.',
       'Authors and reviewers with repository access granted in advance.',
     ],
@@ -409,7 +495,7 @@ const CHECKLIST = [
   {
     title: 'Materials',
     items: [
-      'Logo files, colour values and licensed web fonts.',
+      'Logo files, color values and licensed web fonts.',
       'Anything living outside the platform: internal wikis, PDFs, support macros, README files, shared documents.',
       'API specifications or generated reference output, if the docs include reference material.',
       'Anything under NDA flagged as such before it is sent.',
@@ -422,17 +508,14 @@ const SCHEMA = {
   '@graph': [
     {
       '@type': 'HowTo',
-      '@id': `${ORIGIN}/process/#howto`,
-      name: 'How a documentation migration works',
-      description:
-        'The seven phases of a documentation migration off a proprietary platform onto an open-source stack the client owns: content audit, information architecture, platform implementation, content migration, author enablement, CI/CD delivery and handoff.',
-      /* No totalTime. The two-week figure is a commercial delivery SLA — two
-         business weeks, measured from the deposit and the materials, for the
-         scope a proposal names — and larger consolidations get their own
-         timeline. The method itself has no fixed duration to declare. */
-      provider: {'@id': `${ORIGIN}/#organization`},
-      inLanguage: 'en',
-      mainEntityOfPage: {'@id': `${ORIGIN}/process/`},
+      '@id': `${PAGE}#howto`,
+      name: TITLE,
+      description: `The ${PHASE_COUNT} phases of a docs-as-code migration off Zendesk Guide, Confluence, Word or Google Docs into Markdown in Git: content audit, information architecture, platform build, conversion and redirects, author training, review gates and publishing, and handoff.`,
+      /* No totalTime: the method has no fixed duration. The timeline depends
+         on the content and is written into each project's quote. */
+      provider: {'@id': ORG_ID},
+      inLanguage: 'en-US',
+      mainEntityOfPage: {'@id': PAGE},
       supply: [
         'An export of, or read access to, the current documentation platform',
         'A Git repository and CI permissions',
@@ -441,42 +524,41 @@ const SCHEMA = {
         'Authors and reviewers with repository access',
         'Brand assets and licensed web fonts',
       ].map((name) => ({'@type': 'HowToSupply', name})),
-      tool: ['Docusaurus', 'Git', 'Markdown', 'A CI/CD pipeline'].map((name) => ({
-        '@type': 'HowToTool',
-        name,
-      })),
+      tool: [
+        'Docusaurus',
+        'MkDocs',
+        'Zensical',
+        'GitBook',
+        'Git',
+        'GitHub Actions',
+        'Markdown',
+      ].map((name) => ({'@type': 'HowToTool', name})),
       step: PHASES.map((phase, index) => ({
         '@type': 'HowToStep',
         position: index + 1,
         name: phase.title,
         text: phase.summary,
-        url: `${ORIGIN}/process/#${phase.id}`,
+        url: `${PAGE}#${phase.id}`,
       })),
     },
     {
       '@type': 'WebPage',
-      '@id': `${ORIGIN}/process/`,
-      url: `${ORIGIN}/process/`,
-      name: 'How a documentation migration works',
-      description:
-        'The seven phases of a voix documentation migration, what each phase needs from the client, and what exists at the end of it.',
-      isPartOf: {'@id': `${ORIGIN}/#website`},
-      about: {'@id': `${ORIGIN}/#organization`},
-      mainEntity: {'@id': `${ORIGIN}/process/#howto`},
-      breadcrumb: {'@id': `${ORIGIN}/process/#breadcrumb`},
-      inLanguage: 'en',
+      '@id': PAGE,
+      url: PAGE,
+      name: TITLE,
+      description: DESCRIPTION,
+      isPartOf: {'@id': WEBSITE_ID},
+      about: {'@id': ORG_ID},
+      mainEntity: {'@id': `${PAGE}#howto`},
+      breadcrumb: {'@id': `${PAGE}#breadcrumb`},
+      inLanguage: 'en-US',
     },
     {
       '@type': 'BreadcrumbList',
-      '@id': `${ORIGIN}/process/#breadcrumb`,
+      '@id': `${PAGE}#breadcrumb`,
       itemListElement: [
-        {'@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/`},
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Process',
-          item: `${ORIGIN}/process/`,
-        },
+        {'@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/`},
+        {'@type': 'ListItem', position: 2, name: 'Process', item: PAGE},
       ],
     },
   ],
@@ -484,9 +566,7 @@ const SCHEMA = {
 
 export default function ProcessPage() {
   return (
-    <Layout
-      title="How a documentation migration works"
-      description="The seven phases of a documentation migration: audit, architecture, implementation, migration, enablement, CI/CD and handoff, and what each needs from you.">
+    <Layout title={TITLE} description={DESCRIPTION}>
       <StructuredData schema={SCHEMA} />
       <PageRail sections={RAIL_SECTIONS} />
 
@@ -496,20 +576,20 @@ export default function ProcessPage() {
       <main>
         <PageHeader
           eyebrow="Process"
-          title="How a documentation migration works"
-          lead="A documentation migration runs in seven phases: content audit, information architecture, platform implementation, content migration, author enablement, CI/CD delivery and handoff. This page describes each one — what happens, what we need from you, and what exists when it ends — in enough detail to follow the method whether or not you hire voix to run it."
+          title={TITLE}
+          lead={`A docs-as-code migration runs in ${PHASE_COUNT} phases: content audit, information architecture, platform build, conversion and redirects, author training, review gates and publishing, and handoff. This page describes each one by what goes in, what comes out and the review gate that closes it, in enough detail to follow the method whether or not you hire us to run it.`}
           facts={[
             {
-              label: 'Seven phases',
-              text: 'Run in order. Each one ends in something you can open and inspect.',
+              label: `${capitalize(PHASE_COUNT)} phases`,
+              text: 'Run in order. Each one ends in something you can open, inspect and approve.',
             },
             {
-              label: 'Standard delivery',
-              text: 'Within two business weeks of the deposit and the required materials arriving.',
+              label: 'Review gates',
+              text: 'The next phase starts only after you sign off the output of the last one.',
             },
             {
-              label: 'Ownership',
-              text: 'On full payment you own the deliverables: the repository, the content and the pipeline.',
+              label: 'After delivery',
+              text: 'A 30-day fix window, then an optional release-ops retainer if you want one.',
             },
           ]}
         />
@@ -519,7 +599,7 @@ export default function ProcessPage() {
           tone="paper"
           eyebrow="The sequence"
           title="What are the phases of a documentation migration?"
-          lead="A documentation migration has seven phases: audit the existing content, redesign the information architecture, build the open-source platform, convert the content and map the redirects, train the authors, automate the review and publishing pipeline, then hand over ownership. Each phase depends on the one before it, so they run in order rather than in parallel.">
+          lead={`A documentation migration has ${PHASE_COUNT} phases: audit the existing content, redesign the information architecture, build the docs-as-code platform, convert the content and map the redirects, train the authors, automate the review and publishing pipeline, then hand over ownership. Each phase depends on the one before it, so they run in order rather than in parallel.`}>
           <ol className={styles.sequence}>
             {PHASES.map((phase) => (
               <li key={phase.id} className={styles.sequenceItem}>
@@ -532,13 +612,17 @@ export default function ProcessPage() {
             ))}
           </ol>
           <p className={styles.clayAside}>
-            The phases map onto the four things voix sells. Consolidation and
-            information architecture covers phases one and two, platform
-            implementation covers three and four, enablement covers five, and
-            CI/CD delivery covers six. The seventh, handoff, is how every
-            engagement closes. The{' '}
-            <Link to="/services/">services page</Link> describes each service as
-            a piece of work you can buy on its own.
+            This page follows line 1 of our {LINE_COUNT} service lines,{' '}
+            <Link to={`/services/${MIGRATION_LINE.primarySlug}`}>
+              {MIGRATION_LINE.name.toLowerCase()}
+            </Link>
+            , because it is the flagship and has the most moving parts. The
+            other lines reuse pieces of the same sequence: ticket mining and
+            AI-ready structuring start with the same audit, localization and
+            release ops run through the same review gates, and docs-site
+            engineering is the build and pipeline phases sold on their own. The{' '}
+            <Link to="/services">services page</Link> describes every line and
+            its price.
           </p>
         </Section>
 
@@ -567,16 +651,32 @@ export default function ProcessPage() {
                   term: 'What exists at the end',
                   description: <List items={phase.ends} />,
                 },
+                {
+                  term: 'Review gate',
+                  description: phase.gate,
+                },
+                {
+                  term: 'Go deeper',
+                  description: (
+                    <List
+                      items={phase.reading.map(({to, text}) => (
+                        <Link key={to} to={to}>
+                          {text}
+                        </Link>
+                      ))}
+                    />
+                  ),
+                },
               ]}
             />
             {phase.id === 'handoff' && (
               <p className={styles.clayAside}>
                 Two commercial facts belong in this phase. On full payment you
                 own the final deliverables, while voix keeps the rights to its
-                own pre-existing tools, templates and know-how. voix also
-                retains a copy of the initial delivered project for one year,
-                after which the project lives on your Git account or your own
-                hosting.
+                own pre-existing tools, templates and know-how. And the project has
+                lived in your Git organization and on your hosting since the
+                first commit, so there is nothing to transfer and no voix login
+                to lose.
               </p>
             )}
           </Section>
@@ -588,7 +688,7 @@ export default function ProcessPage() {
           ruled
           eyebrow="Your side of the work"
           title="What we need from you"
-          lead="Delivery is measured from the day the deposit and the required materials arrive, so this checklist is the part of the timeline you control completely. Most of it can be gathered before the proposal is even signed.">
+          lead="The timeline in the quote assumes these arrive when the phases need them, so this checklist is the part of the schedule you control completely. Most of it can be gathered before the quote is even signed.">
           <Grid cols={2}>
             {CHECKLIST.map((group) => (
               <Card key={group.title} title={group.title}>
@@ -600,8 +700,13 @@ export default function ProcessPage() {
             Everything you send is used only to deliver the work, and access is
             limited to the people who need it. Nothing about your project is
             published or named without your written consent. The{' '}
-            <Link to="/confidentiality/">confidentiality policy</Link> sets that
-            out in full.
+            <Link to="/confidentiality">confidentiality policy</Link> sets that
+            out in full, and the{' '}
+            <Link to="/blog/documentation-migration-checklist">
+              documentation migration checklist
+            </Link>{' '}
+            turns this list into something you can work through before the
+            first call.
           </p>
         </Section>
 
@@ -611,23 +716,22 @@ export default function ProcessPage() {
           narrow
           eyebrow="Timing"
           title="How long does a documentation migration take?"
-          lead="Standard delivery is within two business weeks, measured from the day the deposit and the required materials arrive — not from the first conversation, and not from the day the proposal is signed.">
+          lead="It depends on how many pages move, how messy the source export is, and how quickly your review gates clear. The timeline is written into the fixed quote before work starts, so you know the date before you commit.">
           <DescriptionList
             rows={[
               {
-                term: 'When the clock starts',
+                term: 'What sets the timeline',
                 description:
-                  'The two business weeks begin once the 50% deposit is received and the materials in the checklist above are in our hands. Work always runs under a written proposal or statement of work that fixes scope, timeline and fees before anything begins.',
+                  'Page count and the state of the source. A tidy Confluence space with consistent macros moves faster than a help center with inline styling on every article, and a set with many near-duplicates needs more audit time than one that was pruned regularly.',
               },
               {
-                term: 'What that covers',
+                term: 'When the clock starts',
                 description:
-                  'A scoped migration: the seven phases above, applied to the volume of content the proposal names. The remaining 50% is due on delivery.',
+                  'When we have access to the source content and the materials in the checklist above, not at the first conversation. Every project runs under a written scope that fixes deliverables, timeline and price before anything begins.',
               },
               {
                 term: 'What is scoped separately',
-                description:
-                  'Larger consolidations are scoped individually. Several platforms merging into one, multiple products or maintained versions, or a volume of content nobody could review inside two weeks all get their own timeline written into the proposal. We would rather quote a longer timeline than miss a short one.',
+                description: `Sets above ${LARGEST_TIER} pages, several platforms merging into one, multiple products or maintained versions, and translation into other languages each get their own line in the quote. We would rather quote a longer timeline than miss a short one.`,
               },
               {
                 term: 'What moves the date',
@@ -645,17 +749,17 @@ export default function ProcessPage() {
               {
                 term: 'What it does not depend on',
                 description:
-                  'Platform licences, vendor support tickets and export windows. The stack is open source, so no part of the timeline is spent waiting for permission from a supplier.',
+                  'Your old vendor, once the export is in hand. From then on the content is plain files in your repository, so no part of the timeline waits on a supplier.',
               },
             ]}
           />
           <div className={styles.trailer}>
             <ButtonRow>
-              <Button to="/pricing/" variant="secondary">
-                How pricing and quoting work
+              <Button to="/pricing" variant="secondary">
+                Migration pricing
               </Button>
-              <Button to="/services/" variant="quiet">
-                What each phase covers as a service
+              <Button to="/blog/documentation-migration-checklist" variant="quiet">
+                The migration checklist
               </Button>
             </ButtonRow>
           </div>
@@ -663,12 +767,12 @@ export default function ProcessPage() {
 
         <CallToAction
           title="Start with the audit"
-          lead="Tell us what platform you are on, roughly how many pages it holds and who owns them. You get back a scope, a phase plan and a quote.">
-          <Button href="mailto:mariag@voix.md">Email mariag@voix.md</Button>
-          <Button to="/pricing/" variant="secondary">
+          lead="Tell us which platform you are on, roughly how many pages it holds and who owns them. You get a reply within 1 business day, then a scope, a phase plan and a fixed USD quote.">
+          <Button href={`mailto:${EMAIL}`}>Email {EMAIL}</Button>
+          <Button to="/pricing" variant="secondary">
             See pricing
           </Button>
-          <Button to="/docs/" variant="quiet">
+          <Button to="/docs" variant="quiet">
             Read the migration handbook
           </Button>
         </CallToAction>

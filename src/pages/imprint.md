@@ -1,33 +1,51 @@
 ---
 title: Imprint
-description: Provider information for voix - who is responsible for this site's content, how to reach the studio for legal inquiries, and the link disclaimer.
+description: Provider information for voix - who is responsible for this site, how to reach the studio, hosting and the disclaimer for external links.
+keywords:
+  - voix imprint
+  - voix provider information
+  - voix legal information
+  - documentation studio Chișinău
 ---
 
 # Imprint
 
-Provider information for voix.
+Provider information for voix, the documentation studio at voix.md.
 
-Last reviewed: 3 August 2026.
-
-## Responsible for content
-
-voix  
-Maria Gilca  
-Moldova  
-Email: [mariag@voix.md](mailto:mariag@voix.md)
+Last updated: September 27, 2026.
 
 ## Contact
 
-For legal inquiries, use: [mariag@voix.md](mailto:mariag@voix.md)
+Email: [mariag@voix.md](mailto:mariag@voix.md)
 
-## Disclaimer
+Email is the only contact channel, for legal inquiries as well as project
+questions. Replies go out within 1 business day.
 
-Despite careful content control, we assume no liability for the content of
-external links. The operators of linked pages are solely responsible for their
-content.
+## Hosting
 
----
+This site is a static website hosted on GitHub Pages, a service of GitHub, Inc.,
+San Francisco, California, United States. What GitHub processes when you visit
+is described in the [privacy and cookie notice](/privacy).
 
-The [terms and conditions](/terms/) govern voix engagements, and the
-[confidentiality policy](/confidentiality/) covers how client material is
-handled.
+## Responsibility for content
+
+The content of this site is written and maintained by voix, which is
+responsible for it. It is prepared with care and reviewed when services or
+prices change, but it is general information about voix and its services. It is
+not legal, financial or technical advice for your situation, and it does not
+form a contract; engagements run under a written quote and the
+[terms of service](/terms).
+
+## External links
+
+This site links to external websites for reference. Their operators are solely
+responsible for their content. The linked pages were checked when the link was
+added; if you find a link that now leads somewhere unlawful or misleading,
+email [mariag@voix.md](mailto:mariag@voix.md) and it will be removed.
+
+## Related policies
+
+The [terms of service](/terms) govern voix engagements, the
+[confidentiality policy](/confidentiality) covers how client material is
+handled, and the [privacy and cookie notice](/privacy) covers personal data and
+analytics on this site.

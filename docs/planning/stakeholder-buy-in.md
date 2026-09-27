@@ -46,7 +46,7 @@ it as follows and keep every claim traceable to something you counted.
 **Problem.** Three observations, each a number from the inventory or the
 support queue. No adjectives.
 
-**Cost of staying.** Licence + editor time + deferred exit cost over 3 years.
+**Cost of staying.** License + editor time + deferred exit cost over 3 years.
 Show the arithmetic.
 
 **Proposal.** What we build, in one sentence. Where it publishes. Who owns it
@@ -63,20 +63,20 @@ delivery, each slice shippable.
 ```
 
 The "not in scope" paragraph is the one that gets the document approved. It
-tells a sceptical reader that you understand the boundary, and it gives you
+tells a skeptical reader that you understand the boundary, and it gives you
 something to point at in month two when someone asks for a full rebrand.
 
 ## Prove it with a pilot, not a pitch
 
-The most persuasive artefact is a working preview URL containing your own
-content. Pick one small, recognisable area — the getting-started path is ideal
+The most persuasive artifact is a working preview URL containing your own
+content. Pick one small, recognizable area — the getting-started path is ideal
 because everyone has an opinion about it — and take it end to end: converted,
 restructured, in the new navigation, deployed to a preview, with search
 working.
 
 Show three things side by side in the review:
 
-1. The same page, before and after. Structure and readability, not colours.
+1. The same page, before and after. Structure and readability, not colors.
 2. The pull request that changed it. Reviewers who have never seen a diff of
    prose find this genuinely surprising, in a good way.
 3. The pipeline output: build, link check, deploy, all green, with a timestamp.
@@ -90,7 +90,7 @@ reports one negative finding is believed. One that reports only wins is not.
 ## Pre-empt the five standard objections
 
 **"Engineers will not write documentation."** Some will not. The change is
-that the ones who would, now can, without asking for a licence or leaving
+that the ones who would, now can, without asking for a license or leaving
 their editor. Show the contributor count from the pilot.
 
 **"Markdown is too technical for our writers."** Writers learn Markdown in an
@@ -103,7 +103,7 @@ denying it.
 **"We will lose SEO."** You lose ranking if URLs break or content thins.
 Neither is inevitable: permanent redirects preserve the overwhelming majority
 of link equity, and the [redirect map](../migration/redirect-mapping.md) is a
-verifiable artefact you can show. Commit to zero unmapped URLs as an acceptance
+verifiable artifact you can show. Commit to zero unmapped URLs as an acceptance
 criterion, and measure indexed pages before and after.
 
 **"Who maintains it when you leave?"** The correct answer is a named owner per
@@ -119,7 +119,7 @@ genuinely on your side, so show the growth curve.
 
 Approval decays. Protect it with a rhythm that costs almost nothing:
 
-- A fortnightly note with the burndown from the inventory CSV, three lines
+- A note every two weeks with the burndown from the inventory CSV, three lines
   long, sent to the sponsor whether or not there is news.
 - A preview link in every note, so progress is inspectable rather than
   reported.

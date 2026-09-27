@@ -14,7 +14,7 @@ keywords:
 # Navigation models
 
 Navigation is the only part of your information architecture the reader can
-see. A sidebar is a claim about how the product is organised, and if that claim
+see. A sidebar is a claim about how the product is organized, and if that claim
 does not match how people think about the product, no amount of search tuning
 rescues it. Pick the model deliberately, write it down as an explicit
 configuration, and change it on purpose.
@@ -149,7 +149,7 @@ engine, deep in the tree, with no context. Design for that arrival:
 ## Changing navigation without breaking the web
 
 Navigation changes move URLs, and moved URLs break inbound links, support
-macros and in-product help. Before you reorganise, read
+macros and in-product help. Before you reorganize, read
 [redirect mapping](../migration/redirect-mapping.md) and treat every path
 change as a redirect obligation.
 

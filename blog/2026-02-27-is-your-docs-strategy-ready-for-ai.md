@@ -1,122 +1,94 @@
 ---
 slug: is-your-docs-strategy-ready-for-ai
 title: Is your documentation strategy ready for AI?
+date: 2026-02-27T15:00:00Z
 authors: [voix]
-tags: [docs-strategy, docs-architecture, governance]
-description: Seven architecture decisions, from a single source of truth to metadata and access control, that decide whether documentation is usable by AI.
+tags: [docs-strategy, ai-ready-content, docs-architecture, governance]
+description: The seven strategy decisions, from source of truth and bot scope to metadata, permissions and evaluation, that decide whether AI can use your docs.
 keywords:
   - AI ready documentation
-  - documentation architecture
-  - content metadata
-  - single source of truth
-  - docs as code
+  - documentation strategy for AI
+  - knowledge base for AI support bot
+  - RAG documentation structure
+  - documentation metadata
+  - single source of truth documentation
+image: /img/og-default.png
 ---
 
-Your documentation is one of your most strategic product assets. But in many
-teams, it is still scattered across legacy tools, shared drives, and isolated
-portals that do not sync.
+Your documentation now has a second audience. Besides the customers and support agents who read it, there are support bots, in-product assistants, AI search engines and your customers' own AI tools, all pulling passages out of your docs and presenting them as answers. These readers do not browse your navigation, do not notice that a page is three releases old and do not know that two pages contradict each other. Whether they give good answers depends far less on which AI product you buy than on decisions about your content that most teams have not made yet.
 
 <!-- truncate -->
 
-The challenge is no longer just writing content. The challenge is delivering
-accurate knowledge, securely and at scale, to users, support teams, and AI
-systems.
+This is a strategy piece: the decisions to make before, or alongside, deploying AI on your documentation. If you already have a bot live and it is giving wrong answers, the diagnosis-level companion is [why your support bot hallucinates](/blog/why-your-support-bot-hallucinates).
 
-At voix, we design documentation platforms that turn static files into governed,
-AI-ready knowledge systems.
+## Why AI changes the documentation brief
 
-## 1. Build a single source of truth
+Human readers compensate for a lot. They notice a screenshot looks outdated, skim past an irrelevant section, or ask a colleague when two pages disagree. Retrieval-based AI systems do none of that. They search your content for passages that look relevant, hand those passages to a model and let it compose an answer. A passage that is stale, out of context or meant for a different audience becomes a confident answer anyway.
 
-When docs live in multiple tools, version drift is guaranteed. One portal
-shows an old workflow while the updated process sits somewhere else.
+So the brief changes. Documentation has always needed to be correct and findable. Now every section also needs to make sense on its own, say who and what it applies to, and come from a source someone is accountable for. Those are content strategy decisions, not AI decisions, and they are the same seven we work through with every team.
 
-Consolidating docs into one governed source of truth solves this:
+## 1. Decide what the source of truth is
 
-- updates happen once, then flow everywhere
-- teams work from the same approved version
-- users stop seeing contradictory instructions
+When documentation lives in a help center, a wiki, a shared drive and a set of PDFs, an AI system indexing all of them will find every contradiction between them. The first decision is which source is authoritative for each kind of content, and what is deliberately excluded from AI indexing: drafts, internal notes, old release-specific PDFs, raw ticket transcripts.
 
-## 2. Make content portable and integration-ready
+Consolidating is usually part of the answer, but the decision comes first. Moving everything into one platform without deciding what is authoritative just moves the contradictions to one place.
 
-A modern documentation platform should not be a silo. It should connect to your
-product, support, and learning ecosystems.
+## 2. Decide what the bot may answer
 
-That means open formats, structured content, and API-friendly delivery so docs
-can be reused across portals, in-app help, chat assistants, and internal tools.
+A support bot needs a scope, the same way a new support hire does. Which topics can it answer from documentation, which should it route to a human, and which should it never touch? Refunds, legal terms, security incidents and account-specific investigations are common exclusions.
 
-## 3. Design for modular reuse
+This is a policy decision for support leadership, not a configuration detail. Written down, it tells you which content has to be excellent, and which topics need an escalation path instead of an article.
 
-Teams lose time rewriting the same instructions for different audiences.
-Component-level content architecture fixes that.
+## 3. Decide what structure content follows
 
-Instead of duplicating content, you define reusable blocks for procedures,
-policies, and references, then assemble them into multiple outputs with clear
-ownership and lifecycle controls.
+AI systems typically retrieve sections, not whole pages. A section that depends on the previous page, hides its point under a vague heading or mixes three topics retrieves badly and reads worse out of context.
 
-## 4. Add metadata that AI can actually use
+The structural rules that help most are the ones that already help human readers: one job per page, headings that state the question or task, self-contained sections and consistent templates for each content type. We make the longer argument in [why documentation structure beats writing style](/blog/why-doc-structure-matters), and the handbook page on [content types and templates](/docs/architecture/content-types-and-templates) has the templates.
 
-AI search only works when content is structured and tagged properly.
+## 4. Decide what metadata every page carries
 
-Strong metadata improves:
+Metadata is how an AI system tells an enterprise-plan instruction from a starter-plan one, or the mobile app's steps from the web app's. The fields we usually start with: product area, plan, platform, version where relevant, audience, owner and last review date.
 
-- semantic retrieval
-- faceted navigation
-- relevance by role, region, and product area
-- deduplication and content quality checks
+Two rules keep metadata useful. Keep the schema small enough that every field is always filled in, and state the most important applicability in the text as well, near the top of the page. Metadata helps retrieval filter; visible text helps the model respect the limitation when it writes the answer.
 
-Without architecture and tagging, AI produces noisy answers from partial or
-outdated context.
+## 5. Decide who can see what
 
-## 5. Automate publishing and governance
+Many teams have public docs, customer-only docs and internal notes, and it is easy for an AI project to blur those lines. An internal troubleshooting note indexed by a public-facing bot is a disclosure incident waiting for the right question.
 
-Manual uploads and ad hoc publishing create delays and errors.
+Decide the visibility tiers explicitly, make sure each page's tier is recorded, and make sure every AI system indexes only what its audience may see. If your platform cannot enforce that separation, keep separate indexes.
 
-With Docs-as-Code workflows, CI/CD pipelines, and quality gates, you can:
+## 6. Decide how content stays current
 
-- publish faster with fewer regressions
-- enforce link, style, and structural checks
-- maintain audit trails across every content change
+AI does not make stale content less harmful; it makes it more visible. The question is how documentation changes when the product changes. The answer we recommend is the one that works without AI too: documentation in the definition of done for each feature, named owners for each section and a review cadence for pages nobody has touched in a year. The handbook page on [ownership and governance](/docs/operations/ownership-and-governance) covers the setup.
 
-## 6. Measure usage, not just page views
+## 7. Decide how you will know it works
 
-If you only track page opens, you miss how documentation is actually used.
+Before launch, build a set of real customer questions, drawn from support tickets, with the page that should answer each one and the facts a correct answer must include. Run it before launch, after major content changes and after any change to the AI configuration. Without that, every debate about whether the bot is "getting better" is anecdote against anecdote. Ticket mining is the fastest way to build the question set, and it doubles as a list of content gaps.
 
-Operational analytics help teams see where users drop off, what content is
-reused, and which pages drive ticket deflection. That data makes content
-strategy measurable and improvable.
+## A note on languages
 
-## 7. Protect access with enterprise controls
+If you serve customers in more than one language, decide whether the AI answers from translated documentation or translates answers on the fly from the English source. Translated source content gives you control over terminology and review; on-the-fly translation is cheaper and less predictable. Many teams end up with a mix: reviewed translations for high-traffic and high-risk content, machine translation for the long tail. Our [localization and LQA service](/services/localization-lqa) covers the reviewed part, in any language pair, with Romanian and Russian in-house.
 
-Documentation must be accessible and secure at the same time.
+## The short version
 
-Role-based access, SSO integration, and environment-level controls let you
-deliver external and internal content safely without fragmenting your platform.
-
-## Final point
-
-AI readiness is not a plugin. It is a content architecture decision.
-
-Teams that invest in migration, structure, metadata, and governance now are the
-ones that will get reliable results from AI later.
+AI readiness is not a plugin you install. It is a set of content decisions: what is authoritative, what is in scope, how content is structured and tagged, who can see it, how it stays current and how you measure answers. Teams that make those decisions get reliable results from whichever AI product they choose. Teams that skip them get a fluent interface to their existing content problems.
 
 ## Frequently asked questions
 
-### What changes first: tools or structure?
+### Should the content or the AI tool come first?
 
-Structure first. Tool choices are easier and safer once information types,
-metadata, and governance are defined.
+Make the content decisions first, or at least in parallel. Tool choices are easier once you know your source of truth, scope, structure and visibility rules, and most tools will perform far better on well-structured content.
 
-### Can we become AI-ready without rewriting everything?
+### Is AI readiness possible without rewriting everything?
 
-Yes. The work phases well. Prioritize critical docs, add metadata, then
-introduce templates and standards over time.
+Yes. Prioritize the content behind your most common questions, apply templates and metadata there first, retire duplicates and stale pages, then extend the standards to the rest over time.
 
-### Do we need to replace our LMS or support portal?
+### Does AI readiness require a platform move?
 
-Not always. A well-designed documentation platform can integrate with existing
-systems while centralizing ownership and quality controls.
+Not always. What matters is that the content is structured, tagged and governed. Some teams can do that in their current platform; others find that a move to docs as code is the cleanest way to get version control, review and consistent structure.
 
-### How do we avoid migration disruption?
+### Who should own AI readiness?
 
-Use phased rollouts, redirect planning, automated validation, and contributor
-training so the operating model is stable before full cutover.
+The documentation owner, working with support leadership on scope and with engineering on the retrieval setup. It fails when it is treated as purely an engineering project.
+
+If you want an outside view on where your documentation stands, our [AI-ready documentation service](/services/ai-ready-documentation) starts with a $2,500 audit covering these seven decisions, with implementation from $6,000, and [support-ticket mining](/services/support-ticket-knowledge-base) builds the question set and fills the gaps. Tell us what AI tools you use or plan to use through the [contact page](/contact). We reply within 1 business day.

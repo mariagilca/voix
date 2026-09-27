@@ -16,7 +16,7 @@ keywords:
 Scope a migration from the [content inventory](./content-inventory.md), not
 from a page count. Two hundred reference pages generated from an API spec and
 two hundred hand-written tutorials with screenshots are the same number and a
-five-fold difference in effort. This page turns inventory columns into an
+very different amount of effort. This page turns inventory columns into an
 estimate, splits the estimate into slices you can ship, and puts them in an
 order that surfaces the expensive surprises in week one instead of week nine.
 
@@ -27,19 +27,21 @@ conversion, and editorial decisions are bounded by how much attention subject
 matter experts can give you. Mechanical conversion of a clean export is fast
 enough to be a rounding error; deciding what each page should say is not.
 
-Estimate bottom-up from disposition, because the four dispositions differ by an
-order of magnitude in cost:
+Estimate bottom-up from disposition, because the four dispositions differ
+sharply in cost:
 
 | Disposition | What the work is | Relative effort |
 | --- | --- | --- |
-| Keep | Convert, fix frontmatter, spot check | 1x (the baseline unit) |
-| Merge | Read 2-5 pages, write one, redirect the rest | 4-6x |
-| Rewrite | Interview an expert, restructure, re-verify | 8-15x |
-| Archive | Choose a redirect target, remove | 0.2x |
+| Keep | Convert, fix frontmatter, spot check | The baseline unit |
+| Merge | Read 2-5 pages, write one, redirect the rest | Several baseline units |
+| Rewrite | Interview an expert, restructure, re-verify | The most expensive row, bounded by expert time |
+| Archive | Choose a redirect target, remove | A fraction of a baseline unit |
 
 Pick your own baseline unit by actually converting ten representative "keep"
-pages and timing it. A borrowed number is worthless; ten pages of your own
-content takes an afternoon and makes the rest of the estimate defensible.
+pages and timing it, then time a few merges and rewrites the same way. A
+borrowed number is worthless, including any multiplier you read in a guide;
+ten pages of your own content takes an afternoon and makes the rest of the
+estimate defensible.
 
 Then add the fixed costs, which do not scale with page count and which people
 routinely forget: platform setup and theming, sidebar and navigation build,
@@ -77,7 +79,7 @@ important.
 3. **The highest-traffic area.** Now that the pipeline is proven, do the pages
    that carry the traffic, while you still have the schedule to be careful with
    their redirects.
-4. **The long tail.** Bulk, low-variance, parallelisable, and the part you can
+4. **The long tail.** Bulk, low-variance, parallelizable, and the part you can
    hand to more people.
 5. **Archive and stubs last.** Cheap, mechanical, and a useful buffer if the
    schedule slips.
@@ -104,7 +106,7 @@ cdnctl cache purge docs.example.com
 
 ## Budget the parts people forget
 
-- **Search.** New site, new index, new relevance behaviour. Budget a week of
+- **Search.** New site, new index, new relevance behavior. Budget a week of
   tuning and a list of the twenty queries that must return the right page.
 - **In-product help links.** Deep links from the application into docs are
   owned by engineering, not by you. Find them early with a code search; they
@@ -127,4 +129,4 @@ progress report that takes one command to produce.
 With scope and sequence settled, the remaining planning problem is people:
 [getting stakeholder buy-in](./stakeholder-buy-in.md). For how an engagement
 with an outside team maps onto these slices, see
-[our process](/process/).
+[our process](/process).

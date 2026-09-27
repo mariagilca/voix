@@ -1,19 +1,14 @@
-# image_url is absolute: Docusaurus copies it straight into the BlogPosting
-# JSON-LD, and a root-relative path is not a resolvable URL in structured data.
+# One author, the studio. The url is absolute because Docusaurus copies it
+# straight into the BlogPosting JSON-LD.
 
 voix:
   name: voix
-  title: Documentation migration studio
-  url: https://www.voix.md/about/
-  image_url: https://www.voix.md/img/logo.svg
-  page: true
-
-maria:
-  name: Maria Gilca
-  title: Documentation architect
+  title: Documentation studio
   description: >-
-    Documentation architect and founder of voix. Writes about migrating product
-    documentation off proprietary platforms onto stacks teams own.
-  url: https://www.voix.md/about/
-  image_url: https://www.voix.md/img/logo.svg
-  page: true
+    voix is a documentation studio in Chișinău, Moldova, that moves SaaS
+    teams onto docs-as-code stacks they own and structures their content so
+    support bots and search can use it. We offer senior documentation work at
+    EU rates, from migrations and knowledge bases to localization and release
+    operations.
+  url: https://voix.md/about
+  page: false

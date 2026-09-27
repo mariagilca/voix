@@ -39,7 +39,7 @@ the quarter. A migration worth doing changes four things at once:
   in files you can grep, diff and review.
 - **Structure** — an accumulated page tree becomes a deliberate information
   architecture with named content types.
-- **Workflow** — "someone with an editor licence publishes it" becomes a pull
+- **Workflow** — "someone with an editor license publishes it" becomes a pull
   request with automated checks.
 - **Ownership** — the content lives in a repository you control and can move
   again, cheaply, to somewhere else.
@@ -63,7 +63,7 @@ If you are building the business case rather than the pipeline, read
 [getting stakeholder buy-in](./planning/stakeholder-buy-in.md), then hand the
 rest to whoever will do the work.
 
-## How is the handbook organised?
+## How is the handbook organized?
 
 Four sections, in the order the work actually happens.
 
@@ -104,8 +104,17 @@ answers the next obvious question rather than to a general index.
 It will not tell you which platform to pick, because the answer depends on who
 maintains it after you. It will not benchmark tools against each other with
 numbers we have not measured. It will not claim a migration is quick — most of
-the cost is editorial judgement about content, and no tool removes that.
+the cost is editorial judgment about content, and no tool removes that.
 
-It also does not sell anything. If you want to know what an outside team would
-take on, that is what [our services page](/services/) is for; this handbook is
-written so you can do the work without one.
+It also does not sell anything. Migration is one of the seven service lines
+voix offers, alongside support-ticket mining, AI-ready content structuring,
+localization and LQA, docs-site engineering and accessibility, release ops, and
+multilingual AI data work; the [services page](/services) describes all seven.
+This handbook is written so you can run a migration without an outside team.
+
+## Related guides
+
+- [Documentation migration checklist](/blog/documentation-migration-checklist)
+  — the steps in this handbook as a checklist you can work through.
+- [Documentation migration service](/services/documentation-migration) — what
+  an outside team takes on when you would rather not run it yourself.

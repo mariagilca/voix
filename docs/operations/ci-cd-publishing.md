@@ -89,7 +89,7 @@ Four details that are easy to get wrong:
 - **`npm ci`, never `npm install`.** The lockfile is the reproducibility
   guarantee; `install` will happily resolve a new minor version of a
   transitive dependency and change your output.
-- **`concurrency` without `cancel-in-progress`.** Cancelling a half-finished
+- **`concurrency` without `cancel-in-progress`.** Canceling a half-finished
   deploy leaves the site in an undefined state. Queue instead.
 - **Least-privilege permissions**, declared at the workflow level rather than
   inherited.
@@ -100,7 +100,7 @@ output directory configured in the host's dashboard. What matters is that the
 build runs on a clean machine from a lockfile, so "works on my laptop" stops
 being a category of problem.
 
-## Preview deploys are the feature that changes behaviour
+## Preview deploys are the feature that changes behavior
 
 Reviewing prose as a diff is fine for a typo and useless for a restructured
 page. A per-pull-request preview URL is what makes non-technical reviewers able
@@ -185,10 +185,17 @@ git push origin main
 
 ## What belongs in the pipeline, and what does not
 
-Publishing automation is not a substitute for editorial judgement. The pipeline
+Publishing automation is not a substitute for editorial judgment. The pipeline
 should enforce everything objectively checkable — links, structure, metadata,
 terminology — and refuse to enforce anything else, because a linter that
 argues about wording gets switched off. The boundary between the two is drawn
 in [review gates and quality checks](./review-gates.md), and the human side of
 it is defined by
 [ownership and governance](./ownership-and-governance.md).
+
+## Related guides
+
+- [Docusaurus development](/services/docusaurus-development) — pipeline, preview
+  deploys and site engineering, billed hourly or daily.
+- [A SaaS release notes template with a review gate](/blog/saas-release-notes-template-review-gate)
+  — publishing on merge applied to release notes.

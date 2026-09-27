@@ -1,83 +1,102 @@
+# Every tag a post uses must be defined here (onInlineTags: 'throw'). Each tag
+# carries its own description so tag pages never share one meta description.
+
 docs-migration:
   label: Docs Migration
   permalink: /docs-migration
-  description: Moving documentation from proprietary tools to open-source stacks.
+  description: Moving documentation off proprietary platforms onto docs-as-code stacks a team owns.
 
 docs-as-code:
   label: Docs as Code
   permalink: /docs-as-code
-  description: Git-based documentation workflows with CI/CD and quality checks.
+  description: Git-based documentation workflows with review, CI/CD publishing and automated quality checks.
 
 content-structure:
   label: Content Structure
   permalink: /content-structure
-  description: Patterns that make documentation easier to navigate and maintain.
+  description: Page types, templates and patterns that keep documentation findable and maintainable.
 
 developer-experience:
   label: Developer Experience
   permalink: /developer-experience
-  description: Documentation practices that improve onboarding and usability.
+  description: Documentation practices that make onboarding, contribution and daily use easier.
 
 information-architecture:
   label: Information Architecture
   permalink: /information-architecture
-  description: Taxonomy, navigation, and information models for documentation.
+  description: Taxonomy, navigation and vocabulary decisions for documentation that keeps growing.
 
 docs-architecture:
   label: Docs Architecture
   permalink: /docs-architecture
-  description: Platform and system design decisions for scalable documentation.
+  description: Platform and system design decisions behind documentation sites that scale.
 
 governance:
   label: Governance
   permalink: /governance
-  description: Ownership, standards, and lifecycle controls for docs operations.
+  description: Ownership, standards, review cadence and lifecycle rules for documentation operations.
 
 docs-strategy:
   label: Docs Strategy
   permalink: /docs-strategy
-  description: Documentation planning tied to product and support outcomes.
+  description: Documentation planning tied to product, support and revenue outcomes for SaaS teams.
 
 content-audit:
   label: Content Audit
   permalink: /content-audit
-  description: Inventorying documentation, classifying rot, and deciding what moves.
+  description: Inventorying documentation, classifying rot and deciding what moves, merges or goes.
 
 redirects:
   label: Redirects
   permalink: /redirects
-  description: URL continuity, redirect maps, and link preservation during a migration.
+  description: Redirect maps, URL continuity and search visibility during a documentation migration.
 
-# Tags inherited from the studio's earlier portfolio work. Defined here so the
-# tag pages carry their own description instead of falling back to the blog's,
-# which would leave six indexable pages sharing one meta description.
+confluence:
+  label: Confluence
+  permalink: /confluence
+  description: Exporting, converting and redirecting documentation that lives in Atlassian Confluence.
 
-process:
-  label: Process
-  permalink: /process-notes
-  description: How the work runs, from first conversation through handover.
+zendesk:
+  label: Zendesk
+  permalink: /zendesk
+  description: Zendesk help centers and ticket data, from article export to redirect rules and mining.
 
-pricing:
-  label: Pricing
-  permalink: /pricing-notes
-  description: How projects are scoped, quoted, and paid for.
+docusaurus:
+  label: Docusaurus
+  permalink: /docusaurus
+  description: Building, configuring and maintaining documentation sites and help centers on Docusaurus.
 
-portfolio:
-  label: Portfolio
-  permalink: /portfolio
-  description: Building and maintaining a portfolio site on an open-source stack.
+mkdocs:
+  label: MkDocs
+  permalink: /mkdocs
+  description: MkDocs, Material for MkDocs and Zensical, including maintenance status and migration options.
 
-maintenance:
-  label: Maintenance
-  permalink: /maintenance
-  description: Keeping a published site current after launch.
+gitbook:
+  label: GitBook
+  permalink: /gitbook
+  description: GitBook as a hosted documentation platform, compared with self-hosted docs-as-code options.
 
-voice:
-  label: Voice
-  permalink: /voice
-  description: Finding and holding a consistent voice across written work.
+accessibility:
+  label: Accessibility
+  permalink: /accessibility
+  description: WCAG 2.2 AA issues in documentation sites and how to test for them before users hit them.
 
-acting:
-  label: Acting
-  permalink: /acting
-  description: Portfolio guidance for performers and casting submissions.
+ai-ready-content:
+  label: AI-Ready Content
+  permalink: /ai-ready-content
+  description: Structuring documentation so retrieval-based support bots and AI search answer correctly.
+
+support-knowledge-base:
+  label: Support Knowledge Base
+  permalink: /support-knowledge-base
+  description: Turning support tickets into knowledge base articles and FAQs that customers actually find.
+
+release-notes:
+  label: Release Notes
+  permalink: /release-notes
+  description: Templates, review gates and publishing workflows for SaaS release notes and changelogs.
+
+localization:
+  label: Localization
+  permalink: /localization
+  description: Multilingual documentation, translation workflows and language support in docs platforms.

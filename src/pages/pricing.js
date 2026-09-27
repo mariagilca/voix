@@ -15,152 +15,290 @@ import {
 } from '@site/src/components/site';
 import styles from './pricing.module.css';
 
-const SITE = 'https://www.voix.md';
-const PAGE = `${SITE}/pricing/`;
-const EMAIL = 'mariag@voix.md';
+import {
+  SITE_URL as SITE,
+  EMAIL,
+  SERVICES,
+  PRICES,
+  EUR_PER_USD,
+  eur,
+  formatPrice,
+  ORG_ID,
+} from '@site/src/site.mjs';
+
+const PAGE = `${SITE}/pricing`;
+
+const TITLE = `Pricing: docs-as-code migrations from ${formatPrice(PRICES.migration.tiers[0].usd)}`;
+
+const DESCRIPTION = `Published USD prices: docs-as-code migrations from ${formatPrice(PRICES.migration.tiers[0].usd)}, ticket-to-KB from ${formatPrice(PRICES.ticketMining.usd)}, AI-ready audits ${formatPrice(PRICES.aiReady.auditUsd)}, localization ${formatPrice(PRICES.localization.perWordUsd)}/word, Docusaurus ${formatPrice(PRICES.docsEngineering.hourlyUsd)}/hr.`;
 
 const RAIL = [
   {id: 'what-it-costs', label: 'What it costs'},
-  {id: 'what-drives-the-quote', label: 'What drives the quote'},
+  {id: 'rates', label: 'Rates'},
   {id: 'what-the-fee-covers', label: 'What the fee covers'},
   {id: 'payment-and-terms', label: 'Payment and terms'},
-  {
-    id: 'how-much-does-a-documentation-migration-cost',
-    label: 'Straight answer',
-  },
+  {id: 'are-the-prices-public', label: 'Straight answer'},
 ];
 
 const HEADER_FACTS = [
   {
-    label: 'Model',
-    text: 'One-time fee per project. No subscription and no per-seat cost.',
+    label: 'List prices',
+    text: 'Every service line has a published price in US dollars.',
   },
   {
-    label: 'Payment',
-    text: '50% at signing, 50% on delivery, both set in a written proposal.',
+    label: 'EUR',
+    text: `EUR on request, at the USD price × ${EUR_PER_USD}.`,
   },
   {
-    label: 'Standard delivery',
-    text: 'Two business weeks from the deposit and the materials the work needs.',
+    label: 'Quote',
+    text: 'A fixed price in writing after a scoping call.',
   },
 ];
 
 const QUOTE_DRIVERS = [
   {
-    term: 'Page count',
-    description:
-      'How many pages actually move. Most documentation sets carry pages nobody has opened in a year, and the audit separates what migrates from what gets archived. The archived pile is the cheap part.',
+    term: 'Docusaurus development',
+    description: `${formatPrice(PRICES.docsEngineering.hourlyUsd)} per hour or ${formatPrice(PRICES.docsEngineering.dailyUsd)} per day, for components, search, versioning, performance and fixes on the docs site.`,
   },
   {
-    term: 'Source systems',
-    description:
-      'One export from one platform is a straight run. Content split across a help centre, an internal wiki, a shared drive and a handful of README files means several extraction paths, several formats, and one merge that has to reconcile them.',
+    term: 'WCAG 2.2 AA audit',
+    description: `From ${formatPrice(PRICES.accessibility.auditFromUsd)}, depending on the size of the site. You get a prioritized, developer-ready fix list; remediation is billed at the development rate.`,
   },
   {
-    term: 'Rewrite vs convert',
-    description:
-      'Converting clean, structured content is mechanical work. Pages written in a WYSIWYG editor, with styling baked into the markup and no consistent heading levels, have to be rewritten rather than converted, and rewriting is priced as writing.',
+    term: 'Release ops',
+    description: `Retainer from ${formatPrice(PRICES.releaseOps.retainerMonthlyFromUsd)} per month: release notes, changelogs, versioned docs and screenshot or GIF refreshes for every release.`,
   },
   {
-    term: 'Redirects',
-    description:
-      'If the current URLs are public and indexed, every one of them needs a mapped redirect and a link check before launch. If the docs are internal, or the domain is changing anyway, that work disappears from the quote.',
+    term: 'Localization and LQA',
+    description: `${formatPrice(PRICES.localization.perWordUsd)} per word for translation or MT post-editing, ${formatPrice(PRICES.localization.lqaHourlyUsd)} per hour for LQA. Any language pair; Romanian and Russian in-house, others via vetted partner linguists.`,
   },
   {
-    term: 'Authors to train',
-    description:
-      'Training two engineers who already work in Git is a short session. Onboarding a mixed group of writers, support leads and product managers who have never opened a pull request takes structured sessions and written guides they can use after handoff.',
+    term: 'Multilingual AI data',
+    description: `${formatPrice(PRICES.aiEvaluation.hourlyUsd)} per hour for rating, evaluation and red-teaming of model output, in any language.`,
   },
   {
-    term: 'Versioning',
+    term: 'What moves a quote',
     description:
-      'Publishing a single current version is simpler than maintaining several released versions side by side, each with its own navigation, its own redirects and its own release workflow.',
+      'Page or ticket count, the source platform and how clean its export is, the number of languages, and the deadline. They set the fixed price up front; nothing is added to it later without your written approval.',
   },
 ];
 
 const SCOPE_GROUPS = [
   {
     index: '01',
-    title: 'Audit and architecture',
+    title: 'Scoping',
     items: [
-      'Content audit and migration map',
-      'Information architecture redesign',
-      'Search and navigation optimisation',
+      'A scoping call and a written scope',
+      'A fixed price in USD, EUR on request',
+      'A delivery date for each slice',
     ],
   },
   {
     index: '02',
-    title: 'Platform and pipeline',
+    title: 'The work',
     items: [
-      'Docusaurus implementation',
-      'Versioning and release workflow',
-      'CI/CD publishing setup',
+      'All writing, conversion, translation or engineering in the scope',
+      'Partner linguists for languages beyond Romanian and Russian',
+      'The scripts and tooling we use to do the work',
     ],
   },
   {
     index: '03',
-    title: 'Standards and people',
+    title: 'Review',
     items: [
-      'Authoring standards and templates',
-      'Contributor onboarding and training',
-      'Governance and ownership model',
+      'Delivery in slices, reviewed as pull requests',
+      'Revisions within the agreed scope',
+      'Link, redirect and build checks before launch',
     ],
   },
   {
     index: '04',
-    title: 'Launch and handoff',
+    title: 'Handover',
     items: [
-      'QA, redirects and link checks',
-      'Launch support and handoff playbook',
-      'Post-launch iteration plan',
+      'The repository, the content and the redirect map',
+      'A README for building and publishing',
+      'A 30-day fix window after delivery',
     ],
   },
 ];
 
 const TERMS = [
   {
-    term: 'Deposit',
+    term: 'Fixed-price projects',
     description:
-      '50% of the agreed fee at contract signing. Work begins once it has been received.',
+      'Invoiced in slices, as each part of the agreed scope is delivered and reviewed.',
   },
   {
-    term: 'Balance',
-    description: 'The remaining 50% is due on delivery.',
+    term: 'Hourly, daily and retainers',
+    description:
+      'Invoiced monthly. Hours and days are logged against the written scope they belong to.',
   },
   {
-    term: 'Delivery',
+    term: 'Fix window',
     description:
-      'Standard delivery is within two business weeks of the deposit and the materials the project depends on. Late materials move the date.',
+      'Defects in what we delivered are fixed at no charge during the 30-day fix window after delivery.',
   },
   {
-    term: 'Scope changes',
+    term: 'Response time',
     description:
-      'Anything outside the agreed proposal needs written approval before it is built, so the fee never moves quietly.',
+      'We reply to email within 1 business day, before the project starts and while it runs.',
   },
   {
-    term: 'Bugs',
-    description:
-      'Defects voix introduces are fixed at no charge. Defects caused by changes made on your side are quoted case by case and capped at 500 EUR.',
+    term: 'Currency',
+    description: `Prices are quoted in USD. EUR is available on request at the USD price × ${EUR_PER_USD}, and the currency in the quote is the currency on the invoice.`,
   },
   {
-    term: 'Ownership',
+    term: 'Taxes and changes',
     description:
-      'On full payment you own the final deliverables. voix keeps the rights to its own pre-existing tools, templates and know-how.',
+      'All prices exclude taxes. Anything outside the agreed scope needs written approval before it is built, so the price never moves quietly.',
   },
 ];
 
 const FIRST_EMAIL = [
-  'A link to your current documentation, or an export if it sits behind a login',
-  'A rough page count, even an order of magnitude',
-  'Every system the content lives in today, including wikis and shared drives',
-  'Whether the current URLs are public and have to keep working',
-  'Whether more than one version has to be published at a time',
-  'Who will be writing documentation after handoff, and how many of them',
-  'Any date the migration has to land before',
+  'A link to your current docs or help center, or an export if it sits behind a login',
+  'A rough page count, or a ticket count for knowledge-base work',
+  'The source platform: Zendesk, Confluence, Word, Google Docs or something else',
+  'The target platform, if you have one in mind: Docusaurus, MkDocs/Zensical or GitBook',
+  'The languages you publish in today and the ones you want to add',
+  'Any deadline the project has to meet',
 ];
 
 const ANSWER =
-  'A documentation migration from voix is a single one-time project fee, quoted after a scope review rather than published as a list price, because the cost is driven by how much of your content has to be rewritten rather than converted and that cannot be read off a page count.';
+  'Yes. Every service line has a list price in US dollars on this page, because you should know whether a project fits your budget before you spend time on a call. The scoping call only decides where your project sits against that price.';
+
+/* ---------------------------------------------------------------- schema -- */
+
+const serviceName = (slug) => SERVICES.find((s) => s.slug === slug).name;
+
+/**
+ * One Offer per published price, built from PRICES so the markup and the
+ * visible numbers cannot drift apart. `from` prices use minPrice.
+ */
+function offer({name, slug, anchor, spec}) {
+  return {
+    '@type': 'Offer',
+    name,
+    url: `${PAGE}#${anchor}`,
+    priceCurrency: 'USD',
+    priceSpecification: {priceCurrency: 'USD', ...spec},
+    availability: 'https://schema.org/InStock',
+    seller: {'@id': ORG_ID},
+    itemOffered: {
+      '@type': 'Service',
+      name: serviceName(slug),
+      url: `${SITE}/services/${slug}`,
+      provider: {'@id': ORG_ID},
+    },
+  };
+}
+
+const OFFERS = [
+  ...PRICES.migration.tiers.map((tier) =>
+    offer({
+      name: `Docs-as-code migration, up to ${tier.maxPages} pages`,
+      slug: 'documentation-migration',
+      anchor: 'what-it-costs',
+      spec: {'@type': 'PriceSpecification', minPrice: tier.usd},
+    }),
+  ),
+  offer({
+    name: `Support tickets to knowledge base, per ${PRICES.ticketMining.perTickets} tickets`,
+    slug: 'support-ticket-knowledge-base',
+    anchor: 'what-it-costs',
+    spec: {
+      '@type': 'UnitPriceSpecification',
+      minPrice: PRICES.ticketMining.usd,
+      referenceQuantity: {
+        '@type': 'QuantitativeValue',
+        value: PRICES.ticketMining.perTickets,
+        unitText: 'tickets',
+      },
+    },
+  }),
+  offer({
+    name: 'AI-ready documentation audit',
+    slug: 'ai-ready-documentation',
+    anchor: 'what-it-costs',
+    spec: {'@type': 'PriceSpecification', price: PRICES.aiReady.auditUsd},
+  }),
+  offer({
+    name: 'AI-ready documentation implementation',
+    slug: 'ai-ready-documentation',
+    anchor: 'what-it-costs',
+    spec: {'@type': 'PriceSpecification', minPrice: PRICES.aiReady.implementationFromUsd},
+  }),
+  offer({
+    name: 'Docusaurus development, hourly',
+    slug: 'docusaurus-development',
+    anchor: 'rates',
+    spec: {
+      '@type': 'UnitPriceSpecification',
+      price: PRICES.docsEngineering.hourlyUsd,
+      unitCode: 'HUR',
+      unitText: 'hour',
+    },
+  }),
+  offer({
+    name: 'Docusaurus development, daily',
+    slug: 'docusaurus-development',
+    anchor: 'rates',
+    spec: {
+      '@type': 'UnitPriceSpecification',
+      price: PRICES.docsEngineering.dailyUsd,
+      unitCode: 'DAY',
+      unitText: 'day',
+    },
+  }),
+  offer({
+    name: 'WCAG 2.2 AA docs accessibility audit',
+    slug: 'docs-accessibility-audit',
+    anchor: 'rates',
+    spec: {'@type': 'PriceSpecification', minPrice: PRICES.accessibility.auditFromUsd},
+  }),
+  offer({
+    name: 'Release ops retainer',
+    slug: 'release-notes',
+    anchor: 'rates',
+    spec: {
+      '@type': 'UnitPriceSpecification',
+      minPrice: PRICES.releaseOps.retainerMonthlyFromUsd,
+      unitCode: 'MON',
+      unitText: 'month',
+    },
+  }),
+  offer({
+    name: 'Translation and MT post-editing, per word',
+    slug: 'localization-lqa',
+    anchor: 'rates',
+    spec: {
+      '@type': 'UnitPriceSpecification',
+      price: PRICES.localization.perWordUsd,
+      unitText: 'word',
+    },
+  }),
+  offer({
+    name: 'Language quality assurance (LQA), hourly',
+    slug: 'localization-lqa',
+    anchor: 'rates',
+    spec: {
+      '@type': 'UnitPriceSpecification',
+      price: PRICES.localization.lqaHourlyUsd,
+      unitCode: 'HUR',
+      unitText: 'hour',
+    },
+  }),
+  offer({
+    name: 'Multilingual AI rating, evaluation and red-teaming, hourly',
+    slug: 'multilingual-ai-evaluation',
+    anchor: 'rates',
+    spec: {
+      '@type': 'UnitPriceSpecification',
+      price: PRICES.aiEvaluation.hourlyUsd,
+      unitCode: 'HUR',
+      unitText: 'hour',
+    },
+  }),
+];
 
 const SCHEMA = {
   '@context': 'https://schema.org',
@@ -169,88 +307,29 @@ const SCHEMA = {
       '@type': 'WebPage',
       '@id': `${PAGE}#webpage`,
       url: PAGE,
-      name: 'Documentation migration pricing',
-      description:
-        'What a documentation migration costs: a one-time project fee quoted per project, an optional maintenance package, and a 500 EUR portfolio build.',
+      name: TITLE,
+      description: DESCRIPTION,
       isPartOf: {'@id': `${SITE}/#website`},
-      about: {'@id': `${SITE}/#organization`},
-      mainEntity: {'@id': `${PAGE}#migration-service`},
-      inLanguage: 'en',
+      about: {'@id': ORG_ID},
+      mainEntity: {'@id': `${PAGE}#price-list`},
+      inLanguage: 'en-US',
     },
     {
-      '@type': 'Service',
-      '@id': `${PAGE}#migration-service`,
-      name: 'Docs migration project',
-      serviceType: 'Documentation migration',
-      description:
-        'A one-time engagement that moves product documentation off a proprietary platform onto an open-source stack the client owns, covering audit, information architecture, implementation, CI/CD publishing, training and handoff.',
-      provider: {'@id': `${SITE}/#organization`},
-      areaServed: {'@type': 'Place', name: 'Worldwide, remote'},
-      termsOfService: `${SITE}/terms/`,
-      offers: {
-        '@type': 'Offer',
-        '@id': `${PAGE}#migration-offer`,
-        name: 'Custom quote',
-        // No price and no priceSpecification: a PriceSpecification carrying a
-        // currency but no price is semantically empty and validators read the
-        // parent Offer as missing its price. The honest state is availability
-        // plus plain text.
-        description:
-          'One-time fee, scoped by documentation volume, complexity and implementation requirements. No subscription and no per-seat charge. No fixed price is published: the fee is set per project in a written proposal after a scope review.',
-        availability: 'https://schema.org/InStock',
-        url: `${PAGE}#what-it-costs`,
-      },
+      '@type': 'OfferCatalog',
+      '@id': `${PAGE}#price-list`,
+      name: 'voix price list (USD)',
+      url: PAGE,
+      numberOfItems: OFFERS.length,
+      itemListElement: OFFERS,
     },
-    {
-      '@type': 'Service',
-      '@id': `${PAGE}#interventions-service`,
-      name: '5 interventions package',
-      serviceType: 'Documentation maintenance',
-      description:
-        'An optional add-on to a migration: five post-launch maintenance interventions for fixes and minor documentation updates.',
-      provider: {'@id': `${SITE}/#organization`},
-      isRelatedTo: {'@id': `${PAGE}#migration-service`},
-      offers: {
-        '@type': 'Offer',
-        '@id': `${PAGE}#interventions-offer`,
-        name: 'Small extra cost',
-        description:
-          'Added to the one-time migration fee. No fixed price is published: the add-on is quoted alongside the migration it extends.',
-        availability: 'https://schema.org/InStock',
-        url: `${PAGE}#what-it-costs`,
-      },
-    },
-    {
-      '@type': 'Service',
-      '@id': `${PAGE}#portfolio-service`,
-      name: 'Portfolio creation',
-      serviceType: 'Portfolio build',
-      description:
-        'An additional service, scoped separately from a migration: a one-time portfolio build.',
-      provider: {'@id': `${SITE}/#organization`},
-      offers: {
-        '@type': 'Offer',
-        '@id': `${PAGE}#portfolio-offer`,
-        name: 'Portfolio creation, one-time build',
-        // Price stated once, at the Offer level. Repeating it inside a
-        // priceSpecification gave two sources for the same number.
-        price: '500',
-        priceCurrency: 'EUR',
-        description: 'One-time build. Not a recurring fee.',
-        availability: 'https://schema.org/InStock',
-        url: `${PAGE}#what-it-costs`,
-      },
-    },
-    // No FAQPage node here: /faq/ is the single FAQPage on the site, so this
+    // No FAQPage node here: /faq is the single FAQPage on the site, so this
     // page keeps the visible question and answer without a second claim to it.
   ],
 };
 
 export default function PricingPage() {
   return (
-    <Layout
-      title="Pricing"
-      description="What a documentation migration costs: a one-time project fee, custom quote, no subscription. What drives the quote, what the fee covers, and the terms.">
+    <Layout title={TITLE} description={DESCRIPTION}>
       <StructuredData schema={SCHEMA} />
 
       {/* <main> opens before the h1 and closes after the CTA: Docusaurus's
@@ -259,8 +338,8 @@ export default function PricingPage() {
       <main>
       <PageHeader
         eyebrow="Pricing"
-        title="Documentation migration pricing"
-        lead="Every voix engagement is a one-time project fee. A documentation migration is quoted after a scope review; there is no subscription, no per-seat charge and no platform licence to renew. Once your documentation is in your own Git repository, keeping it there costs nothing."
+        title="Published prices for every service line"
+        lead="Every service line has a list price in US dollars, published here so you can tell whether a project fits before we talk. A scoping call turns the list price into a fixed quote, and there is no subscription and no per-seat charge."
         facts={HEADER_FACTS}
       />
 
@@ -268,74 +347,90 @@ export default function PricingPage() {
 
         <Section
           id="what-it-costs"
-          eyebrow="Three price points"
+          eyebrow="Project prices"
           title="What it costs"
-          lead="There are three things you can buy. One of them is the migration itself; the other two are optional and sit on top of it.">
+          lead="The three offers priced per project. Hourly, daily, per-word and retainer rates for the other service lines are in the next section.">
           <div className={styles.tiers}>
             <Card
               emphasis
-              index="Core project"
-              title="Docs migration project">
-              <p className={styles.price}>Custom quote</p>
+              index="Service line 01"
+              title="Docs-as-code migration">
+              <p className={styles.price}>
+                From {formatPrice(PRICES.migration.tiers[0].usd)}
+              </p>
               <p className={styles.tierText}>
-                A one-time fee, scoped by documentation volume, complexity and
-                implementation requirements. It covers the whole engagement —
-                audit, architecture, implementation, training and handoff — and
-                ends with your team publishing without voix in the loop.
+                {formatPrice(PRICES.migration.tiers[0].usd)} for up to{' '}
+                {PRICES.migration.tiers[0].maxPages} pages,{' '}
+                {formatPrice(PRICES.migration.tiers[1].usd)} for up to{' '}
+                {PRICES.migration.tiers[1].maxPages} pages, and larger sets
+                priced individually after the scoping call. Off Zendesk,
+                Confluence, Word or Google Docs into Docusaurus, MkDocs/Zensical
+                or GitBook, with every old URL redirected.
               </p>
               <ButtonRow className={styles.tierAction}>
-                <Button variant="quiet" href={`mailto:${EMAIL}`}>
-                  Ask for a quote
+                <Button variant="quiet" to="/services/documentation-migration">
+                  See the migration scope
                 </Button>
               </ButtonRow>
             </Card>
 
-            <Card index="Optional add-on" title="5 interventions package" quiet>
-              <p className={styles.price}>Small extra cost</p>
+            <Card
+              index="Service line 02"
+              title="Support tickets → knowledge base"
+              to="/services/support-ticket-knowledge-base"
+              quiet>
+              <p className={styles.price}>
+                From {formatPrice(PRICES.ticketMining.usd)}
+              </p>
               <p className={styles.tierText}>
-                Five post-launch maintenance interventions for fixes and minor
-                updates, bought on top of the migration. Worth taking if your
-                team wants a safety net while it takes over authoring.
+                Per {PRICES.ticketMining.perTickets} resolved Zendesk or Zoho
+                Desk tickets, grouped by the question behind them and written up
+                as KB and FAQ articles.
               </p>
             </Card>
 
-            <Card index="Additional service" title="Portfolio creation" quiet>
-              <p className={styles.price}>500 EUR</p>
+            <Card
+              index="Service line 03"
+              title="AI-ready documentation"
+              to="/services/ai-ready-documentation"
+              quiet>
+              <p className={styles.price}>
+                {formatPrice(PRICES.aiReady.auditUsd)} audit
+              </p>
               <p className={styles.tierText}>
-                A one-time build, available on request and scoped separately
-                from a migration. It is the one price on this page that does not
-                need a scope review first.
+                Implementation from{' '}
+                {formatPrice(PRICES.aiReady.implementationFromUsd)}. The audit
+                finds the content problems behind your support bot&rsquo;s wrong
+                answers; implementation fixes them.
               </p>
             </Card>
           </div>
 
           <p className={styles.note}>
-            One-time means one-time. voix does not sell a subscription, a
-            per-seat licence or a hosting plan, and nothing here renews. What
-            you end up with is an open-source stack running on infrastructure
-            you control, so the cost of keeping the documentation online after
-            handoff is whatever your own hosting already costs. Whatever is
-            agreed goes into a written proposal before work starts.
+            Prices are in US dollars and exclude taxes. EUR prices are available
+            on request, converted at {EUR_PER_USD} euro per dollar and rounded:
+            a {formatPrice(PRICES.migration.tiers[0].usd)} migration is{' '}
+            {formatPrice(eur(PRICES.migration.tiers[0].usd), 'EUR')}. The
+            currency agreed in the quote is the currency on the invoice.
           </p>
         </Section>
 
         <Section
-          id="what-drives-the-quote"
-          eyebrow="Scoping"
-          title="What drives the quote"
-          lead="Two documentation sets with the same page count can be weeks apart in effort. These are the variables that move the number, and the ones you will be asked about first."
+          id="rates"
+          eyebrow="Rates"
+          title="Rates for every service line"
+          lead="The work priced by the hour, the day, the word or the month, and what moves a project quote."
           tone="paper"
           narrow>
           <DescriptionList rows={QUOTE_DRIVERS} />
           <div className={styles.prose}>
             <p>
-              None of these is padding. Each one maps to hours inside a phase
-              you can see in advance: the{' '}
-              <Link to="/process/">engagement process</Link> lists the phases in
-              order and says who does what in each of them. If your setup has an
-              awkward edge — a docs site that is half marketing pages, a
-              translation workflow, an API reference generated from source — the{' '}
-              <Link to="/faq/">FAQ</Link> covers the ones that come up most.
+              Every service line has its own page with the scope and the
+              deliverables, and the{' '}
+              <Link to="/services">services overview</Link> links to all of
+              them. If your case does not fit a row, the{' '}
+              <Link to="/faq">FAQ</Link> covers the edge cases that come up
+              most.
             </p>
           </div>
         </Section>
@@ -344,7 +439,7 @@ export default function PricingPage() {
           id="what-the-fee-covers"
           eyebrow="Delivery scope"
           title="What the fee covers"
-          lead="The migration fee buys a finished engagement, not a content dump into a new repository. Scope is confirmed per project in the proposal, and these are the standard building blocks.">
+          lead="A fixed price buys a finished result, not a block of hours. The quote confirms the scope for each project; these are the parts every fee includes.">
           <Grid cols={2}>
             {SCOPE_GROUPS.map(({index, title, items}) => (
               <Card key={index} index={index} title={title}>
@@ -354,11 +449,11 @@ export default function PricingPage() {
           </Grid>
           <div className={styles.prose}>
             <p>
-              Each block is described in depth on the{' '}
-              <Link to="/services/">services page</Link>, including what voix does
-              not take on. Anything not written into the proposal is out of
-              scope until it is approved in writing, which is what keeps the
-              one-time fee a one-time fee.
+              Each service line is described on the{' '}
+              <Link to="/services">services page</Link>, including what we do
+              not take on. Anything not written into the quote is out of scope
+              until you approve it in writing, which is what keeps a fixed
+              price fixed.
             </p>
           </div>
         </Section>
@@ -367,61 +462,59 @@ export default function PricingPage() {
           id="payment-and-terms"
           eyebrow="Commercial terms"
           title="Payment and terms"
-          lead="Every engagement runs under a written proposal or statement of work that fixes scope, timeline and fees before anyone starts. This is the short version of what that document says about money."
+          lead="Every project runs under a written quote that fixes scope, price and delivery dates before work starts. This is the short version of what it says about money."
           tone="sunk"
           narrow>
           <DescriptionList rows={TERMS} />
           <div className={styles.prose}>
             <p>
               This is a summary, not the agreement, and it adds nothing to it.
-              Late payment, the limits on liability, and the governing law of
-              the Republic of Moldova are all set out in full in the terms and
-              conditions. How your material is handled while the work runs — who
-              can see it, how long a copy is kept, what happens when you ask for
-              it back — is covered separately in the confidentiality policy.
+              Late payment, the limits on liability and the governing law are
+              set out in full in the terms of service. How your material is
+              handled while the work runs, who can see it and what happens when
+              you ask for it back, is covered separately in the confidentiality
+              policy.
             </p>
           </div>
           <ButtonRow className={styles.actions}>
-            <Button variant="secondary" to="/terms/">
-              Read the full terms
+            <Button variant="secondary" to="/terms">
+              Read the terms of service
             </Button>
-            <Button variant="quiet" to="/confidentiality/">
+            <Button variant="quiet" to="/confidentiality">
               Confidentiality policy
             </Button>
           </ButtonRow>
         </Section>
 
         <Section
-          id="how-much-does-a-documentation-migration-cost"
+          id="are-the-prices-public"
           eyebrow="Straight answer"
-          title="How much does a documentation migration cost?"
+          title="Are the prices really public?"
           lead={ANSWER}>
           <div className={styles.split}>
             <div className={`${styles.prose} ${styles.flush}`}>
               <p>
-                A single published price would be wrong in both directions: too
-                high for a small product manual that exports cleanly, far too
-                low for a platform reference spread across three systems where
-                half the pages need rewriting before they can move. Quoting per
-                project keeps the fee tied to the work rather than to a tier
-                someone picked off a page.
+                A studio that publishes no prices makes you book a call just to
+                learn whether it is in range. Publishing them saves both sides
+                that call, and it means the number you see here is the number
+                the quote starts from.
               </p>
               <p>
-                What comes back is a written proposal with scope, timeline and
-                fee — the same document the engagement then runs under. Nothing
-                starts before it is signed and the deposit is received, and the
-                fee does not move afterwards unless you approve a change in
-                writing.
+                The quote that follows the scoping call is fixed. It starts from
+                the list price and goes above it only for things you can see
+                written in the scope, such as pages that need rewriting rather
+                than converting, or extra languages. Once you accept it, it does
+                not move unless you approve a change in writing.
               </p>
               <p>
                 If you would rather see the shape of the work before asking for
-                a number, the <Link to="/services/">services page</Link>{' '}
-                describes what is delivered and the <Link to="/faq/">FAQ</Link>{' '}
+                a number, the <Link to="/services">services page</Link>{' '}
+                describes what is delivered and the <Link to="/faq">FAQ</Link>{' '}
                 answers the questions that usually come before a first email.
               </p>
             </div>
 
-            <Card index="Send this" title="What to send to get a number back">
+            <Card index="Send this" title="What to send to get a fixed quote">
               <List items={FIRST_EMAIL} />
               <ButtonRow className={styles.tierAction}>
                 <Button variant="primary" href={`mailto:${EMAIL}`}>
@@ -434,13 +527,13 @@ export default function PricingPage() {
 
       <CallToAction
         id="contact"
-        title="Send your docs, get a scope and a fee"
-        lead="Describe what you have and where it lives today. You get back a written proposal with scope, timeline and a one-time price.">
-        <Button href={`mailto:${EMAIL}`}>Start a migration</Button>
-        <Button variant="secondary" to="/services/">
-          See what voix does
+        title="Send your docs, get a fixed price"
+        lead="Tell us what you have and where it lives. We reply within 1 business day, and the scoping call ends with a written, fixed USD quote.">
+        <Button to="/contact">Start with a scoping call</Button>
+        <Button variant="secondary" to="/services">
+          See all services
         </Button>
-        <Button variant="quiet" to="/faq/">
+        <Button variant="quiet" to="/faq">
           Read the FAQ
         </Button>
       </CallToAction>
