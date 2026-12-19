@@ -19,7 +19,9 @@ import ServicePage, {PriceRow} from '@site/src/components/ServicePage';
 
 <ServicePage
   slug="localization-lqa"
-  title="Localization and LQA"
+  title="Which word for “Save”?"
+  ctaTitle="Send a tricky string"
+  ctaLead="Tell us where the text appears, which languages you need and roughly how many words there are. We’ll reply within one business day."
   faq={[
     {
       q: "Which languages do you cover?",
@@ -43,25 +45,22 @@ import ServicePage, {PriceRow} from '@site/src/components/ServicePage';
     },
   ]}
   related={[
-    {to: '/docs/architecture/naming-and-vocabulary', label: 'Handbook: naming and controlled vocabulary'},
-    {to: '/docs/operations/review-gates', label: 'Handbook: review gates and quality checks'},
-    {to: '/services/release-notes', label: 'Service: release notes and release ops'},
-    {to: '/services/multilingual-ai-evaluation', label: 'Service: multilingual AI evaluation'},
-    {to: '/services/docusaurus-development', label: 'Service: Docusaurus development'},
+    {to: '/docs/architecture/naming-and-vocabulary', label: 'Naming and controlled vocabulary'},
+    {to: '/docs/operations/review-gates', label: 'Review gates and quality checks'},
+    {to: '/services/release-notes', label: 'Release notes and release ops'},
+    {to: '/services/multilingual-ai-evaluation', label: 'Multilingual AI evaluation'},
+    {to: '/services/docusaurus-development', label: 'Docusaurus development'},
   ]}>
 
-This is for SaaS teams that already run machine translation, or want to, and need a person to make the output right before customers read it. We post-edit machine translation and run linguistic QA for documentation, UI strings and help centers in any language pair. Romanian and Russian are handled in-house at native level; other languages go to vetted partner linguists, and we manage quality from the first glossary to the final file.
+The Romanian guide says “Salvați”. The button says “Salvează”. Both can be right, but someone in a hurry is looking for an exact match. We check translations against the product, one screen at a time.
 
-## Who it's for
+## Look at the whole screen {#who-its-for}
 
-- **Heads of support** launching a help center in a new market, who need translated articles customers trust enough not to open a ticket anyway.
-- **Docs leads** running Docusaurus or MkDocs i18n, who need translations that fit the repository workflow instead of spreadsheets emailed back and forth.
-- **Product and engineering leads** whose UI strings are machine-translated and need linguistic QA in context before a release goes out.
-- **Localization managers** who want an independent LQA pass on a vendor's work, with findings scored the same way every time.
+A translator often gets a spreadsheet with a single word in each row. Is “Order” a purchase, a sorting option or a command? One screenshot can settle it. We review machine translations and check the language in the finished interface.
 
 When partner linguists are involved, you still have a single point of contact. We brief them, answer their questions, run the checks and deliver the files, so you never coordinate a chain of vendors. The service is built for product content, where accuracy and consistency matter most; it is not a fit for legal translation that needs a certified translator.
 
-## What you get
+## The files you get back {#what-you-get}
 
 Depending on what you need, one or both of the following, each built around your terminology, because inconsistent terms are the fastest way to make translated docs feel untrustworthy.
 
@@ -79,7 +78,7 @@ Depending on what you need, one or both of the following, each built around your
 
 Both come with a short delivery note per language: what changed, which terms were added to the glossary, and any source text that was ambiguous or wrong in English. Source problems are common, and fixing them once helps every language.
 
-## How it runs
+## From string to screen {#how-it-runs}
 
 1. **Sample.** You send a representative sample and the language pairs. We assess the machine translation quality and the content type, and confirm the rates and the linguists.
 2. **Glossary.** We build or review a glossary and style notes with your team before volume work starts, so terminology questions are settled once.
@@ -99,6 +98,6 @@ What moves the total: the quality of the machine translation you start from, how
 
 For teams that ship often, translated release notes can follow the English ones through the same review gate as part of [release ops](/services/release-notes).
 
-Prices are in US dollars; the euro figures are approximate conversions for reference.
+We quote in US dollars. The euro figures are estimates.
 
 </ServicePage>

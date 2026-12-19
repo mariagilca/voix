@@ -1,11 +1,3 @@
-/**
- * About page — layout only.
- *
- * This file arranges kit components; it does not restyle them. No button,
- * card, heading or eyebrow rules live here, and every value is a token from
- * src/css/custom.css, so light and dark both come for free.
- */
-
 /* ------------------------------------------------- prose beside a summary -- */
 
 /* The bio and the location sections both read as an argument on the left with

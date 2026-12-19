@@ -1,100 +1,455 @@
-/**
- * Homepage layout only.
- *
- * The hero is the one bespoke layout on the site: the thesis on the left, the
- * migration diff on the right. Everything else here is spacing between kit
- * components. No colours, no type scale, no component restyling — every value
- * is a token.
- */
-
-/* ----------------------------------------------------------------- hero -- */
-
-/* Same top ramp as the kit's `.pageHeader`, so the homepage starts at exactly
-   the height every other page does. The bottom is the standard section pad. */
-
 .hero {
-  padding-block: clamp(3.5rem, 1.5rem + 6vw, 6rem) var(--voix-section);
-  border-bottom: 1px solid var(--voix-rule);
+  width: var(--voix-frame);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 53%;
+  align-items: center;
+  gap: 3%;
+  padding: clamp(42px, 4.4vw, 78px) 0 clamp(42px, 4vw, 72px);
 }
 
-.heroGrid {
+.headline {
+  margin: 0 0 0 -0.045em;
+  font: 830 min(8.37vw, 141px)/0.93 var(--voix-font-display);
+  letter-spacing: -0.02em;
+  word-spacing: 0.02em;
+  text-wrap: initial;
+}
+
+.headline span {
+  width: fit-content;
+  display: block;
+  padding-inline: 0.04em;
+  white-space: nowrap;
+  animation: setType 680ms var(--voix-ease) backwards;
+}
+
+.headline span:nth-child(2) {
+  margin-top: 0.075em;
+  /* The ink background needs to reach the tail of the y in “eyes”. */
+  padding-bottom: 0.15em;
+  font-size: 0.945em;
+  animation-delay: 80ms;
+}
+.headline span:nth-child(3) {
+  font-size: 0.99em;
+  padding-bottom: 0.2em;
+  animation-delay: 150ms;
+}
+
+@keyframes setType {
+  from { transform: translateY(0.18em); }
+}
+
+.eye {
+  width: 1.04em;
+  vertical-align: -0.035em;
+  margin-left: -0.03em;
+  transform: rotate(9deg);
+  animation: blink 8s ease-in-out infinite;
+}
+
+.eye:hover {
+  animation: wink 460ms ease-in-out;
+}
+
+@keyframes blink {
+  0%, 62%, 65%, 100% { transform: rotate(9deg); }
+  63.5% { transform: rotate(9deg) scaleY(0.07); }
+}
+
+@keyframes wink {
+  45% { transform: rotate(12deg) scaleY(0.04); }
+}
+
+.paint {
+  width: 2.88em;
+  height: 1.08em;
+  vertical-align: -0.105em;
+  margin: -0.15em 0 -0.03em -0.07em;
+  transform: rotate(-4deg);
+  animation: setPaint 630ms var(--voix-ease) backwards;
+}
+
+@keyframes setPaint {
+  from { transform: translateX(-0.09em) rotate(-8deg) scale(0.94); }
+}
+
+@keyframes brush {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+.copy p {
+  margin: clamp(1.4rem, 1.65vw, 2rem) 0 0;
+  max-width: 22em;
+  font-size: clamp(1.13rem, 1.53vw, 1.57rem);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.actions {
+  margin-top: clamp(1.6rem, 2.4vw, 2.7rem);
+  display: flex;
+  gap: clamp(1.5rem, 2.4vw, 2.8rem);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.actions a:first-child {
+  min-height: clamp(3.25rem, 4.1vw, 4.1rem);
+  padding-inline: 1.45em;
+  gap: 1.1em;
+  font-size: clamp(1rem, 1.21vw, 1.3rem);
+}
+
+.actions a:hover svg {
+  transform: translateY(3px);
+}
+
+.heading a,
+.actions a:last-child,
+.more {
+  display: inline-flex;
+  gap: 0.45em;
+  align-items: center;
+  color: var(--voix-ink);
+  font: 600 clamp(1rem, 1.21vw, 1.3rem)/1.4 var(--voix-font-display);
+  letter-spacing: -0.03em;
+  padding-block: 0.18em;
+  border-bottom: 1.5px solid currentColor;
+  text-decoration: none;
+  transition: color 220ms;
+}
+
+.heading a:hover,
+.actions a:last-child:hover,
+.more:hover {
+  color: var(--voix-clay-deep);
+}
+
+.actions svg, .heading svg, .more svg {
+  transition: transform 230ms var(--voix-ease);
+}
+
+.heading a:hover svg, .more:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.heading {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: clamp(2rem, 4vw, 4rem);
+}
+
+.heading h2,
+.spread h2 {
+  margin: 0;
+  font: 760 clamp(2.7rem, 6.7vw, 7rem)/0.98 var(--voix-font-display);
+  letter-spacing: -0.024em;
+}
+
+.spread h2 {
+  margin-bottom: 1.65rem;
+}
+
+.serviceList {
+  margin-top: clamp(3rem, 5vw, 5rem);
+}
+
+.service {
   display: grid;
-  gap: var(--voix-s7);
+  grid-template-columns: 3.5rem 1fr 1.15fr 2rem;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3.5rem);
+  padding: clamp(1.75rem, 2.7vw, 2.8rem) 0;
+  border-top: 1px solid var(--voix-rule-strong);
+  color: var(--voix-ink);
+  transition: color 220ms;
+}
+
+.service:last-child { border-bottom: 1px solid var(--voix-rule-strong); }
+
+.service img {
+  width: 100%;
+  height: 3.3rem;
+  object-fit: contain;
+  transition: transform 480ms var(--voix-ease);
+}
+
+.service:hover {
+  color: var(--voix-clay-deep);
+  text-decoration: none;
+}
+
+.service:hover img {
+  transform: rotate(-15deg) scale(1.23);
+}
+
+.service svg {
+  transition: transform 240ms var(--voix-ease);
+}
+
+.service:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.service h3, .steps h3 {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.65vw, 2.7rem);
+  font-weight: 640;
+  letter-spacing: -0.025em;
+  color: inherit;
+  line-height: 1.1;
+}
+
+.service p,
+.steps p,
+.fold p {
+  font-size: clamp(1.05rem, 1.26vw, 1.22rem);
+  line-height: 1.5;
+  color: var(--voix-ink-2);
+  margin: 0;
+}
+
+.spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7%;
   align-items: start;
 }
 
-.heroCopy {
-  min-width: 0;
+.spread > img,
+.steps img {
+  display: block;
+  height: auto;
+  width: 100%;
 }
 
-/* `.heroTitle` and `.heroLead` deliberately mirror `.pageTitle` and `.pageLead`
-   in src/components/site/styles.module.css. Only the measure differs: the hero
-   copy shares its row with the migration diff, so it wraps earlier than a
-   full-width page header (15ch/52ch here against 17ch/58ch in the kit).
-
-   They are not written as `composes: pageTitle from ...`, which would put two
-   equal-specificity single-class rules on the same element and leave the
-   measure override to win or lose on bundle order — the same CSS-order fight
-   that `.cardAccent` exists to avoid. If the kit's h1 style changes, change
-   these with it. */
-
-.heroTitle {
-  font-family: var(--voix-font-display);
-  font-size: var(--voix-display-1);
-  font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.026em;
-  color: var(--voix-ink);
-  margin: 0;
-  max-width: 15ch;
+.story {
+  color: #fff9eb;
+  background: #112797 var(--voix-print) repeat;
+  background-blend-mode: screen;
+  background-size: 560px;
 }
 
-.heroLead {
-  font-size: var(--voix-body-lg);
-  line-height: 1.62;
-  color: var(--voix-ink-2);
-  margin: var(--voix-s5) 0 0;
-  max-width: 52ch;
+.story .spread, .revision .spread { align-items: center; }
+
+.story .spread > img {
+  position: static;
+  rotate: -3deg;
 }
 
-.heroActions {
-  margin-top: var(--voix-s6);
+.story h2 {
+  font-size: clamp(3.35rem, 7.7vw, 7.9rem);
+  color: inherit;
+  line-height: 0.95;
+  text-wrap: initial;
 }
 
-/* The diff carries its own horizontal scroll. `min-width: 0` is what lets it
-   scroll inside the grid track instead of stretching the page on small
-   screens. */
-
-.heroDiff {
-  min-width: 0;
+.story em, .revision em {
+  font-family: var(--voix-font-serif);
+  font-weight: 550;
+  letter-spacing: -0.05em;
 }
 
-@media (min-width: 996px) {
-  .heroGrid {
-    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
-    gap: var(--voix-s8);
-    align-items: center;
+.story p, .revision .spread p {
+  max-width: 38ch;
+  font-size: clamp(1.15rem, 1.6vw, 1.55rem);
+  line-height: 1.42;
+  margin: 1em 0 0;
+}
+
+.story em { color: var(--voix-yellow); }
+.revision em { color: var(--voix-clay-deep); }
+
+.proof {
+  position: relative;
+  padding: 1.5em 1.1em;
+  transform: rotate(2.5deg);
+  background: #ffda50 var(--voix-grain);
+  color: #191811;
+  font: 520 clamp(1.55rem, 2.6vw, 2.6rem)/1.16 var(--voix-font-serif);
+  letter-spacing: -0.025em;
+}
+
+.proof del {
+  font-size: 1.2em;
+  white-space: nowrap;
+  position: relative;
+  text-decoration: none;
+}
+
+.proof del::after {
+  content: '';
+  position: absolute;
+  inset: 36% -7%;
+  background: url('/img/ink/stroke.webp') center / 100% 100% no-repeat;
+  transform: rotate(-4deg);
+}
+
+.proof ins {
+  display: block;
+  margin-top: 0.75em;
+  text-decoration: none;
+}
+
+.proof img {
+  width: 3.2em;
+  position: absolute;
+  top: -1.3em;
+  right: 0.75em;
+  transition: transform 650ms var(--voix-ease);
+}
+
+.proof:hover img { transform: rotate(75deg); }
+
+.revision {
+  border-bottom: 1px solid var(--voix-ink);
+}
+
+.fold {
+  border-top: 1px solid var(--voix-rule-strong);
+}
+
+.fold:last-of-type {
+  border-bottom: 1px solid var(--voix-rule-strong);
+}
+
+.fold summary {
+  font: 610 clamp(1.15rem, 1.55vw, 1.5rem)/1.25 var(--voix-font-display);
+  letter-spacing: -0.024em;
+  list-style: none;
+  padding-block: 1.3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  cursor: pointer;
+}
+
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary:hover { color: var(--voix-clay-deep); }
+
+.fold svg {
+  flex: none;
+  transition: transform 230ms var(--voix-ease);
+}
+
+.fold[open] svg { transform: rotate(45deg); }
+
+.fold p {
+  padding-bottom: 1.5rem;
+  animation: unroll 340ms var(--voix-ease);
+}
+
+@keyframes unroll {
+  from { opacity: 0; transform: translateY(-0.4rem); }
+}
+
+.fold + .more { margin-top: 2rem; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.4rem 1.6rem;
+}
+
+.steps h3 {
+  margin: 1.5rem 0 0.75rem;
+  font-size: clamp(1.5rem, 1.9vw, 2rem);
+}
+
+.steps img {
+  transition: transform 520ms var(--voix-ease);
+}
+
+.steps article:hover img {
+  transform: rotate(-3deg) translateY(-2%);
+}
+
+.steps article:nth-child(even):hover img {
+  transform: rotate(3deg) translateY(-2%);
+}
+
+@media (max-width: 1000px) {
+  .hero { grid-template-columns: minmax(0, 1fr) 50%; }
+  .copy p { font-size: 1.06rem; }
+  .actions { gap: 1.2rem; }
+  .actions a:first-child { padding-inline: 1rem; gap: 0.65em; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spread { gap: 4%; }
+}
+
+@media (min-width: 660px) and (max-width: 800px) {
+  .hero { padding-block: 2.1rem; }
+  .actions { margin-top: 1.25rem; gap: 0.85rem; }
+  .actions a:first-child, .actions a:last-child { font-size: 0.88rem; gap: 0.35em; }
+  .actions a:first-child { min-height: 2.8rem; padding-inline: 0.8rem; }
+  .actions svg { width: 1.05rem; }
+  .copy p { font-size: 1rem; margin-top: 1.85rem; }
+}
+
+@media (max-width: 659px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding-block: clamp(2.2rem, 7vw, 3.5rem) 2rem;
+  }
+  .headline { font-size: min(18.7vw, 7.1rem); }
+  .copy p { font-size: clamp(1.12rem, 3vw, 1.4rem); max-width: 27em; }
+}
+
+@media (max-width: 800px) {
+  .spread { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .story h2, .revision h2 { font-size: min(14vw, 5.4rem); }
+  .proof { margin-top: 1.5rem; }
+  .service { grid-template-columns: 2.35rem minmax(0, 1fr) 1.75rem; gap: 0.75rem 1rem; padding: 1.5rem 0; }
+  .service img { height: 2.35rem; }
+  .service p { grid-column: 2 / -1; }
+  .service svg { grid-area: 1 / 3; width: 1.75rem; }
+}
+
+@media (max-width: 520px) {
+  .steps { grid-template-columns: minmax(0,1fr); }
+  .actions { gap: 1.4rem; }
+  .service h3 { text-wrap: initial; }
+  .actions a:first-child { min-height: 3rem; padding-inline: 1.2rem; }
+}
+
+@media (max-width: 380px) {
+  .actions { gap: 1rem; }
+  .actions a:first-child, .actions a:last-child { font-size: 0.9rem; gap: 0.42em; }
+  .actions a:first-child { padding-inline: 0.95em; }
+  .service p { grid-column: 1 / -1; }
+  .service h3 { font-size: 1.4rem; overflow-wrap: anywhere; }
+}
+
+/* Bring each illustration into register as it comes into view. The default
+   state stays fully legible without scroll timelines or with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .steps img, .service img, .spread > img, .proof {
+      animation: pressIn linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    .proof del::after { animation: brush linear both; animation-timeline: view(); animation-range: entry 25% cover 35%; }
+    .service img { animation-range: entry 0% cover 25%; }
+    .steps article:nth-child(even) img { --angle: 5deg; }
   }
 }
 
-/* --------------------------------------------------------------- section -- */
-
-/* The delivery scope: twelve short items, read down three columns rather than
-   turned into twelve cards. */
-
-.scope {
-  margin-top: var(--voix-s7);
+@keyframes pressIn {
+  from { translate: 0 8%; rotate: var(--angle, -5deg); scale: 0.9; }
+  to { translate: 0 0; rotate: 0deg; scale: 1; }
 }
 
-.scopeColumns {
-  display: grid;
-  gap: var(--voix-s3) var(--voix-s6);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  align-items: start;
-}
-
-/* Trailing links under a grid or list. */
-
-.after {
-  margin-top: var(--voix-s6);
+[data-theme='dark'] .eye,
+[data-theme='dark'] .service img[src$="eye.webp"] {
+  filter: invert(1) hue-rotate(190deg);
 }

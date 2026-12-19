@@ -17,7 +17,9 @@ import ServicePage, {PriceRow} from '@site/src/components/ServicePage';
 
 <ServicePage
   slug="confluence-to-docusaurus"
-  title="Confluence to Docusaurus migration"
+  title="Leaving Confluence"
+  ctaTitle="Which space comes first?"
+  ctaLead="Tell us how many spaces you have and which one your customers read. We’ll reply within one business day."
   faq={[
     {
       q: "Do we have to move everything out of Confluence?",
@@ -41,25 +43,22 @@ import ServicePage, {PriceRow} from '@site/src/components/ServicePage';
     },
   ]}
   related={[
-    {to: '/blog/confluence-to-docusaurus-migration-guide', label: 'Guide: Confluence to Docusaurus, a migration guide'},
-    {to: '/docs/migration/converting-to-markdown', label: 'Handbook: converting content to Markdown'},
-    {to: '/docs/migration/images-and-attachments', label: 'Handbook: images and attachments'},
-    {to: '/blog/documentation-content-audit', label: 'Guide: what a documentation content audit actually finds'},
-    {to: '/services/documentation-migration', label: 'Service: documentation migration from any source'},
+    {to: '/blog/confluence-to-docusaurus-migration-guide', label: 'Confluence to Docusaurus, a migration guide'},
+    {to: '/docs/migration/converting-to-markdown', label: 'Converting content to Markdown'},
+    {to: '/docs/migration/images-and-attachments', label: 'Images and attachments'},
+    {to: '/blog/documentation-content-audit', label: 'What a documentation content audit actually finds'},
+    {to: '/services/documentation-migration', label: 'Documentation migration from any source'},
   ]}>
 
-This is for SaaS teams that write product or developer documentation in Confluence and have outgrown it: the page tree grew by accretion, macros hide content from search engines and readers, and customer-facing docs share a tool built for internal notes. We convert the spaces you choose into a Docusaurus site in your Git repository, rebuild what the macros did, and redirect the old links so nothing your customers or agents bookmarked goes dead.
+Open the page called “Getting started”. The first thing a customer sees is an internal note from last winter. We move the public guides to Docusaurus and give the team a space to keep its notes.
 
-## Who it's for
+## Where do the notes go? {#who-its-for}
 
-- **Docs leads** whose public documentation lives in a Confluence space next to internal pages, with permissions doing the job that structure should be doing.
-- **Engineering leads** who want API and developer docs beside the code, reviewed in pull requests and built by CI like everything else they ship.
-- **Heads of support** whose agents paste Confluence links into tickets every day and need those links to keep resolving after the move.
-- **Operations and IT leads** consolidating tools, who want customer-facing documentation out of the internal wiki and into a site the company fully controls.
+You know which page to send a new customer. The tricky part is the content it pulls in from other pages. Together we open the macros, follow the includes and decide which bits a reader outside the company should see.
 
 Internal content usually stays where it is. The migration covers what readers outside the team need, and the inventory makes that boundary explicit before any conversion starts, so nobody discovers later that a runbook went public.
 
-## What you get
+## Inside the new site {#what-you-get}
 
 A Docusaurus site that reads as if it had been written for Docusaurus. That means dealing with the parts of Confluence that do not convert on their own:
 
@@ -73,7 +72,7 @@ A Docusaurus site that reads as if it had been written for Docusaurus. That mean
 
 Confluence pages also carry markup that looks fine in the wiki and breaks everywhere else: nested tables, colored status text, images sized inline, headings used for emphasis. The conversion notes record how each pattern was handled, so your writers know what to expect in the new files.
 
-## How it runs
+## From export to launch {#how-it-runs}
 
 1. **Scoping.** You export the space or give us read access. We count pages and macros, read a sample of the hardest pages, and send a fixed quote.
 2. **Inventory and map.** Every page gets a decision: keep, merge, rewrite or retire. We propose the new sidebar and the macro mapping, and you approve both.
@@ -91,6 +90,6 @@ Confluence projects use the same page-count tiers as every migration. The tier i
 
 What moves the price in Confluence specifically: heavy macro use, especially includes, excerpts and third-party macros; spaces where the page tree and the permissions disagree about what is public; content spread across several spaces that have to merge into one site; and attachments that are really documents in their own right, such as PDFs and Word files that need converting too. Plain pages with headings, lists, tables and code blocks sit at the easy end of a tier.
 
-Prices are in US dollars; the euro figures are approximate conversions for reference. The general [documentation migration](/services/documentation-migration) page covers other sources and target platforms, including MkDocs and GitBook.
+We quote in US dollars. The euro figures are estimates. The general [documentation migration](/services/documentation-migration) page covers other sources and target platforms, including MkDocs and GitBook.
 
 </ServicePage>

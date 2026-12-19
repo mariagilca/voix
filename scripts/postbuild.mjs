@@ -87,7 +87,7 @@ function buildLlmsTxt() {
     '',
     `> ${POSITIONING}`,
     '',
-    `voix is a documentation studio in ${CITY}, ${COUNTRY}. We work remotely with SaaS teams, quote in USD, and reply within 1 business day. Email ${EMAIL}.`,
+    `voix is a technical writing studio in ${CITY}, ${COUNTRY}. We work remotely, quote in USD and reply within one business day. Email ${EMAIL}.`,
     '',
     '## Services',
     '',

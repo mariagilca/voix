@@ -1,0 +1,157 @@
+.table {
+  display: table;
+  table-layout: fixed;
+  width: 100%;
+  margin: clamp(2rem, 4vw, 4rem) 0;
+  border-collapse: collapse;
+  border-block: 2px solid var(--voix-ink);
+  font-size: var(--voix-body);
+  line-height: 1.5;
+  color: var(--voix-ink-2);
+}
+
+.table :is(th, td) {
+  padding: clamp(1.25rem, 2.2vw, 2rem) clamp(1rem, 2.8vw, 3rem) clamp(1.25rem, 2.2vw, 2rem) 0;
+  border: none;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.table :is(td, th):last-child {
+  padding-right: 0;
+}
+
+.table tr {
+  border: none;
+  background: none;
+}
+
+.table tbody {
+  border-top: 1.5px solid var(--voix-ink);
+}
+
+.table tbody tr + tr {
+  border-top: 1px solid var(--voix-rule-strong);
+}
+
+.table tbody tr:target {
+  background-color: var(--voix-clay-wash);
+}
+
+.table th {
+  font: 680 clamp(1.28rem, 1.85vw, 1.9rem)/1.12 var(--voix-font-display);
+  letter-spacing: -0.035em;
+  color: var(--voix-ink);
+}
+
+.table thead th {
+  padding-block: 1rem;
+  font-size: 1.08rem;
+  letter-spacing: -0.015em;
+}
+
+.table thead th:first-child { width: 16%; }
+.table thead th:nth-child(2) { width: 22%; }
+.table thead th:nth-child(3) { width: 37%; }
+
+.industry thead th:first-child { width: 26%; }
+.industry thead th:nth-child(2) { width: 46%; }
+.industry thead th:nth-child(3) { width: 28%; }
+
+.table .week {
+  color: var(--voix-clay-deep);
+  font: italic 550 clamp(1.2rem, 1.65vw, 1.7rem)/1.2 var(--voix-font-serif);
+  padding-right: 0.6rem;
+}
+
+.table tbody:nth-of-type(even) .week {
+  color: var(--voix-blue);
+}
+
+.week span:last-child {
+  display: block;
+  color: inherit;
+  font: 860 clamp(4.5rem, 7.7vw, 8rem)/1 var(--voix-font-display);
+  letter-spacing: -0.055em;
+}
+
+.table td a {
+  display: flex;
+  gap: 0.55rem;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--voix-blue);
+  font-size: clamp(1rem, 1.14vw, 1.13rem);
+  font-weight: 570;
+  line-height: 1.38;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.table td a + a { margin-top: 0.82rem; }
+.table td a:hover { color: var(--voix-clay-deep); }
+.table td a svg { flex: none; align-self: flex-start; margin-top: 0.2em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .table a svg { transition: transform 230ms var(--voix-ease); }
+  .table a:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media screen and (max-width: 899px) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table, .table tbody, .table tr, .table :is(th, td) {
+    display: block;
+  }
+
+  .table { border-top: none; }
+
+  .table tr {
+    padding-block: 1.55rem;
+  }
+
+  .table :is(th, td) {
+    padding: 0;
+  }
+
+  .table th {
+    font-size: 1.55rem;
+  }
+
+  .table .week {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    margin-bottom: 1.25rem;
+    font-size: clamp(1.48rem, 7.4vw, 1.8rem);
+  }
+
+  .week .hidden {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .week span:last-child { font-size: 2.45rem; margin-right: 0.35rem; }
+  .table td { margin-top: 0.85rem; }
+  .table td a { padding-block: 0.35rem; }
+  .table td a + a { margin-top: 0.25rem; }
+}

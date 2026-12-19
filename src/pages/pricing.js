@@ -37,22 +37,7 @@ const RAIL = [
   {id: 'rates', label: 'Rates'},
   {id: 'what-the-fee-covers', label: 'What the fee covers'},
   {id: 'payment-and-terms', label: 'Payment and terms'},
-  {id: 'are-the-prices-public', label: 'Straight answer'},
-];
-
-const HEADER_FACTS = [
-  {
-    label: 'List prices',
-    text: 'Every service line has a published price in US dollars.',
-  },
-  {
-    label: 'EUR',
-    text: `EUR on request, at the USD price × ${EUR_PER_USD}.`,
-  },
-  {
-    label: 'Quote',
-    text: 'A fixed price in writing after a scoping call.',
-  },
+  {id: 'are-the-prices-public', label: 'Quotes'},
 ];
 
 const QUOTE_DRIVERS = [
@@ -77,6 +62,25 @@ const QUOTE_DRIVERS = [
     description: `${formatPrice(PRICES.aiEvaluation.hourlyUsd)} per hour for rating, evaluation and red-teaming of model output, in any language.`,
   },
   {
+    term: 'Technical manuals',
+    description: (
+      <>
+        We quote a fixed fee for <Link to="/services/aviation-documentation">aircraft work cards</Link>,{' '}
+        <Link to="/services/engineering-documentation">machinery manuals</Link> and{' '}
+        <Link to="/services/medical-device-documentation">medical device instructions</Link>.
+        We count the product variants, source revisions and review rounds, then agree which standards and editions to use.
+      </>
+    ),
+  },
+  {
+    term: 'DORA documentation',
+    description: (
+      <>
+        We quote a fixed fee for the <Link to="/services/dora-documentation#services-and-sources">policies and procedures you choose</Link>. Tell us which drafts exist, how many providers or entities they cover and who needs to review them.
+      </>
+    ),
+  },
+  {
     term: 'What moves a quote',
     description:
       'Page or ticket count, the source platform and how clean its export is, the number of languages, and the deadline. They set the fixed price up front; nothing is added to it later without your written approval.',
@@ -85,7 +89,6 @@ const QUOTE_DRIVERS = [
 
 const SCOPE_GROUPS = [
   {
-    index: '01',
     title: 'Scoping',
     items: [
       'A scoping call and a written scope',
@@ -94,7 +97,6 @@ const SCOPE_GROUPS = [
     ],
   },
   {
-    index: '02',
     title: 'The work',
     items: [
       'All writing, conversion, translation or engineering in the scope',
@@ -103,7 +105,6 @@ const SCOPE_GROUPS = [
     ],
   },
   {
-    index: '03',
     title: 'Review',
     items: [
       'Delivery in slices, reviewed as pull requests',
@@ -112,7 +113,6 @@ const SCOPE_GROUPS = [
     ],
   },
   {
-    index: '04',
     title: 'Handover',
     items: [
       'The repository, the content and the redirect map',
@@ -162,9 +162,6 @@ const FIRST_EMAIL = [
   'The languages you publish in today and the ones you want to add',
   'Any deadline the project has to meet',
 ];
-
-const ANSWER =
-  'Yes. Every service line has a list price in US dollars on this page, because you should know whether a project fits your budget before you spend time on a call. The scoping call only decides where your project sits against that price.';
 
 /* ---------------------------------------------------------------- schema -- */
 
@@ -337,24 +334,21 @@ export default function PricingPage() {
           unreachable by that link. */}
       <main>
       <PageHeader
-        eyebrow="Pricing"
-        title="Published prices for every service line"
-        lead="Every service line has a list price in US dollars, published here so you can tell whether a project fits before we talk. A scoping call turns the list price into a fixed quote, and there is no subscription and no per-seat charge."
-        facts={HEADER_FACTS}
+        art="numbers"
+        title="What it costs"
+        lead="We publish our prices here so you can work out whether you have the budget for a job before you write to us. We quote in US dollars, or in euros if you prefer."
       />
 
       <PageRail sections={RAIL} />
 
         <Section
           id="what-it-costs"
-          eyebrow="Project prices"
-          title="What it costs"
-          lead="The three offers priced per project. Hourly, daily, per-word and retainer rates for the other service lines are in the next section.">
+          title="Fixed-price projects"
+          lead="For a migration, we count the pages you want to keep. If you have 160 pages and decide to retire 20 of them, we quote for 140. The euro figures below are estimates.">
           <div className={styles.tiers}>
             <Card
               emphasis
-              index="Service line 01"
-              title="Docs-as-code migration">
+              title="Moving your docs into Git">
               <p className={styles.price}>
                 From {formatPrice(PRICES.migration.tiers[0].usd)}
               </p>
@@ -375,8 +369,7 @@ export default function PricingPage() {
             </Card>
 
             <Card
-              index="Service line 02"
-              title="Support tickets → knowledge base"
+              title="Help articles from support tickets"
               to="/services/support-ticket-knowledge-base"
               quiet>
               <p className={styles.price}>
@@ -390,8 +383,7 @@ export default function PricingPage() {
             </Card>
 
             <Card
-              index="Service line 03"
-              title="AI-ready documentation"
+              title="Docs for AI assistants"
               to="/services/ai-ready-documentation"
               quiet>
               <p className={styles.price}>
@@ -417,9 +409,8 @@ export default function PricingPage() {
 
         <Section
           id="rates"
-          eyebrow="Rates"
-          title="Rates for every service line"
-          lead="The work priced by the hour, the day, the word or the month, and what moves a project quote."
+          title="Rates and project quotes"
+          lead="Some work is easy to count in hours or words. For a policy, we’d like to know how many teams need to agree on what it says."
           tone="paper"
           narrow>
           <DescriptionList rows={QUOTE_DRIVERS} />
@@ -437,12 +428,11 @@ export default function PricingPage() {
 
         <Section
           id="what-the-fee-covers"
-          eyebrow="Delivery scope"
           title="What the fee covers"
-          lead="A fixed price buys a finished result, not a block of hours. The quote confirms the scope for each project; these are the parts every fee includes.">
+          lead="Your quote includes the work we agree to, from the first read to the checks after launch.">
           <Grid cols={2}>
-            {SCOPE_GROUPS.map(({index, title, items}) => (
-              <Card key={index} index={index} title={title}>
+            {SCOPE_GROUPS.map(({title, items}) => (
+              <Card key={title} title={title}>
                 <List items={items} />
               </Card>
             ))}
@@ -460,9 +450,8 @@ export default function PricingPage() {
 
         <Section
           id="payment-and-terms"
-          eyebrow="Commercial terms"
           title="Payment and terms"
-          lead="Every project runs under a written quote that fixes scope, price and delivery dates before work starts. This is the short version of what it says about money."
+          lead="Before we start, we write down the price, the dates, what we’ll deliver and what would cost extra."
           tone="sunk"
           narrow>
           <DescriptionList rows={TERMS} />
@@ -488,33 +477,24 @@ export default function PricingPage() {
 
         <Section
           id="are-the-prices-public"
-          eyebrow="Straight answer"
-          title="Are the prices really public?"
-          lead={ANSWER}>
+          title="How we reach a quote"
+          lead="Two guides might have the same page count. One exports as plain text. The other has a custom calculator on every page.">
           <div className={styles.split}>
             <div className={`${styles.prose} ${styles.flush}`}>
               <p>
-                A studio that publishes no prices makes you book a call just to
-                learn whether it is in range. Publishing them saves both sides
-                that call, and it means the number you see here is the number
-                the quote starts from.
+                We open a few pages with you and check what can come across
+                intact. Your quote starts with a list price. If we need to
+                rebuild those calculators or rewrite the examples, you’ll see
+                that work priced separately.
               </p>
               <p>
-                The quote that follows the scoping call is fixed. It starts from
-                the list price and goes above it only for things you can see
-                written in the scope, such as pages that need rewriting rather
-                than converting, or extra languages. Once you accept it, it does
-                not move unless you approve a change in writing.
-              </p>
-              <p>
-                If you would rather see the shape of the work before asking for
-                a number, the <Link to="/services">services page</Link>{' '}
-                describes what is delivered and the <Link to="/faq">FAQ</Link>{' '}
-                answers the questions that usually come before a first email.
+                Once you accept, the price stays fixed unless you approve a
+                change in writing. You can check <Link to="/services">what’s
+                included</Link> or read <Link to="/faq">common questions</Link>.
               </p>
             </div>
 
-            <Card index="Send this" title="What to send to get a fixed quote">
+            <Card title="What to send">
               <List items={FIRST_EMAIL} />
               <ButtonRow className={styles.tierAction}>
                 <Button variant="primary" href={`mailto:${EMAIL}`}>
@@ -527,9 +507,9 @@ export default function PricingPage() {
 
       <CallToAction
         id="contact"
-        title="Send your docs, get a fixed price"
-        lead="Tell us what you have and where it lives. We reply within 1 business day, and the scoping call ends with a written, fixed USD quote.">
-        <Button to="/contact">Start with a scoping call</Button>
+        title="How many pages?"
+        lead="A rough count is fine. Send a link with it and we’ll write back within one business day to arrange a call.">
+        <Button to="/contact">Write to us</Button>
         <Button variant="secondary" to="/services">
           See all services
         </Button>

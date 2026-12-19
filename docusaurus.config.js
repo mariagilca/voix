@@ -23,12 +23,11 @@ import {isSitemapPath, sitemapRank} from './scripts/routes.mjs';
 
 // Site-wide fallback description, kept under 155 characters because
 // Docusaurus hands it to every generated page that has none of its own.
-const DESCRIPTION =
-  'voix moves SaaS docs to docs-as-code and makes them AI-ready: Docusaurus migrations, support knowledge bases, localization. Senior work, EU rates.';
+const DESCRIPTION = POSITIONING;
 
 // The longer form, for structured data, where length is fine.
 const LONG_DESCRIPTION =
-  'voix is a documentation studio in Chișinău, Moldova, working with SaaS teams. It migrates product documentation to docs-as-code, structures content so AI assistants answer correctly, mines support tickets into knowledge bases, and handles localization, docs-site engineering, accessibility, release notes and multilingual AI evaluation.';
+  'voix is a technical writing studio in Chișinău, Moldova. We write and translate manuals for software, aviation, industrial equipment and medical devices. We also build accessible documentation sites, review multilingual AI answers and write DORA procedures for financial teams in Luxembourg.';
 
 /* ---------------------------------------------------------- structured data */
 
@@ -69,8 +68,8 @@ const SITE_SCHEMA = {
       logo: {
         '@type': 'ImageObject',
         '@id': `${SITE_URL}/#logo`,
-        url: `${SITE_URL}/img/logo.svg`,
-        contentUrl: `${SITE_URL}/img/logo.svg`,
+        url: `${SITE_URL}/img/icon-512.png`,
+        contentUrl: `${SITE_URL}/img/icon-512.png`,
         caption: SITE_NAME,
       },
       image: `${SITE_URL}${OG_IMAGE_PATH}`,
@@ -81,12 +80,12 @@ const SITE_SCHEMA = {
         addressLocality: CITY,
         addressCountry: COUNTRY_CODE,
       },
-      areaServed: {'@type': 'Country', name: 'United States'},
+      areaServed: ['United States', 'Luxembourg'],
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'sales',
         email: EMAIL,
-        areaServed: 'US',
+        areaServed: ['US', 'LU'],
         availableLanguage: ['en', 'ro', 'ru'],
       },
       knowsAbout: KNOWS_ABOUT,
@@ -103,7 +102,7 @@ const SITE_SCHEMA = {
             url,
             provider: {'@id': ORG_ID},
           },
-          priceSpecification: priceSpecification(line.offer),
+          ...(line.offer && {priceSpecification: priceSpecification(line.offer)}),
         };
       }),
     },
@@ -197,10 +196,24 @@ const PAGE_EXTENSIONS = ['.js', '.jsx', '.md', '.mdx', '/index.js', '/index.md',
 const servicePageExists = (slug) =>
   PAGE_EXTENSIONS.some((ext) => existsSync(`./src/pages/services/${slug}${ext}`));
 
+// Short labels let the service menu stay in two columns on a phone.
+const FOOTER_LABELS = {
+  'documentation-migration': 'Moving to Git',
+  'support-ticket-knowledge-base': 'Help articles',
+  'ai-ready-documentation': 'Docs for AI',
+  'localization-lqa': 'Translation',
+  'docusaurus-development': 'Docs sites',
+  'multilingual-ai-evaluation': 'AI evaluation',
+  'dora-documentation': 'DORA policies',
+  'aviation-documentation': 'Aviation',
+  'engineering-documentation': 'Engineering',
+  'medical-device-documentation': 'Medical devices',
+};
+
 const FOOTER_SERVICE_LINKS = [
   {label: 'All services', to: '/services'},
   ...SERVICE_LINES.filter((l) => servicePageExists(l.primarySlug)).map((l) => ({
-    label: l.name,
+    label: FOOTER_LABELS[l.primarySlug] ?? l.name,
     to: `/services/${l.primarySlug}`,
   })),
 ];
@@ -277,9 +290,6 @@ const config = {
     locales: ['en'],
   },
 
-
-  scripts: [{src: '/js/navbar-scroll.js', defer: true}],
-
   headTags: [
     // Self-hosted fonts. The @font-face rules from static/fonts/fonts.css are
     // inlined so they cost no extra render-blocking request; the two faces
@@ -295,7 +305,7 @@ const config = {
         rel: 'preload',
         as: 'font',
         type: 'font/woff2',
-        href: '/fonts/source-serif-4-400-700-latin.woff2',
+        href: '/fonts/dm-sans-latin-standard-normal.woff2',
         crossorigin: 'anonymous',
       },
     },
@@ -311,7 +321,7 @@ const config = {
     },
     {
       tagName: 'link',
-      attributes: {rel: 'icon', type: 'image/svg+xml', href: '/img/favicon.svg'},
+      attributes: {rel: 'icon', type: 'image/png', sizes: '192x192', href: '/img/icon-192.png'},
     },
     {
       tagName: 'link',
@@ -323,7 +333,7 @@ const config = {
     },
     {
       tagName: 'meta',
-      attributes: {name: 'theme-color', content: '#faf9f5'},
+      attributes: {name: 'theme-color', content: '#faf8f1'},
     },
     {
       tagName: 'script',
@@ -344,9 +354,9 @@ const config = {
           breadcrumbs: true,
         },
         blog: {
-          blogTitle: 'Guides for SaaS documentation teams',
+          blogTitle: 'Notes from the studio',
           blogDescription:
-            'Practical guides on docs-as-code migrations, AI-ready documentation, support knowledge bases, localization and release notes for SaaS teams.',
+            'We write here about the practical business of looking after software documentation, from moving a whole manual to fixing a single broken link.',
           showReadingTime: true,
           postsPerPage: 10,
           blogSidebarTitle: 'Recent guides',
@@ -426,19 +436,18 @@ const config = {
       navbar: {
         title: SITE_NAME,
         logo: {
-          alt: SITE_NAME,
-          src: 'img/logo-nav.svg',
-          srcDark: 'img/logo-nav-dark.svg',
-          // 172x102 viewBox, shown 26px tall by custom.css.
-          width: 44,
-          height: 26,
+          alt: '',
+          src: 'img/ink/star.webp',
+          width: 23,
+          height: 23,
         },
         items: [
-          {to: '/services', label: 'Services', position: 'left'},
-          {to: '/pricing', label: 'Pricing', position: 'left'},
-          {to: '/process', label: 'Process', position: 'left'},
+          {to: '/services', label: 'Services', position: 'left', className: 'nav-services'},
+          {to: '/pricing', label: 'Pricing', position: 'left', className: 'nav-pricing'},
+          {to: '/process', label: 'Process', position: 'left', className: 'nav-process'},
           {
             label: 'Resources',
+            className: 'nav-resources',
             position: 'left',
             items: [
               {to: '/docs', label: 'Handbook'},
@@ -447,10 +456,11 @@ const config = {
               {to: '/case-studies', label: 'Case studies'},
             ],
           },
-          {to: '/about', label: 'About', position: 'left'},
+          {to: '/about', label: 'About', position: 'left', className: 'nav-about'},
           {
+            type: 'custom-contact',
             to: '/contact',
-            label: 'Contact',
+            label: 'Get in touch',
             position: 'right',
             className: 'navbar-cta',
           },
@@ -458,14 +468,6 @@ const config = {
       },
       footer: {
         style: 'light',
-        logo: {
-          alt: SITE_NAME,
-          src: 'img/logo.svg',
-          srcDark: 'img/logo-dark.svg',
-          href: '/',
-          width: 44,
-          height: 26,
-        },
         links: [
           {
             title: 'Services',
@@ -494,14 +496,14 @@ const config = {
           {
             title: 'Legal',
             items: [
-              {label: 'Privacy and cookie notice', to: '/privacy'},
+              {label: 'Privacy & cookies', to: '/privacy'},
               {label: 'Terms of service', to: '/terms'},
               {label: 'Imprint', to: '/imprint'},
-              {label: 'Confidentiality policy', to: '/confidentiality'},
+              {label: 'Confidentiality', to: '/confidentiality'},
             ],
           },
         ],
-        copyright: `© ${new Date().getFullYear()} voix, ${CITY}, ${COUNTRY}. Senior documentation work at EU rates.`,
+        copyright: `© ${new Date().getFullYear()} voix · ${CITY}, ${COUNTRY}`,
       },
       prism: {
         theme: PRISM_LIGHT,

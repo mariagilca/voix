@@ -1,0 +1,22 @@
+@media (prefers-reduced-motion: no-preference) {
+  .pupil {
+    transform: translate(var(--look-x, 0), var(--look-y, 0));
+    transition: transform 110ms ease-out;
+  }
+
+  .eye, .breath {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .eye { animation: blink 8s infinite; }
+  .right .eye { animation-delay: 2.7s; }
+
+  .breath { transition: transform 780ms var(--voix-ease); }
+  a:is(:hover, :focus-visible) .breath { transform: scaleY(1.38); }
+}
+
+@keyframes blink {
+  0%, 62%, 65%, 100% { transform: scaleY(1); }
+  63.5% { transform: scaleY(0.06); }
+}

@@ -18,7 +18,9 @@ import ServicePage, {PriceRow} from '@site/src/components/ServicePage';
 
 <ServicePage
   slug="ai-ready-documentation"
-  title="AI-ready documentation"
+  title="Who told the bot?"
+  ctaTitle="Send us a wrong answer"
+  ctaLead="Copy the question, the reply and the page you wish the bot had read. Remove any customer details first. We’ll take a look within one business day."
   faq={[
     {
       q: "Why does our support bot make things up?",
@@ -42,25 +44,22 @@ import ServicePage, {PriceRow} from '@site/src/components/ServicePage';
     },
   ]}
   related={[
-    {to: '/blog/why-your-support-bot-hallucinates', label: 'Guide: why your support bot hallucinates, and how to fix it'},
-    {to: '/blog/is-your-docs-strategy-ready-for-ai', label: 'Guide: is your documentation strategy ready for AI?'},
-    {to: '/docs/architecture/naming-and-vocabulary', label: 'Handbook: naming and controlled vocabulary'},
-    {to: '/docs/architecture/content-types-and-templates', label: 'Handbook: content types and templates'},
-    {to: '/services/support-ticket-knowledge-base', label: 'Service: support tickets into a knowledge base'},
+    {to: '/blog/why-your-support-bot-hallucinates', label: 'Why your support bot hallucinates, and how to fix it'},
+    {to: '/blog/is-your-docs-strategy-ready-for-ai', label: 'Is your documentation strategy ready for AI?'},
+    {to: '/docs/architecture/naming-and-vocabulary', label: 'Naming and controlled vocabulary'},
+    {to: '/docs/architecture/content-types-and-templates', label: 'Content types and templates'},
+    {to: '/services/support-ticket-knowledge-base', label: 'Support tickets into a knowledge base'},
   ]}>
 
-This is for SaaS teams whose AI assistant or support bot gives confident, wrong answers, and who suspect the content is part of the problem. Usually it is. Retrieval-augmented generation is only as good as the passages it retrieves, and most documentation was written to be read top to bottom by a person, not cut into pieces and matched against a question. We restructure the content so the right passage gets found and says the right thing on its own.
+You changed the refund period to 30 days. Your assistant still says 14. We follow its answer back through the pages it reads and test what happens when we fix them.
 
-## Who it's for
+## The old policy is still online {#who-its-for}
 
-- **Heads of support** who launched a bot on top of the help center and now spend part of every week correcting what it tells customers.
-- **Engineering leads** building RAG features on product docs, who have tuned the model and the retriever and still get answers from the wrong version or the wrong product.
-- **Docs leads** asked to make the documentation "AI-ready" without anyone defining what that means in practice.
-- **Product and customer experience leaders** evaluating AI search or chat vendors, who want the content fixed before paying for a tool that will put its gaps in front of customers.
+Try searching your help center for “refund”. You might find the new policy in the billing guide and the old one in a page about closing an account. When the bot quotes the second page, it sounds perfectly sure of itself.
 
 It is less useful when the assistant fails for reasons outside the content, such as a retriever that ignores metadata or a prompt that invites guessing. The audit says so plainly when that is the case, so you do not pay to rewrite pages that were never the problem.
 
-## What you get
+## The questions we test {#what-you-get}
 
 The work comes in two stages, priced separately, so you can stop after the first.
 
@@ -81,7 +80,7 @@ The work comes in two stages, priced separately, so you can stop after the first
 
 Not included: building or hosting the assistant, choosing a vector database, or prompt engineering. Those stay with your engineers or your vendor, and the audit hands them the content-side findings they need.
 
-## How it runs
+## Tracing an answer {#how-it-runs}
 
 1. **Question set.** You share real questions from tickets, chat logs or bot transcripts, and we build a test set from them.
 2. **Audit.** We trace the failures to their causes in the content and deliver the report with the fix list.
@@ -99,6 +98,6 @@ The audit has a fixed price and stands on its own: you keep the report and the f
 
 Implementation starts at $6,000 and depends on what the audit finds: how many pages need restructuring rather than light edits, how many products and versions share the same content, whether metadata can be added in bulk or needs page-by-page decisions, and whether the content lives in Git or in a help center that has to be edited through its own interface.
 
-Prices are in US dollars; the euro figures are approximate conversions for reference. If the questions customers ask are not covered anywhere yet, [support-ticket mining](/services/support-ticket-knowledge-base) finds and writes the missing answers before the restructuring starts.
+We quote in US dollars. The euro figures are estimates. If the questions customers ask are not covered anywhere yet, [support-ticket mining](/services/support-ticket-knowledge-base) finds and writes the missing answers before the restructuring starts.
 
 </ServicePage>

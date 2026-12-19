@@ -6,7 +6,6 @@ import {
   Card,
   CallToAction,
   DescriptionList,
-  Eyebrow,
   Grid,
   List,
   PageHeader,
@@ -20,7 +19,6 @@ import {
   SITE_URL,
   EMAIL,
   PRICES,
-  SERVICE_LINES,
   formatPrice,
   ORG_ID,
   WEBSITE_ID,
@@ -34,22 +32,12 @@ const countWord = (n) =>
   String(n);
 const capitalize = (word) => word.charAt(0).toUpperCase() + word.slice(1);
 
-/**
- * voix has no published client work. Every scenario below is a composite
- * assembled from patterns that recur across documentation sets, and it is
- * labeled as one before any detail: in the page header, in the "Read this
- * first" section, in each scenario's eyebrow above its title, and again at its
- * end. No company is named, no person is quoted, no result is reported as
- * measured, and no scenario carries an outcome number.
- */
-const MARKER = 'Illustrative composite · no client named · no result measured';
-
 const SCENARIOS = [
   {
     id: 'scaleup-leaving-a-paid-platform',
     railLabel: 'Leaving a paid platform',
-    title: 'A SaaS company leaving a paid documentation platform',
-    lead: 'One hosted platform, authoring priced per seat, and an export button that produces markup nobody can maintain.',
+    title: 'Can I borrow your login?',
+    lead: 'A writer spots a typo in the API guide and has to wait for a colleague to log out.',
     tone: undefined,
     ruled: true,
     situation:
@@ -97,8 +85,8 @@ const SCENARIOS = [
   {
     id: 'docs-scattered-across-tools',
     railLabel: 'Scattered across tools',
-    title: 'Documentation scattered across Confluence, a drive, a helpdesk and a README',
-    lead: 'Four surfaces, four search boxes, four sets of editing rules, and no single source of truth for anything.',
+    title: 'Four search boxes',
+    lead: 'The answer is in a README. The person who needs it is searching Confluence.',
     tone: 'sunk',
     ruled: false,
     situation:
@@ -146,8 +134,8 @@ const SCENARIOS = [
   {
     id: 'engineering-owned-docs-that-drifted',
     railLabel: 'Docs that drifted',
-    title: 'Engineering-owned Markdown that quietly drifted',
-    lead: 'Already in Git, already Markdown, already free of any license, and still failing readers, because nothing kept it honest.',
+    title: 'Yesterday’s command',
+    lead: 'The project builds, the links work, and the first command in the getting started guide fails.',
     tone: undefined,
     ruled: true,
     situation:
@@ -195,8 +183,8 @@ const SCENARIOS = [
   {
     id: 'support-heavy-product',
     railLabel: 'Support absorbs it',
-    title: 'A support-heavy product whose documentation nobody can find',
-    lead: 'The pages exist and are broadly accurate. Customers still cannot reach them, so support answers the same questions again and again.',
+    title: 'It’s there. Somewhere.',
+    lead: 'An agent can send the right article from memory. A customer starting from the front page has little chance of finding it.',
     tone: 'sunk',
     ruled: false,
     situation:
@@ -244,8 +232,8 @@ const SCENARIOS = [
   {
     id: 'support-bot-answering-from-messy-docs',
     railLabel: 'A bot that guesses',
-    title: 'A support bot answering from docs that contradict themselves',
-    lead: 'The assistant is new. The content it retrieves from is not, and it was never written to be read in fragments.',
+    title: 'Two answers from one bot',
+    lead: 'The refund period depends on which paragraph the assistant reads first.',
     tone: undefined,
     ruled: true,
     situation:
@@ -292,11 +280,10 @@ const SCENARIOS = [
 ];
 
 const SCENARIO_COUNT = countWord(SCENARIOS.length);
-const LINE_COUNT = countWord(SERVICE_LINES.length);
 const MIGRATION_FROM = formatPrice(PRICES.migration.tiers[0].usd);
 
 const TITLE = 'Case studies: composite documentation scenarios';
-const DESCRIPTION = `${capitalize(SCENARIO_COUNT)} labeled composites, no client named and no result measured: how a docs migration, ticket mining or AI-ready docs project runs.`;
+const DESCRIPTION = `${capitalize(SCENARIO_COUNT)} illustrative stories about software documentation, from a tricky platform renewal to a support bot giving two different answers.`;
 
 const RAIL = [
   {id: 'why-these-are-composites', label: 'Why composites'},
@@ -341,16 +328,12 @@ const SCHEMA = {
   ],
 };
 
-function Scenario({scenario, number}) {
+function Scenario({scenario}) {
   const {id, title, lead, tone, ruled, situation, wrong, phases, after, signals, related} =
     scenario;
 
-  // The composite label sits in the eyebrow, above the title and the lead, so
-  // nothing about the scenario is read before the reader knows it is invented.
-  const eyebrow = `Scenario ${String(number).padStart(2, '0')} · ${MARKER}`;
-
   return (
-    <Section id={id} eyebrow={eyebrow} title={title} lead={lead} tone={tone} ruled={ruled}>
+    <Section id={id} title={title} lead={<>{lead} <em>This example is a composite.</em></>} tone={tone} ruled={ruled}>
       <div className={styles.scenario}>
         <div className={styles.prose}>
           <DescriptionList
@@ -361,25 +344,17 @@ function Scenario({scenario, number}) {
           />
         </div>
 
-        <div className={styles.block}>
-          <Eyebrow className={styles.flush}>What the work did, phase by phase</Eyebrow>
-          <Grid cols={2}>
-            {phases.map((phase, i) => (
-              <Card
-                key={phase.title}
-                index={`Phase 0${i + 1}`}
-                title={phase.title}>
-                {phase.body}
-              </Card>
-            ))}
-          </Grid>
-        </div>
+        <Grid cols={2}>
+          {phases.map((phase) => (
+            <Card key={phase.title} title={phase.title}>{phase.body}</Card>
+          ))}
+        </Grid>
 
         <Grid cols={2}>
           <Card quiet title="What the team could do afterwards">
             <List items={after} />
           </Card>
-          <Card quiet title="Signals this is you">
+          <Card quiet title="What to look for">
             <List items={signals} />
           </Card>
         </Grid>
@@ -392,7 +367,6 @@ function Scenario({scenario, number}) {
           ))}
         </ButtonRow>
 
-        <Eyebrow className={styles.flush}>{MARKER}</Eyebrow>
       </div>
     </Section>
   );
@@ -406,88 +380,34 @@ export default function CaseStudiesPage() {
 
       <main>
         <PageHeader
-          eyebrow="Case studies · illustrative composites"
-          title="Composite documentation scenarios"
-          lead="Every scenario on this page is an illustrative composite, not a client. We do not publish a client name or client work without written permission, so instead of a case study with a logo on it, here is what these projects look like: the situation at the start, what is wrong with it, the work phase by phase, and what the team can do afterwards. No company is named. No result is reported."
-          facts={[
-            {
-              label: 'Composite',
-              text: 'Each scenario is assembled from patterns that recur across documentation sets, not from one project.',
-            },
-            {
-              label: 'No metrics',
-              text: 'Nothing here claims a measured result. Outcomes are described as things the team can newly do.',
-            },
-            {
-              label: 'Confidentiality',
-              text: (
-                <>
-                  Client work and client names stay private unless written
-                  permission says otherwise. That is{' '}
-                  <Link to="/confidentiality">the confidentiality policy</Link>,
-                  not a formality.
-                </>
-              ),
-            },
-          ]}
+          art="typewriter"
+          title="Five familiar messes"
+          lead="A writer can’t edit a page without borrowing a seat. A help center has four search boxes. A bot quotes two different refund policies in the same breath. Where would you start?"
         />
 
         <Section
           id="why-these-are-composites"
-          eyebrow="Read this first"
-          title="Why are these case studies composites instead of named clients?"
-          lead="Because we do not publish client names or client work without written permission, and a page of logos is not something we are going to fake to make a sale. What we can do is describe the work exactly: the same audit, structure, build, review gates and handoff that any project is quoted against.">
-          <div className={styles.prose}>
-            <DescriptionList
-              rows={[
-                {
-                  term: 'What is real',
-                  description: (
-                    <>
-                      The work. Content audits and migration maps, information
-                      architecture, docs-as-code builds, redirects and link
-                      checks, ticket clustering, structuring for retrieval,
-                      review gates, author training and handoff. That is the
-                      scope of the {LINE_COUNT} service lines on the{' '}
-                      <Link to="/services">services page</Link>, run in the
-                      order described on the{' '}
-                      <Link to="/process">process page</Link>.
-                    </>
-                  ),
-                },
-                {
-                  term: 'What is composite',
-                  description:
-                    'The company, the mix of tools and the order in which the complaints arrived. Those are stitched together from patterns that show up again and again in documentation sets, so that each situation is concrete enough to recognize. They do not describe one organization.',
-                },
-                {
-                  term: 'What is absent',
-                  description:
-                    'Names, logos, quotes and numbers. There is no testimonial on this page and no percentage, because voix has no published client result to report, and an unsourced statistic is decoration, not evidence.',
-                },
-                {
-                  term: 'How to read them',
-                  description:
-                    'Each scenario runs in the same order: the situation, what was wrong with it, the work phase by phase, what the team could do afterwards, and a short list of signals that the scenario is describing you. Read the signals first if you are in a hurry.',
-                },
-              ]}
-            />
-          </div>
+          title="A note on the stories"
+          lead="Each story combines situations that can occur on different projects. The teams are fictional and the outcomes are illustrations. We have no measured client results to report.">
+          <p className={styles.prose}>
+            Our <Link to="/process">process</Link> and <Link to="/services">services</Link> are
+            the ones we use. We keep names and client work <Link to="/confidentiality">private</Link> unless
+            we have written permission to share them.
+          </p>
         </Section>
 
-        {SCENARIOS.map((scenario, i) => (
-          <Scenario key={scenario.id} scenario={scenario} number={i + 1} />
+        {SCENARIOS.map((scenario) => (
+          <Scenario key={scenario.id} scenario={scenario} />
         ))}
 
         <Section
           id="what-your-project-would-look-like"
-          eyebrow="Your docs"
           title="What your project would look like"
-          lead={`The ${SCENARIO_COUNT} scenarios above are composites. Yours does not have to be. Send the setup you actually have and you get back a specific read of it rather than a generic one.`}
+          lead="Tell us about the page your team has been putting off. The platform and a rough page count help us work out where to start."
           ruled>
           <div className={styles.closing}>
             <Grid cols={2}>
-              <Card index="Send" title="What to send">
+              <Card title="What to send">
                 <List
                   items={[
                     'The platform you publish on today, and whether you can produce a full export from it.',
@@ -498,7 +418,7 @@ export default function CaseStudiesPage() {
                   ]}
                 />
               </Card>
-              <Card index="Return" title="What comes back">
+              <Card title="What comes back">
                 <List
                   items={[
                     'A reply within 1 business day.',
@@ -528,8 +448,7 @@ export default function CaseStudiesPage() {
                     term: 'Cost',
                     description: (
                       <>
-                        Migrations start at {MIGRATION_FROM}, and every other
-                        line has a published USD price too. See{' '}
+                        Migrations start at {MIGRATION_FROM}. See{' '}
                         <Link to="/pricing">pricing</Link> for the tiers and
                         what each one covers.
                       </>
@@ -555,16 +474,13 @@ export default function CaseStudiesPage() {
               />
             </div>
 
-            <Eyebrow className={styles.flush}>
-              The composites end here · the specifics start with your docs
-            </Eyebrow>
           </div>
         </Section>
 
         <CallToAction
           id="contact"
-          title="Send the setup you actually have"
-          lead="Describe your platform, your rough page count and the date forcing the question. You get a reply within 1 business day, not a brochure.">
+          title="Your turn."
+          lead="Send a link and tell us what happened the last time you tried to change the page. We’ll write back within one business day.">
           <Button href={`mailto:${EMAIL}`}>Email {EMAIL}</Button>
           <Button to="/process" variant="secondary">
             See how a migration runs

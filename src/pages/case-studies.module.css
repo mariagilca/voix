@@ -7,23 +7,11 @@
  * value is a token.
  */
 
-/* The four blocks of a scenario — situation, phases, outcome, marker — read as
+/* The four blocks of a scenario — situation, phases, outcome, links — read as
    one unit, separated by more air than the kit's default card gap. */
 .scenario {
   display: grid;
   gap: var(--voix-s7);
-}
-
-/* A labelled block: mono eyebrow directly above the grid it introduces. */
-.block {
-  display: grid;
-  gap: var(--voix-s5);
-}
-
-/* The kit's Eyebrow carries its own bottom margin, which double-counts against
-   a grid gap. Flush it wherever the gap already does the spacing. */
-.flush {
-  margin-bottom: 0;
 }
 
 /* Cap the block on the house measure so these long paragraphs do not run the

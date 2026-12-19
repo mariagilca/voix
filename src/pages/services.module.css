@@ -1,11 +1,6 @@
-/**
- * /services/ — page layout only.
- *
- * Everything visual (cards, lists, headings, buttons, eyebrows, description
- * lists) comes from the kit in src/components/site. This file only decides
- * where those pieces sit on the page and how the few plain paragraphs of
- * body prose are set. All values are tokens from src/css/custom.css.
- */
+.industries {
+  padding-top: clamp(2.4rem, 4vw, 4rem);
+}
 
 /* A service section: the argument on the left, "what you get" on the right. */
 
@@ -38,13 +33,6 @@
 
 .prose > p:last-child {
   margin-bottom: 0;
-}
-
-/* The "who this is for" line that closes each service. Its rules come from
-   the kit's description list; this only places it. */
-
-.audience {
-  margin-top: var(--voix-s7);
 }
 
 /* The quiet line that closes a block by pointing somewhere else — pricing,

@@ -18,7 +18,9 @@ import ServicePage, {PriceRow} from '@site/src/components/ServicePage';
 
 <ServicePage
   slug="multilingual-ai-evaluation"
-  title="Multilingual AI evaluation"
+  title="Did that sound rude?"
+  ctaTitle="Which answers split the room?"
+  ctaLead="Send a sample without personal details, the languages and any scoring guide you use. We’ll write back within one business day."
   faq={[
     {
       q: "Which languages can you evaluate?",
@@ -42,24 +44,21 @@ import ServicePage, {PriceRow} from '@site/src/components/ServicePage';
     },
   ]}
   related={[
-    {to: '/services/localization-lqa', label: 'Service: localization and LQA'},
-    {to: '/services/ai-ready-documentation', label: 'Service: AI-ready documentation'},
-    {to: '/blog/why-your-support-bot-hallucinates', label: 'Guide: why your support bot hallucinates, and how to fix it'},
+    {to: '/services/localization-lqa', label: 'Localization and LQA'},
+    {to: '/services/ai-ready-documentation', label: 'AI-ready documentation'},
+    {to: '/blog/why-your-support-bot-hallucinates', label: 'Why your support bot hallucinates, and how to fix it'},
     {to: '/about', label: 'About voix'},
   ]}>
 
-This is for AI teams and SaaS companies that need careful human judgment on model output in languages other than English. We rate and evaluate responses against your rubric, compare model outputs side by side, and red-team for the failures that only show up in a particular language or culture. Romanian and Russian are covered in-house at native level; other languages go to vetted partner linguists working under the same guidelines.
+Two replies say the same thing. One sounds like a colleague. The other sounds like a reprimand. We ask people who speak the language to compare the answers and point to the words that made the difference.
 
-## Who it's for
+## Small words give it away {#who-its-for}
 
-- **AI and ML teams** that need evaluation data in languages their in-house raters do not speak, from someone who reads the guidelines closely and flags where they break down.
-- **SaaS teams shipping an AI assistant** in several markets, who need to know whether it answers correctly, and safely, in each language before customers find out the hard way.
-- **Evaluation leads** who want a reliable second opinion on a vendor's multilingual ratings, with disagreements explained rather than averaged away.
-- **Data and annotation vendors** that need a senior rater for Romanian or Russian, or a partner who can coordinate other languages under one set of rules.
+Perhaps the model addressed a stranger as a close friend, or translated a joke literally. We look for these shifts in tone alongside factual errors, missed instructions and unsafe answers. We work in Romanian and Russian in-house and bring in partner linguists for other languages.
 
 The work suits teams that value rationale over raw throughput. If you need very large volumes of quick labels, a crowd platform is the better fit; if you need ratings you can defend, with reasons attached, this is. Throughput still matters, and we plan the queue with you so deadlines hold.
 
-## What you get
+## Ratings you can check {#what-you-get}
 
 Rating work in the format your pipeline expects, plus the notes that make the data useful:
 
@@ -72,7 +71,7 @@ Rating work in the format your pipeline expects, plus the notes that make the da
 
 Every batch also comes with a note on what we saw beyond the individual scores: recurring failure types, the prompts that exposed them, and cases where the model was right but the rubric would mark it wrong. That note is usually where guideline improvements come from.
 
-## How it runs
+## Comparing replies {#how-it-runs}
 
 1. **Guidelines.** You share the rubric, examples and the tool. We read them, ask questions, and rate a calibration set.
 2. **Calibration.** We compare our ratings with your gold answers or expectations and settle disagreements before volume work starts.
@@ -92,6 +91,6 @@ Rating, evaluation and red-teaming are billed by the hour at the rate above, whe
 
 What moves the total: the number of languages, the length and difficulty of each item, how much written rationale the rubric requires, and how much calibration a new guideline needs before ratings settle. A clear rubric with good examples is the single biggest saving, because calibration is where ambiguous guidelines cost time.
 
-Prices are in US dollars; the euro figures are approximate conversions for reference. For translation and linguistic QA of your own product content, rather than model output, see [localization and LQA](/services/localization-lqa).
+We quote in US dollars. The euro figures are estimates. For translation and linguistic QA of your own product content, rather than model output, see [localization and LQA](/services/localization-lqa).
 
 </ServicePage>

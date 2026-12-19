@@ -2,23 +2,8 @@
 
 /* ----------------------------------------------------------- primitives -- */
 
-.eyebrow {
-  display: block;
-  font-family: var(--voix-font-mono);
-  font-size: var(--voix-micro);
-  font-weight: 500;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--voix-ink-3);
-  margin: 0 0 var(--voix-s4);
-}
-
-.eyebrowClay {
-  color: var(--voix-clay-deep);
-}
-
 .container {
-  width: min(var(--voix-content), calc(100% - 3rem));
+  width: var(--voix-column);
   margin-inline: auto;
 }
 
@@ -37,11 +22,11 @@
 }
 
 .tonePaper {
-  background: var(--voix-paper);
+  background: var(--voix-paper) var(--voix-grain);
 }
 
 .toneSunk {
-  background: var(--voix-sunk);
+  background: var(--voix-sunk) var(--voix-grain);
 }
 
 .ruled {
@@ -59,13 +44,14 @@
 
 .sectionTitle {
   font-family: var(--voix-font-display);
-  font-size: var(--voix-display-2);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.022em;
+  font-size: clamp(2.4rem, 4.65vw, 4.65rem);
+  font-weight: 690;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   color: var(--voix-ink);
   margin: 0;
-  max-width: 22ch;
+  max-width: 24ch;
+  overflow-wrap: anywhere;
 }
 
 .sectionHeadCenter .sectionTitle {
@@ -85,14 +71,13 @@
   margin-inline: auto;
 }
 
-/* The anchor slug. Real deep links, rendered in the register of the thing
-   this studio sells. Hidden until the heading is hovered or focused. */
+/* Keep the permalink out of the heading’s line breaks. */
 
 .anchor {
-  display: inline-block;
-  margin-left: 0.6rem;
+  position: absolute;
+  padding: 0.4em 0.2em;
   font-family: var(--voix-font-mono);
-  font-size: 0.68em;
+  font-size: 1.15rem;
   font-weight: 400;
   letter-spacing: 0;
   color: var(--voix-ink-3);
@@ -137,10 +122,8 @@
 /* ----------------------------------------------------------------- card -- */
 
 .card {
-  background: var(--voix-card);
-  border: 1px solid var(--voix-rule);
-  border-radius: var(--voix-r-md);
-  padding: var(--voix-s5);
+  border-top: 1.5px solid var(--voix-ink);
+  padding: var(--voix-s5) var(--voix-s3) var(--voix-s4) 0;
   display: flex;
   flex-direction: column;
   gap: var(--voix-s3);
@@ -161,15 +144,14 @@
 /* Declared after .card so the border shorthand above cannot reset it. */
 .cardAccent {
   border-color: var(--voix-clay);
-  box-shadow: var(--voix-lift);
 }
 
 .cardTitle {
   font-family: var(--voix-font-display);
   font-size: var(--voix-title);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.012em;
+  font-weight: 660;
+  line-height: 1.18;
+  letter-spacing: -0.022em;
   color: var(--voix-ink);
   margin: 0;
 }
@@ -181,14 +163,6 @@
   margin: 0;
 }
 
-.cardIndex {
-  font-family: var(--voix-font-mono);
-  font-size: var(--voix-micro);
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  color: var(--voix-clay-deep);
-}
-
 /* -------------------------------------------------------------- buttons -- */
 
 .button {
@@ -196,17 +170,18 @@
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  height: 46px;
-  padding-inline: 1.35rem;
-  border-radius: var(--voix-r-sm);
+  min-height: 50px;
+  padding: 0.7em 1.35em;
+  border-radius: 100px;
   border: 1px solid transparent;
-  font-family: var(--voix-font-body);
+  font-family: var(--voix-font-display);
   font-size: var(--voix-body);
-  font-weight: 500;
-  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  white-space: nowrap;
+  text-align: center;
   transition: background-color 0.16s var(--voix-ease),
     border-color 0.16s var(--voix-ease), color 0.16s var(--voix-ease);
 }
@@ -216,8 +191,8 @@
 }
 
 .buttonPrimary {
-  background: var(--voix-clay-deep);
-  color: var(--voix-on-clay);
+  background: var(--voix-ink);
+  color: var(--voix-ivory);
 }
 
 .buttonPrimary:hover {
@@ -227,20 +202,19 @@
 
 .buttonSecondary {
   background: transparent;
-  border-color: var(--voix-rule-strong);
-  color: var(--voix-ink);
-}
-
-.buttonSecondary:hover {
   border-color: var(--voix-ink);
   color: var(--voix-ink);
 }
 
+.buttonSecondary:hover {
+  background: var(--voix-ink);
+  color: var(--voix-ivory);
+}
+
 .buttonQuiet {
-  height: auto;
+  min-height: auto;
   padding: 0;
-  /* .button sets nowrap for box-shaped buttons; a text link has to reflow. */
-  white-space: normal;
+  text-align: left;
   background: none;
   color: var(--voix-clay-deep);
   font-weight: 500;
@@ -248,12 +222,6 @@
 
 .buttonQuiet:hover {
   color: var(--voix-ink);
-}
-
-/* On dark the accent inverts: --voix-clay is the light colour there, and
-   --voix-on-clay flips to near-black, so only the fill needs restating. */
-[data-theme='dark'] .buttonPrimary {
-  background: var(--voix-clay);
 }
 
 .buttonRow {
@@ -266,19 +234,56 @@
 /* ---------------------------------------------------------- page header -- */
 
 .pageHeader {
-  padding-block: clamp(3.5rem, 1.5rem + 6vw, 6rem) var(--voix-section);
-  border-bottom: 1px solid var(--voix-rule);
+  padding-block: clamp(2.5rem, 5vw, 5rem);
+  border-bottom: 1px solid var(--voix-ink);
+}
+
+.illustrated {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40%;
+  gap: 7%;
+  align-items: center;
+}
+
+.illustrated > div {
+  container-type: inline-size;
+}
+
+.cover {
+  rotate: 2deg;
+  width: 100%;
+  height: auto;
+  animation: print 700ms var(--voix-ease);
+  transition: transform 450ms var(--voix-ease);
+}
+
+.cover:hover {
+  transform: rotate(-4deg) scale(1.02);
+}
+
+@keyframes print {
+  from { transform: translateY(3%) rotate(-1.5deg); }
+}
+
+@media (max-width: 800px) {
+  .illustrated .pageTitle { font-size: clamp(2.25rem, 13.8cqi, 5rem); }
+
+  .illustrated {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
 }
 
 .pageTitle {
   font-family: var(--voix-font-display);
-  font-size: var(--voix-display-1);
-  font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.026em;
+  font-size: clamp(2.35rem, min(7.5vw, 14cqi), 7rem);
+  font-weight: 795;
+  line-height: 0.96;
+  letter-spacing: -0.018em;
+  overflow-wrap: anywhere;
   color: var(--voix-ink);
   margin: 0;
-  max-width: 17ch;
+  max-width: 21ch;
 }
 
 .pageLead {
@@ -293,44 +298,33 @@
   margin-top: var(--voix-s6);
 }
 
-/* ---------------------------------------------------------------- facts -- */
-
-/* A short row of claims. Mono label above, plain sentence below: no big
-   numbers unless the number is real. */
-
-.factRow {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: var(--voix-s5);
-  margin-top: var(--voix-s7);
-  padding-top: var(--voix-s5);
-  border-top: 1px solid var(--voix-rule);
-}
-
-.factLabel {
-  display: block;
-  font-family: var(--voix-font-mono);
-  font-size: var(--voix-micro);
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--voix-clay-deep);
-  margin-bottom: 0.4rem;
-}
-
-.factText {
-  font-size: var(--voix-body);
-  line-height: 1.55;
-  color: var(--voix-ink-2);
-  margin: 0;
-}
-
 /* ------------------------------------------------------------------ cta -- */
 
 .cta {
   padding-block: var(--voix-section);
   border-top: 1px solid var(--voix-rule);
-  background: var(--voix-paper);
+  background: var(--voix-yellow) var(--voix-grain);
+  --voix-ink: #171613;
+  --voix-ink-2: #25231c;
+  --voix-ivory: #faf8f1;
+  --voix-clay-hover: #ad2011;
+  --voix-on-clay: #fff;
+}
+
+.stamp {
+  display: block;
+  width: clamp(5rem, 12vw, 11rem);
+  margin: 0 0 1.5rem;
+  transform: rotate(-10deg);
+  transition: transform 450ms var(--voix-ease);
+}
+
+@media (min-width: 760px) {
+  .stamp { float: right; margin-left: 1.5rem; }
+}
+
+.cta:hover .stamp {
+  transform: rotate(5deg) scale(1.13);
 }
 
 .ctaInner {
@@ -342,18 +336,19 @@
 }
 
 .ctaCopy {
-  flex: 1 1 26rem;
+  flex: 1 1 100%;
 }
 
 .ctaTitle {
   font-family: var(--voix-font-display);
-  font-size: var(--voix-display-2);
-  font-weight: 600;
-  line-height: 1.06;
-  letter-spacing: -0.022em;
+  font-size: clamp(2.9rem, 7.8vw, 8rem);
+  overflow-wrap: anywhere;
+  font-weight: 790;
+  line-height: 1;
+  letter-spacing: -0.02em;
   color: var(--voix-ink);
   margin: 0;
-  max-width: 18ch;
+  max-width: 19ch;
 }
 
 .ctaLead {
@@ -375,9 +370,8 @@
   display: none;
 }
 
-/* 1600px, not 1500: the gutter is (viewport - 1180px) / 2, so at 1500 there is
-   only 160px beside the content and the longer labels ran under it. */
-@media (min-width: 1600px) {
+/* Leave room for the longest label next to the 1280px text column. */
+@media (min-width: 1720px) {
   .railNav {
     display: block;
   }
@@ -402,7 +396,7 @@
 }
 
 /* 10rem + the 14px tick + the 0.6rem gap is ~184px. The gutter beside the
-   1180px content column is (viewport - 1180) / 2, so at the 1600px breakpoint
+   1280px content column is (viewport - 1180) / 2, so at the 1720px breakpoint
    there are 210px available and the rail clears the viewport edge. */
 .railItem {
   margin: 0;
@@ -452,116 +446,6 @@
 
 .railActive::before {
   width: 26px;
-}
-
-/* --------------------------------------------------- signature: the diff -- */
-
-.diff {
-  border: 1px solid var(--voix-rule);
-  border-radius: var(--voix-r-md);
-  background: var(--voix-card);
-  overflow: hidden;
-  font-family: var(--voix-font-mono);
-  font-size: 0.78rem;
-  line-height: 1.75;
-  box-shadow: var(--voix-lift);
-}
-
-.diffHead {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 0.9rem;
-  border-bottom: 1px solid var(--voix-rule);
-  background: var(--voix-sunk);
-  font-size: var(--voix-micro);
-  letter-spacing: 0.06em;
-  color: var(--voix-ink-3);
-}
-
-.diffDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--voix-clay);
-  flex: none;
-}
-
-.diffBody {
-  margin: 0;
-  padding: 0.7rem 0;
-  overflow-x: auto;
-  /* Infima gives <pre> the dark code-block background; this one is a document,
-     not a code sample, so it takes the card surface instead. */
-  background: var(--voix-card);
-  color: var(--voix-ink-2);
-  border-radius: 0;
-  font-size: inherit;
-  line-height: inherit;
-}
-
-.diffLine {
-  display: grid;
-  grid-template-columns: 1.6rem 1fr;
-  align-items: baseline;
-  padding-right: 0.9rem;
-  white-space: pre;
-  color: var(--voix-ink-2);
-  animation: diffIn 0.42s var(--voix-ease) both;
-  animation-delay: calc(var(--i) * 45ms + 120ms);
-}
-
-.diffGutter {
-  text-align: center;
-  color: var(--voix-ink-3);
-  opacity: 0.55;
-  user-select: none;
-}
-
-.diffMinus {
-  background: var(--voix-minus-wash);
-  color: var(--voix-minus);
-}
-
-.diffMinus .diffGutter {
-  color: var(--voix-minus);
-  opacity: 1;
-}
-
-.diffPlus {
-  background: var(--voix-plus-wash);
-  color: var(--voix-plus);
-}
-
-.diffPlus .diffGutter {
-  color: var(--voix-plus);
-  opacity: 1;
-}
-
-.diffMeta {
-  color: var(--voix-ink-3);
-  background: var(--voix-paper);
-  font-style: normal;
-}
-
-.diffCaption {
-  margin: var(--voix-s4) 0 0;
-  font-family: var(--voix-font-mono);
-  font-size: var(--voix-micro);
-  line-height: 1.7;
-  color: var(--voix-ink-3);
-  max-width: 52ch;
-}
-
-@keyframes diffIn {
-  from {
-    opacity: 0;
-    transform: translateY(3px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 /* ----------------------------------------------------------------- misc -- */
@@ -617,13 +501,9 @@
 }
 
 .dlTerm {
-  font-family: var(--voix-font-mono);
-  font-size: var(--voix-micro);
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--voix-ink-3);
-  padding-top: 0.2rem;
+  font: 650 1.15rem/1.35 var(--voix-font-display);
+  letter-spacing: -0.02em;
+  color: var(--voix-ink);
 }
 
 .dlDesc {

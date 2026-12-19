@@ -18,80 +18,84 @@ import ServicePage, {PriceRow} from '@site/src/components/ServicePage';
 
 <ServicePage
   slug="documentation-migration"
-  title="Documentation migration to docs-as-code"
+  title="Which guide do we keep?"
+  ctaTitle="Send us the three links."
+  ctaLead="Or just the one you trust. Tell us where the rest of the guides live and when you’d like to move. We’ll reply within one business day."
   faq={[
     {
-      q: "Can you merge content from several tools into one site?",
-      a: "Yes, and it is a common reason to migrate. A help center, a wiki and a shared drive can become one site. The inventory flags every topic that exists in more than one place, and we pick the version that becomes the source of truth before anything is converted.",
+      q: "Can we combine several tools?",
+      a: "Yes. Give us the wiki, the help center and the shared folder together. Seeing them side by side helps us spot where the instructions disagree.",
     },
     {
-      q: "Do you move content as-is, or rewrite it?",
-      a: "Both, page by page. Most pages convert cleanly and only need their formatting fixed. Duplicates get merged into one page, outdated pages get retired, and pages that confuse readers get rewritten. The inventory records the decision for every page, and you approve it before anything moves.",
+      q: "Will you rewrite every page?",
+      a: "We keep the passages that still work. You can see which pages we’d merge, rewrite or retire in the inventory and change any decision before the move.",
     },
     {
-      q: "Will our search rankings survive the move?",
-      a: "That is what the redirect map is for. Every old URL gets a permanent redirect to the page that replaced it, implemented on your host and tested before cutover. Pages keep their titles and descriptions unless we agree to improve them.",
+      q: "What happens to our search rankings?",
+      a: "Rankings can change. We keep page titles and descriptions unless we agree on an edit, put permanent redirects on your host and test each old address before launch.",
     },
     {
-      q: "Can our team keep publishing while you migrate?",
-      a: "Yes. We take a snapshot at the start, and anything your team publishes in the old tool after that goes on a delta list that we bring across before launch.",
+      q: "Can we publish during the move?",
+      a: "Yes. We take a snapshot at the start, track the pages you change and bring those edits over before launch.",
     },
     {
-      q: "What do you need from us?",
-      a: "Read access or an export from the current tool, access to the target repository, one person who can answer product questions, and a decision-maker for the new structure. Everything else we handle.",
+      q: "Who needs to be involved?",
+      a: "We need someone who can check product details and someone who can approve the new structure. One person can do both. We’ll also need read access or an export, and access to your Git repository.",
     },
   ]}
   related={[
-    {to: '/blog/documentation-migration-checklist', label: 'Guide: documentation migration checklist for SaaS teams'},
-    {to: '/blog/docusaurus-vs-mkdocs-vs-gitbook-help-centers', label: 'Guide: Docusaurus vs MkDocs vs GitBook for help centers'},
-    {to: '/blog/redirect-mapping-docs-migration', label: 'Guide: redirect mapping is the part of a docs migration that breaks'},
-    {to: '/docs/planning/deciding-whether-to-migrate', label: 'Handbook: deciding whether to migrate'},
-    {to: '/services/confluence-to-docusaurus', label: 'Service: Confluence to Docusaurus migration'},
+    {to: '/blog/documentation-migration-checklist', label: 'Documentation migration checklist for SaaS teams'},
+    {to: '/blog/docusaurus-vs-mkdocs-vs-gitbook-help-centers', label: 'Docusaurus vs MkDocs vs GitBook for help centers'},
+    {to: '/blog/redirect-mapping-docs-migration', label: 'Redirect mapping is the part of a docs migration that breaks'},
+    {to: '/docs/planning/deciding-whether-to-migrate', label: 'Deciding whether to migrate'},
+    {to: '/services/confluence-to-docusaurus', label: 'Confluence to Docusaurus migration'},
   ]}>
 
-This is for SaaS teams whose product docs live somewhere they no longer want them: a Zendesk help center, a Confluence space, a folder of Word files or a shared drive full of Google Docs. We move that content into Markdown in your own Git repository, published with Docusaurus, MkDocs, Zensical or GitBook, and we use the move to fix what went wrong along the way: duplicate pages, a navigation nobody can follow, and old links that still have to work.
+Support sends a Zendesk link. Engineering opens Confluence. Then somebody finds a Google Doc called “Setup FINAL”. All three explain how to invite a teammate. Only one mentions that the invitation expires.
 
-## Who it's for
+## Try all three {#who-its-for}
 
-- **Heads of support** who pay for a help center mainly to host articles, and want those articles versioned, reviewed and searchable like the rest of the product.
-- **Docs leads** who inherited hundreds of pages across several tools, with competing versions of the same setup guide and no inventory of what exists.
-- **Engineering leads** who want documentation changes to go through pull requests, previews and CI instead of a vendor's rich-text editor.
-- **SaaS executives** heading into a launch, a security review or a new market, who need the docs to be one coherent site before more content piles on top.
+Before we move a page, we invite a teammate. We wait for the email, follow the link and check what happens when it expires. It turns out the oldest draft has the best explanation of how to get a new link.
 
-If you are still weighing whether a move is worth it, the handbook page on [deciding whether to migrate](/docs/planning/deciding-whether-to-migrate) lays out the tradeoffs, including the cases where staying put is the right call.
+That paragraph earns a place in the new guide. So does the current screenshot from Zendesk. The wiki has a note about permissions that only an administrator needs to see.
 
-## What you get
+This is how we approach a **documentation migration**. We help your support, writing and engineering teams decide what travels from the help center, the wiki and those folders of Word files into a single site. If you’re still weighing the cost of a move, [here’s when we’d stay put](/docs/planning/deciding-whether-to-migrate).
 
-The deliverable is a working documentation site in your repository, not a folder of converted files to finish yourself. Concretely:
+## One page to edit {#what-you-get}
 
-- A content inventory of every source page, with a keep, merge, rewrite or retire decision for each one.
-- A new information architecture: sidebar, categories and page types designed around the questions readers actually arrive with.
-- Clean Markdown or MDX with frontmatter, converted from the source and edited by a person, not dumped by a script.
-- Images and attachments moved into the repository with descriptive file names and alt text.
-- A redirect map from every old URL to its new home, implemented on your host and tested before cutover.
-- The site itself, configured with search, CI builds and preview deploys for every pull request.
-- A short contributor guide, committed to the repository, so your team can publish without us.
+Now type “invite” into search. There’s one guide. Your team can change it in your own Git repository and see a preview before anyone publishes.
 
-On the target platform: Docusaurus is our default for teams that want React components, versioned docs and a site that matches the product. MkDocs suits teams that want plain Markdown and very little front-end work; since Material for MkDocs went into maintenance mode, we also look at Zensical, the new generator from the same team. GitBook suits teams that want a hosted editor for non-engineers with Git sync underneath. The [platform comparison](/blog/docusaurus-vs-mkdocs-vs-gitbook-help-centers) goes deeper, and we recommend one in writing during scoping.
+Here’s what lives alongside the site.
 
-## How it runs
+- An inventory of every source page and the decision to keep, merge, rewrite or retire it.
+- A sidebar organized around tasks, with categories and page templates for the next writer.
+- Edited Markdown or MDX files with frontmatter, named attachments and images with alt text.
+- A map from each old address to its new home, with permanent redirects running on your host.
+- Search, automated builds and a preview for every pull request.
+- A short contributor guide in the repository.
 
-1. **Scoping.** You send read access or an export. We count pages, read a sample of the worst ones, and reply with a fixed quote and a recommended target platform.
-2. **Inventory and architecture.** We build the inventory and propose the new structure. Nothing moves until you approve the map.
-3. **Conversion and cleanup.** We convert, merge and rewrite in a branch you can review page by page, with a preview link for every change.
-4. **Redirects and launch.** We implement the redirect map, run link and redirect checks against the live URL list, and cut over with you on a day that suits your release calendar.
-5. **30-day fix window.** For 30 days after delivery, anything we got wrong, such as a broken link, a missing image or a redirect that misses, we fix at no charge.
+We recommend a platform in writing. Docusaurus works well for React components and multiple product versions. For a simpler Markdown setup we consider MkDocs or Zensical. GitBook gives writers a hosted editor with Git sync. Our [platform comparison](/blog/docusaurus-vs-mkdocs-vs-gitbook-help-centers) shows how each feels to use.
 
-You get a short written update at the end of each stage, and any decision that changes what readers see comes to you first. Whoever scopes your project stays on it through delivery and the fix window, so the context never gets lost in a handoff and you always know who to ask when something looks wrong.
+## Open an old email {#how-it-runs}
+
+Remember the link support sent? The day the new site goes live, it should still take you to the invitation guide. We keep that address on a list from the first day of the project.
+
+1. You share an export or give us read access. We count the pages, read a sample and send a fixed quote.
+2. We put the old addresses beside the proposed new ones. You approve the inventory and the navigation before we move anything.
+3. We bring the guides across in small batches. You can open a preview, try the steps and leave comments right on the change.
+4. We test every redirect against the old address list. Together we choose a launch day that fits your release calendar.
+5. For 30 days after delivery, we fix anything we got wrong at no charge. That includes a missing picture or a link that lands one page off.
+
+The person who reads your first export stays with you through launch and those 30 days. You get a written update at each stage and the last word on changes your readers will see.
 
 ## Pricing
 
 <PriceRow />
 
-The tier is set by the page count we agree during scoping, and pages we decide to retire rather than migrate do not count toward it. Above 500 pages, we quote the project after reading a representative sample.
+We agree on the page count together. Pages we retire don’t count. Above 500 pages we read a representative sample before quoting.
 
-What moves the price within a tier is how much work each page needs, not the page itself. A single, well-structured export converts quickly. Content spread across several tools, heavy rich-text formatting, custom macros, multiple product versions, or a large share of pages that need rewriting rather than converting all take longer, and the quote says so line by line. Prices are in US dollars; the euro figures are approximate conversions for reference.
+A single export of tidy articles takes less time than a wiki full of custom macros. Rewrites, multiple product versions and files scattered across tools also affect the price. You’ll see each item in your quote. We quote in US dollars. The euro figures are estimates.
 
-Coming from a specific tool? The [Confluence to Docusaurus](/services/confluence-to-docusaurus) and [Zendesk to Docusaurus](/services/zendesk-to-docusaurus) pages cover the details that are particular to each one.
+For the details of a particular move, see [Confluence to Docusaurus](/services/confluence-to-docusaurus) or [Zendesk to Docusaurus](/services/zendesk-to-docusaurus).
 
 </ServicePage>

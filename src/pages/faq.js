@@ -18,7 +18,6 @@ import {
   CITY,
   COUNTRY,
   PRICES,
-  SERVICE_LINES,
   eur,
   formatPrice,
   ORG_ID,
@@ -29,7 +28,7 @@ const PAGE_URL = `${SITE_URL}/faq`;
 
 const TITLE = 'Documentation services FAQ';
 const DESCRIPTION =
-  'Answers on voix pricing in USD, docs migrations and SEO, ticket mining, AI-ready docs, localization, WCAG, release ops and working with remote teams.';
+  'How much will moving your documentation cost? What happens to your old links and translations? Read the questions we hear from software teams.';
 
 /* Prices, formatted once from src/site.mjs so no figure is retyped here. */
 const usd = (n) => formatPrice(n, 'USD');
@@ -68,7 +67,7 @@ const GROUPS = [
     id: 'pricing',
     label: 'Pricing',
     title: 'What it costs and how quotes work',
-    lead: 'Every service line has a published USD price. EUR equivalents are shown for teams that budget in euros.',
+    lead: 'We publish our standard rates in US dollars. You can ask for a quote in euros.',
     questions: [
       {
         id: 'how-much-does-a-migration-cost',
@@ -88,6 +87,24 @@ const GROUPS = [
           `Support-ticket mining starts at ${P.tickets} per ${P.ticketsPer} tickets. An AI-readiness audit is ${P.aiAudit}, and implementation starts at ${P.aiImpl}. Localization is ${P.perWord} per word and LQA ${P.lqa} an hour, in any language pair. Docs-site engineering is ${P.hourly} an hour or ${P.daily} a day, and a WCAG 2.2 AA audit starts at ${P.wcag}. Release ops runs on a retainer from ${P.retainer} a month. Multilingual AI data work is ${P.aiData} an hour. `,
           link('/pricing', 'The full price list'),
           ' shows the EUR equivalents.',
+        ],
+      },
+      {
+        id: 'industry-standards',
+        question: 'Which standards do you use for technical manuals?',
+        answer: [
+          'Our ',
+          link('/services#industry-standards', 'references by industry'),
+          ' cover aviation, engineering and medical devices. We agree the applicable editions with your technical and quality teams and record them in the project scope. Your specialists verify the instructions and approve release. We don’t certify products or organisations.',
+        ],
+      },
+      {
+        id: 'dora-pricing',
+        question: 'Can we commission a single DORA procedure?',
+        answer: [
+          'Yes. Choose one document from our ',
+          link('/services/dora-documentation#services-and-sources', 'DORA services table'),
+          ' or tell us what’s missing from your existing procedure. We’ll agree a fixed fee and a review schedule with you before we start.',
         ],
       },
       {
@@ -394,23 +411,9 @@ export default function FaqPage() {
 
       <main>
         <PageHeader
-          eyebrow="FAQ"
-          title="Questions about working with voix, answered"
-          lead="Straight answers about what each service costs, how a migration protects your search traffic, what happens to your support data, which languages we cover and how we work with remote teams. Every answer here is the one you would get on a call."
-          facts={[
-            {
-              label: 'Prices',
-              text: `Published in USD for all ${SERVICE_LINES.length} service lines, with EUR equivalents.`,
-            },
-            {
-              label: 'Replies',
-              text: 'Within 1 business day, in writing.',
-            },
-            {
-              label: 'After delivery',
-              text: 'A 30-day fix window on everything we deliver.',
-            },
-          ]}>
+          art="dialogue"
+          title="Before you write"
+          lead="Can you keep publishing while we move your help center? Will the old links still work? Here are the questions we hear before a project starts.">
           <nav className={styles.jump} aria-label="Question groups">
             {GROUPS.map(({id, label}) => (
               <a className={styles.jumpLink} href={`#${id}`} key={id}>
@@ -424,7 +427,6 @@ export default function FaqPage() {
           <Section
             key={group.id}
             id={group.id}
-            eyebrow={group.label}
             title={group.title}
             lead={group.lead}
             tone={i % 2 === 1 ? 'paper' : undefined}>
@@ -447,7 +449,7 @@ export default function FaqPage() {
 
         <CallToAction
           title="Still have a question?"
-          lead="Send your docs URL, the rough page count and what you want to change. You get a reply within 1 business day.">
+          lead="If we missed your question, send it over. We’ll write back within one business day.">
           <Button href={`mailto:${EMAIL}`}>Email {EMAIL}</Button>
           <Button to="/pricing" variant="secondary">
             See pricing

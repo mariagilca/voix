@@ -16,12 +16,9 @@
 }
 
 .jumpLink {
-  font-family: var(--voix-font-mono);
-  font-size: var(--voix-micro);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--voix-ink-3);
-  text-decoration: none;
+  font: 580 1.08rem/1.3 var(--voix-font-display);
+  color: var(--voix-blue);
+  text-decoration: underline;
 }
 
 .jumpLink:hover {

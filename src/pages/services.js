@@ -1,5 +1,6 @@
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
+import IndustryLinks from '@site/src/components/IndustryLinks';
 import {
   Button,
   Card,
@@ -16,26 +17,27 @@ import styles from './services.module.css';
 
 import {
   SITE_URL as SITE,
-  SERVICES as SERVICE_PAGES,
   SERVICE_LINES,
   ORG_ID,
 } from '@site/src/site.mjs';
 
-const TITLE = 'Documentation services for SaaS teams';
+const TITLE = 'Technical writing and documentation services';
 
 const DESCRIPTION =
-  'Seven documentation service lines for SaaS teams, each with a published price: migrations, ticket mining, AI-ready docs, localization and more.';
+  'We write manuals for aircraft, machinery, medical devices and software. Browse the standards for each field and our DORA services for Luxembourg.';
 
 /* ------------------------------------------------------------ page index -- */
 
 const RAIL = [
+  {id: 'industry-standards', label: 'Industry standards'},
   {id: 'docs-as-code-migrations', label: 'Migrations'},
   {id: 'support-ticket-mining', label: 'Ticket mining'},
-  {id: 'ai-ready-content', label: 'AI-ready docs'},
+  {id: 'ai-ready-content', label: 'Bot answers'},
   {id: 'localization-lqa', label: 'Localization'},
-  {id: 'docs-site-engineering', label: 'Engineering'},
+  {id: 'docs-site-engineering', label: 'Docs sites'},
   {id: 'release-ops', label: 'Release ops'},
   {id: 'multilingual-ai-data', label: 'AI data'},
+  {id: 'dora-documentation', label: 'DORA'},
   {id: 'delivery-scope', label: 'Scope'},
   {id: 'out-of-scope', label: 'Out of scope'},
   {id: 'guides', label: 'Guides'},
@@ -49,218 +51,89 @@ const SERVICES = [
   {
     id: 'docs-as-code-migrations',
     line: SERVICE_LINES[0],
-    eyebrow: 'Service 01',
     title: SERVICE_LINES[0].name,
-    lead: `Move a help center, wiki or pile of documents into Markdown in Git, on Docusaurus, MkDocs/Zensical or GitBook. ${SERVICE_LINES[0].priceLine}.`,
+    lead: 'We particularly like the part of a migration when all the pages are laid out in front of us. It’s often the first time anybody has seen the manual as a whole.',
     body: (
       <>
-        <p>
-          Most SaaS help centers start in whatever tool support already had:
-          Zendesk Guide, Confluence, a folder of Word files, a shared Google
-          Drive. That works until you want docs reviewed like code, versioned
-          with the product, or read by an AI assistant. Then the export button
-          hands you markup, not content.
-        </p>
-        <p>
-          We convert the content to clean Markdown with frontmatter, rebuild the
-          navigation, re-link images and attachments, and map every old URL to
-          its new page so search rankings and support macros keep working. You
-          review the result as pull requests, one slice at a time. The general
-          case is{' '}
-          <Link to="/services/documentation-migration">
-            documentation migration
-          </Link>
-          ; platform detail is on{' '}
-          <Link to="/services/confluence-to-docusaurus">
-            Confluence to Docusaurus
-          </Link>{' '}
-          and{' '}
-          <Link to="/services/zendesk-to-docusaurus">Zendesk to Docusaurus</Link>
-          .
-        </p>
-        <p>
-          Still choosing a target platform? The{' '}
-          <Link to="/blog/docusaurus-vs-mkdocs-vs-gitbook-help-centers">
-            Docusaurus, MkDocs and GitBook comparison
-          </Link>{' '}
-          covers the trade-offs for help centers, and the{' '}
-          <Link to="/blog/documentation-migration-checklist">
-            migration checklist
-          </Link>{' '}
-          lists what to settle before anything moves.
-        </p>
+        <p>We pick a sample and trace the links people already use. Our account of a <Link to="/services/documentation-migration">documentation migration</Link> follows one article all the way into Git.</p>
+        <p>Moving from <Link to="/services/confluence-to-docusaurus">Confluence</Link> or <Link to="/services/zendesk-to-docusaurus">Zendesk</Link>? Compare <Link to="/blog/docusaurus-vs-mkdocs-vs-gitbook-help-centers">publishing platforms</Link> and take the <Link to="/blog/documentation-migration-checklist">migration checklist</Link> with you.</p>
       </>
     ),
     gets: [
-      'A content inventory and a migration map: what moves, merges, gets rewritten or retires',
+      'An inventory recording which pages to move, merge, rewrite or retire',
       'Markdown files with frontmatter in your Git repository, on the platform you chose',
       'A redirect map covering every public URL that changes',
       'Navigation, search and versioning configured on the new site',
       'Link and redirect checks run before launch',
       'A README that says how to build, preview and publish',
     ],
-    audience:
-      'Support and docs leads whose help center is locked in Zendesk Guide or Confluence, and engineering leads who want docs reviewed and shipped in the same repository as the code.',
   },
   {
     id: 'support-ticket-mining',
     line: SERVICE_LINES[1],
-    eyebrow: 'Service 02',
     title: SERVICE_LINES[1].name,
-    lead: `Turn a backlog of resolved Zendesk or Zoho Desk tickets into the KB and FAQ articles that should already exist. ${SERVICE_LINES[1].priceLine}.`,
+    lead: 'The support desk has one considerable advantage over the author of a manual. A reader who doesn’t understand an answer can write back and say so.',
     body: (
       <>
-        <p>
-          Your ticket history is the most honest research you have: every
-          question a customer asked because the docs did not answer it. Few
-          teams ever read it as a whole, because nobody has time to go through
-          a backlog ticket by ticket.
-        </p>
-        <p>
-          We work from an export of resolved Zendesk or Zoho Desk tickets with
-          customer personal data removed. We group the tickets by the question
-          behind them, rank the groups by how often they come up, write the
-          missing articles, and rewrite the ones that exist but answer the
-          wrong question. You also get a list of issues no article can fix,
-          because they belong to the product.{' '}
-          <Link to="/services/support-ticket-knowledge-base">
-            Support tickets to knowledge base
-          </Link>{' '}
-          has the full scope.
-        </p>
-        <p>
-          The{' '}
-          <Link to="/blog/support-tickets-to-knowledge-base-method">
-            tickets-to-knowledge-base method
-          </Link>{' '}
-          walks through the process step by step, if you want to try it in
-          house first.
-        </p>
+        <p>We read resolved tickets, group the questions by what the customer was trying to do and test the replies in the product. Then we write the <Link to="/services/support-ticket-knowledge-base">help articles</Link> in the words people searched for.</p>
+        <p><Link to="/blog/support-tickets-to-knowledge-base-method">How to read a backlog</Link></p>
       </>
     ),
     gets: [
       'Tickets grouped by the question behind them, ranked by how often each comes up',
-      'New KB and FAQ articles for the biggest gaps',
+      'New help articles and answers to frequently asked questions',
       'Rewrites of existing articles that answer the wrong question',
-      'A list of issues that belong to product, not documentation',
+      'A list of changes we’d suggest to the product team',
       'Articles delivered as Markdown or entered into your help center, your choice',
     ],
-    audience:
-      'Heads of support whose agents answer the same questions every week, and teams planning a support bot who need the knowledge base filled in first.',
   },
   {
     id: 'ai-ready-content',
     line: SERVICE_LINES[2],
-    eyebrow: 'Service 03',
     title: SERVICE_LINES[2].name,
-    lead: `Restructure docs so RAG assistants and support bots retrieve the right, current page instead of guessing. ${SERVICE_LINES[2].priceLine}.`,
+    lead: 'An answer can be correct for one version of a product and quite wrong for another. We look at the passage the assistant actually received. Did it include the version number?',
     body: (
       <>
-        <p>
-          When a support bot gives a confident wrong answer, the model usually
-          gets the blame. More often the problem is the content it retrieves:
-          several versions of the same page, a critical caveat buried in a
-          screenshot, a long article split mid-sentence by a chunker, and no
-          metadata to say which product or version a page belongs to.
-        </p>
-        <p>
-          The audit reads your docs the way a retrieval pipeline does and
-          returns a prioritized list of what causes wrong answers.
-          Implementation fixes it: duplicates merged, headings that make
-          sensible chunks, frontmatter metadata for product, version and
-          audience, and plain-text versions of answers currently locked in
-          images. Details are on{' '}
-          <Link to="/services/ai-ready-documentation">AI-ready documentation</Link>
-          .
-        </p>
-        <p>
-          <Link to="/blog/why-your-support-bot-hallucinates">
-            Why your support bot hallucinates
-          </Link>{' '}
-          explains the failure patterns in more depth.
-        </p>
+        <p>We follow the answer into the source material. Sometimes the fix is as small as putting the version number beside the instructions. We <Link to="/services/ai-ready-documentation">test the question again</Link> after each edit.</p>
+        <p><Link to="/blog/why-your-support-bot-hallucinates">Where the wrong answer came from</Link></p>
       </>
     ),
     gets: [
-      'An audit of your docs as a retrieval pipeline sees them',
+      'A review of the passages your assistant uses to answer real questions',
       'A prioritized list of the content problems behind wrong answers',
       'Duplicate and contradictory pages merged or retired',
-      'Headings and page structure that chunk cleanly',
+      'Headings and sections that make sense when read in isolation',
       'Frontmatter metadata for product, version and audience',
       'Text alternatives for answers currently locked in images',
     ],
-    audience:
-      'SaaS teams running, or about to launch, a RAG assistant, AI search or support bot on top of their documentation, and the people fielding its wrong answers.',
   },
   {
     id: 'localization-lqa',
     line: SERVICE_LINES[3],
-    eyebrow: 'Service 04',
     title: SERVICE_LINES[3].name,
-    lead: `Translation, MT post-editing and language quality assurance for docs and UI, in any language pair. ${SERVICE_LINES[3].priceLine}.`,
+    lead: 'A translator presented with the word “Order” alone has a fair question to ask. Is somebody buying something, or arranging a list?',
     body: (
       <>
-        <p>
-          We translate and review Romanian and Russian in-house. For every
-          other language we work with vetted partner linguists who translate
-          into their native language, and we stay your single point of
-          contact for scope, terminology and delivery.
-        </p>
-        <p>
-          Where possible the work happens in your repository: Docusaurus i18n
-          folders, MkDocs locale directories, or the string files behind your
-          product UI. LQA checks accuracy, terminology, consistency with your
-          glossary, and whether the translated page still renders correctly.
-          Machine translation post-editing is available when the budget calls
-          for it.{' '}
-          <Link to="/services/localization-lqa">Localization and LQA</Link> has
-          the full scope.
-        </p>
+        <p>Often a glance at the screen will settle the matter. We <Link to="/services/localization-lqa">translate and review</Link> Romanian and Russian in the studio and work with linguists for other languages.</p>
       </>
     ),
     gets: [
       'Translation or MT post-editing in any language pair',
-      'Romanian and Russian in-house; other languages by vetted partner linguists',
+      'Romanian and Russian in the studio, other languages with partner linguists',
       'A glossary and style notes for each target language',
-      'LQA reports with categorized issues and fixes',
+      'A language review with examples and suggested corrections',
       'Files delivered in your repository’s i18n structure',
     ],
-    audience:
-      'SaaS teams taking docs or UI into new markets who need translation that respects their terminology, and teams who already translate and want an independent quality check.',
   },
   {
     id: 'docs-site-engineering',
     line: SERVICE_LINES[4],
-    eyebrow: 'Service 05',
     title: SERVICE_LINES[4].name,
-    lead: `React and Docusaurus components, search, versioning and WCAG 2.2 AA remediation on the docs site itself. ${SERVICE_LINES[4].priceLine}.`,
+    lead: 'There’s a simple test we like to try on a documentation site. Start at an article, switch to another version of the software and see whether you can still find the article.',
     body: (
       <>
-        <p>
-          A docs site is a small web application, and it breaks like one:
-          search that cannot find the page support links to, a versioning setup
-          nobody dares touch, a custom component that traps keyboard users. We
-          build and fix these in React and Docusaurus, billed by the hour or
-          the day. See{' '}
-          <Link to="/services/docusaurus-development">
-            Docusaurus development
-          </Link>
-          .
-        </p>
-        <p>
-          The{' '}
-          <Link to="/services/docs-accessibility-audit">
-            docs accessibility audit
-          </Link>{' '}
-          checks the site against WCAG 2.2 AA and returns a prioritized,
-          developer-ready fix list, which is what you need when a customer asks
-          about accessibility or ADA before signing. We can then do the
-          remediation ourselves at the same rates.{' '}
-          <Link to="/blog/docusaurus-accessibility-wcag-issues">
-            Common Docusaurus accessibility issues
-          </Link>{' '}
-          lists what usually comes up.
-        </p>
+        <p>We build the version switcher, search and navigation in <Link to="/services/docusaurus-development">Docusaurus</Link>. An <Link to="/services/docs-accessibility-audit">accessibility audit</Link> checks whether everyone can use them.</p>
+        <p><Link to="/blog/docusaurus-accessibility-wcag-issues">Accessibility issues to check first</Link></p>
       </>
     ),
     gets: [
@@ -271,70 +144,34 @@ const SERVICES = [
       'Accessibility remediation in your codebase, reviewed as pull requests',
       'Build performance and page-weight fixes',
     ],
-    audience:
-      'Engineering leads who own a Docusaurus site nobody has time to maintain, and teams who need to answer an accessibility or ADA question from a customer.',
   },
   {
     id: 'release-ops',
     line: SERVICE_LINES[5],
-    eyebrow: 'Service 06',
     title: SERVICE_LINES[5].name,
-    lead: `Changelogs, release notes, versioned docs and screenshot refreshes, shipped with every release. ${SERVICE_LINES[5].priceLine}.`,
+    lead: 'We’re especially fond of a release note that tells us we can stop doing something. Perhaps the workaround we’ve used every Friday for a year is finally unnecessary.',
     body: (
       <>
-        <p>
-          Release notes tend to get written last, by whoever is least busy, the
-          evening before the release. Screenshots drift away from the UI one
-          release at a time, and versioned docs fall behind until nobody trusts
-          the version switcher.
-        </p>
-        <p>
-          On a monthly retainer we take that work off your team. For each
-          release we read the merged pull requests and tickets, draft the notes
-          and the changelog, refresh the screenshots and GIFs that changed, and
-          cut the docs version. Nothing publishes until someone on your side
-          approves it. See{' '}
-          <Link to="/services/release-notes">release notes</Link> and the{' '}
-          <Link to="/blog/saas-release-notes-template-review-gate">
-            release notes template and review gate
-          </Link>{' '}
-          guide.
-        </p>
+        <p>We read the changes with the engineers, try the new version and write the <Link to="/services/release-notes">release notes</Link>. We also find the page that recommended the workaround and bring it up to date.</p>
+        <p><Link to="/blog/saas-release-notes-template-review-gate">Our release notes template</Link></p>
       </>
     ),
     gets: [
       'Release notes and changelog entries drafted for every release',
-      'A review gate: nothing publishes without your approval',
+      'Your approval before each release',
       'Screenshot and GIF refreshes for the UI that changed',
-      'Versioned docs cut and published on your release cadence',
+      'A matching edition of the documentation for each release',
       'A template your team can keep using if the retainer ends',
     ],
-    audience:
-      'Product and engineering teams that ship often and whose release notes, screenshots or docs versions keep falling behind the product.',
   },
   {
     id: 'multilingual-ai-data',
     line: SERVICE_LINES[6],
-    eyebrow: 'Service 07',
     title: SERVICE_LINES[6].name,
-    lead: `Human rating, evaluation and red-teaming of AI model output, in any language. ${SERVICE_LINES[6].priceLine}.`,
+    lead: 'People who speak the same language can disagree about how polite a reply is. For someone developing an assistant, the reasons for that disagreement can be more useful than the score.',
     body: (
       <>
-        <p>
-          Models that answer in several languages need people who can judge
-          the answers in those languages: whether they are correct, fluent,
-          safe and faithful to the instructions. We rate, evaluate and red-team
-          model output in Romanian, Russian and English, and bring in partner
-          linguists for other languages.
-        </p>
-        <p>
-          The work follows your guidelines and runs in your tooling, billed by
-          the hour.{' '}
-          <Link to="/services/multilingual-ai-evaluation">
-            Multilingual AI evaluation
-          </Link>{' '}
-          has the details.
-        </p>
+        <p>We ask reviewers to underline the exact words they would change and say why. Our <Link to="/services/multilingual-ai-evaluation">multilingual evaluations</Link> pair each score with a reason your team can use.</p>
       </>
     ),
     gets: [
@@ -344,8 +181,24 @@ const SERVICES = [
       'Written notes on recurring failure patterns',
       'Work in your annotation tool, to your guidelines',
     ],
-    audience:
-      'AI teams and data vendors who need careful human judgment on model output in languages beyond English.',
+  },
+  {
+    id: 'dora-documentation',
+    line: SERVICE_LINES[7],
+    title: SERVICE_LINES[7].name,
+    lead: 'Suppose a contract gives you thirty days to collect your data. How long would it take to move it? That’s a question we’d like to ask before we write your exit plan.',
+    body: (
+      <>
+        <p>We write <Link to="/services/dora-documentation">DORA documentation</Link> for financial teams in Luxembourg. Your colleagues in IT and procurement explain how they work. Your legal and compliance teams confirm which rules apply.</p>
+        <p><Link to="/services/dora-documentation#services-and-sources">See the documents and their EU, CSSF and framework sources</Link></p>
+      </>
+    ),
+    gets: [
+      'A table connecting the rules you identify to the documents you use',
+      'ICT risk policies and instructions for maintaining the register of information',
+      'An incident procedure covering classification, escalation and reporting',
+      'A third-party exit policy for the board and a plan your team can test',
+    ],
   },
 ];
 
@@ -353,7 +206,6 @@ const SERVICES = [
 
 const SCOPE_GROUPS = [
   {
-    index: '01',
     title: 'Platforms',
     items: [
       'Docusaurus',
@@ -363,17 +215,17 @@ const SCOPE_GROUPS = [
     ],
   },
   {
-    index: '02',
     title: 'Content types',
     items: [
       'Help center and knowledge-base articles',
       'FAQ and troubleshooting pages',
       'Product guides and API references',
       'Release notes and changelogs',
+      'ICT risk policies, operating procedures and responsibility matrices',
+      'Aircraft work cards, machinery handbooks and medical device instructions',
     ],
   },
   {
-    index: '03',
     title: 'Languages',
     items: [
       'Any language pair',
@@ -383,7 +235,6 @@ const SCOPE_GROUPS = [
     ],
   },
   {
-    index: '04',
     title: 'Engineering',
     items: [
       'React and Docusaurus components',
@@ -398,6 +249,11 @@ const SCOPE_GROUPS = [
 
 const BOUNDARIES = [
   {
+    term: 'Regulatory decisions',
+    description:
+      'Your specialists choose the applicable rules and editions, verify the technical content and approve each document. We don’t give legal opinions, perform risk assessments or certify compliance.',
+  },
+  {
     term: 'Hosting and on-call',
     description:
       'We do not host your docs site or carry a pager for it. The site runs on your infrastructure or your platform account, and your team owns its uptime.',
@@ -405,7 +261,7 @@ const BOUNDARIES = [
   {
     term: 'Marketing copy',
     description:
-      'We do not write landing pages, launch campaigns or sales copy. The work covers documentation and support content: how the product works and how people use it.',
+      'We do not write landing pages, launch campaigns or sales copy. We explain how software works and help people use it.',
   },
   {
     term: 'Certified translation',
@@ -415,7 +271,7 @@ const BOUNDARIES = [
   {
     term: 'Custom Zendesk themes',
     description:
-      'We do not build or maintain custom Zendesk Guide themes. If you are staying on Zendesk, a theme developer is the right hire; if you are leaving it, that is a migration.',
+      'We do not build or maintain custom Zendesk Guide themes. If you are staying on Zendesk, a theme developer can help. We can help if you’re moving the articles elsewhere.',
   },
   {
     term: 'Work without a written scope',
@@ -431,6 +287,15 @@ const BOUNDARIES = [
  * page on this site that publishes FAQPage entities, so the same question is
  * never marked up here with a different answer.
  */
+const CATALOGUE = [
+  ...SERVICE_LINES.filter((line) => line.industry).map((line) => ({
+    line,
+    title: line.name,
+    lead: line.short,
+  })),
+  ...SERVICES,
+];
+
 const SCHEMA = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -449,15 +314,15 @@ const SCHEMA = {
       '@type': 'ItemList',
       '@id': `${SITE}/services#service-lines`,
       name: 'voix service lines',
-      description: `The ${SERVICES.length} documentation service lines voix offers, each with a published USD price.`,
+      description: `The ${CATALOGUE.length} documentation services voix offers.`,
       itemListOrder: 'https://schema.org/ItemListOrderAscending',
-      numberOfItems: SERVICES.length,
-      itemListElement: SERVICES.map((service, i) => ({
+      numberOfItems: CATALOGUE.length,
+      itemListElement: CATALOGUE.map((service, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         item: {
           '@type': 'Service',
-          '@id': `${SITE}/services#${service.id}`,
+          '@id': `${SITE}/services/${service.line.primarySlug}#service`,
           name: service.title,
           description: service.lead,
           serviceType: service.line.name,
@@ -482,51 +347,44 @@ export default function ServicesPage() {
           unreachable by that link. */}
       <main>
       <PageHeader
-        eyebrow="Services"
-        title="Documentation services with published prices"
-        lead="voix is a documentation studio in Chișinău, Moldova. Each service line below has a published price and its own page. They can be booked on their own or combined, for example a migration followed by AI-ready structuring."
-        facts={[
-          {
-            label: 'Scope',
-            text: `${SERVICE_LINES.length} service lines across ${SERVICE_PAGES.length} service pages, all priced in public.`,
-          },
-          {
-            label: 'Response',
-            text: 'We reply within 1 business day, from Chișinău, Moldova.',
-          },
-          {
-            label: 'Pricing',
-            text: 'USD list prices, EUR on request. A fixed quote after a scoping call.',
-          },
-          {
-            label: 'Languages',
-            text: 'Any language pair: Romanian and Russian in-house, others via vetted partner linguists.',
-          },
-        ]}
+        art="composition"
+        title="Our work"
+        lead="We write manuals and build the sites they live on. A reader might be looking for a motor on a wiring diagram, a setting on a screen or a form for Luxembourg’s financial regulator."
       />
 
       <PageRail sections={RAIL} />
 
-        {SERVICES.map((service, i) => (
+        <Section
+          id="industry-standards"
+          className={styles.industries}
+          title="Standards by industry"
+          lead="Choose a field to see the manuals we write, or follow a reference to its publisher.">
+          <IndustryLinks listReferences />
+          <p className={styles.crossRefNote}>
+            We agree on the editions with your specialists before we draft a page. Some publishers charge for the full text.{' '}
+            <Link to="/pricing#rates">How we quote for technical manuals</Link>
+          </p>
+        </Section>
+
+        {SERVICES.map((service) => (
           <Section
             key={service.id}
             id={service.id}
-            eyebrow={service.eyebrow}
             title={service.title}
             lead={service.lead}
-            ruled={i > 0}>
+            ruled>
             <div className={styles.serviceGrid}>
-              <div className={styles.prose}>{service.body}</div>
-              <Card title="What you get">
+              <div className={styles.prose}>
+                {service.body}
+                <p>
+                  <Link to={`/services/${service.line.primarySlug}#pricing`}>
+                    {service.line.priceLine}
+                  </Link>
+                </p>
+              </div>
+              <Card>
                 <List items={service.gets} />
               </Card>
-            </div>
-            <div className={styles.audience}>
-              <DescriptionList
-                rows={[
-                  {term: 'Who this is for', description: service.audience},
-                ]}
-              />
             </div>
           </Section>
         ))}
@@ -534,12 +392,11 @@ export default function ServicesPage() {
         <Section
           id="delivery-scope"
           tone="paper"
-          eyebrow="Scope"
-          title="Platforms, content and languages we work with"
-          lead="The ground every service line covers. A quote assembles the scope for your project from these; it rarely needs all of them.">
+          title="What we work with"
+          lead="If your tools or languages are missing from this list, tell us what you use.">
           <Grid cols={2}>
             {SCOPE_GROUPS.map((group) => (
-              <Card key={group.title} index={group.index} title={group.title}>
+              <Card key={group.title} title={group.title}>
                 <List items={group.items} />
               </Card>
             ))}
@@ -554,15 +411,12 @@ export default function ServicesPage() {
 
         <Section
           id="out-of-scope"
-          eyebrow="Boundaries"
-          title="What we do not do"
-          lead="A short list, published here so nobody discovers a boundary halfway through a project.">
+          title="Where we stop"
+          lead="These are the parts your team or another specialist usually handles.">
           <DescriptionList rows={BOUNDARIES} />
           <p className={styles.crossRefNote}>
-            None of this is refused on principle. Out-of-scope requests are
-            possible; under the <Link to="/terms">terms of service</Link> they
-            need written approval and a revised scope before they enter the
-            plan, so the dates in your quote stay honest.
+            If the work changes, we agree on the new scope and dates in
+            writing. See our <Link to="/terms">terms of service</Link>.
           </p>
         </Section>
 
@@ -570,17 +424,8 @@ export default function ServicesPage() {
           id="guides"
           ruled
           narrow
-          eyebrow="Free reading"
           title="Guides and handbook"
-          lead="If you want to understand the work before paying for it, or do it yourself, start here.">
-          <div className={styles.prose}>
-            <p>
-              What we know about migrations, support content and AI-ready docs
-              that fits in writing is published for free. Each guide covers one
-              problem; the handbook walks through a docs-as-code migration end
-              to end, from the audit to the launch.
-            </p>
-          </div>
+          lead="Doing the work yourself? The handbook follows a whole migration. Each guide takes on a smaller job.">
           <div className={styles.linkList}>
             <List
               items={[
@@ -613,29 +458,24 @@ export default function ServicesPage() {
           id="delivery-timing"
           tone="paper"
           narrow
-          eyebrow="Timing"
-          title="How are timelines set?"
-          lead="Delivery dates are fixed in the quote, slice by slice, after the scoping call.">
+          title="When can it go live?"
+          lead="Tell us if there’s a renewal or release date circled on your calendar. We’ll work back from there.">
           <div className={styles.prose}>
             <p>
-              We do not publish a standard duration, because the honest answer
-              depends on page or ticket count, the source platform, the
-              languages and how quickly your reviewers turn a slice around. The
-              quote breaks the project into slices, each with its own delivery
-              date and review gate. A slice ships as a pull request, and the
-              next one starts once you have approved it or asked for changes.{' '}
-              <Link to="/process">The process page</Link> explains how slices
-              and review gates work.
+              We look at the number of pages, languages and people reviewing the
+              work. Your quote sets a date for each batch. You can try it out and
+              ask for changes before we start the next one. Here’s how we{' '}
+              <Link to="/process">plan a migration</Link>.
             </p>
           </div>
         </Section>
 
       <CallToAction
-        title="Tell us what you need moved, mined or fixed"
-        lead="Send the docs URL, the platform you are on and what is going wrong. We reply within 1 business day, and every project starts with a written, fixed USD quote.">
-        <Button to="/contact">Start with a scoping call</Button>
+        title="Working with us"
+        lead="Email us a page and tell us what you’d like somebody to be able to do after reading it. We’ll write back within one business day.">
+        <Button to="/contact">Write to us</Button>
         <Button to="/pricing" variant="secondary">
-          See every price
+          See prices
         </Button>
         <Button to="/docs" variant="quiet">
           Read the handbook

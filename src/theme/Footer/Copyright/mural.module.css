@@ -1,0 +1,55 @@
+.mural {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr 3fr 1fr;
+  aspect-ratio: 1000 / 180;
+  background: #192345;
+}
+
+.mural:focus-visible {
+  outline: 4px solid white;
+  outline-offset: -7px;
+}
+
+.word {
+  display: grid;
+  grid-template-columns: 16fr 17fr 11fr 16fr;
+}
+
+.mural svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  min-width: 0;
+}
+
+@media (max-width: 659px) {
+  .mural {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 3fr 2fr;
+    aspect-ratio: 4 / 3;
+  }
+
+  .word {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .star, .spark, .cross {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .star, .spark, .checks, .cross {
+    transition: transform 780ms var(--voix-ease);
+  }
+
+  .mural:is(:hover, :focus-visible) .star { transform: rotate(180deg); }
+  .mural:is(:hover, :focus-visible) .spark { transform: rotate(-90deg); }
+  .word svg:hover .checks { transform: translateY(30px); }
+  .word svg:hover .cross { transform: rotate(90deg) scale(1.16); }
+}

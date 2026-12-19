@@ -1,5 +1,5 @@
 /**
- * ServicePage: the shared frame for the ten /services/<slug> landing pages.
+ * ServicePage: the shared frame for the /services/<slug> landing pages.
  *
  * Each page is an MDX file in src/pages/services/ shaped like this:
  *
@@ -16,7 +16,7 @@
  *   </ServicePage>
  *
  * Everything that is not page-specific prose comes from here and from
- * src/site.mjs: the service line as eyebrow, the price line and the two
+ * src/site.mjs: the price line and the two
  * standing promises as header facts, the FAQ as cards, related reading, the
  * CTA, and the Service, FAQPage and BreadcrumbList JSON-LD.
  *
@@ -33,6 +33,8 @@
 import {Children, createContext, isValidElement, useContext} from 'react';
 import Link from '@docusaurus/Link';
 import {useMDXComponents} from '@mdx-js/react';
+import {INDUSTRIES} from '@site/src/industries.mjs';
+import {StandardsTable} from './Sources';
 import MDXComponents from '@theme/MDXComponents';
 import {
   Button,
@@ -56,6 +58,8 @@ import {
 import styles from './styles.module.css';
 
 /* ---------------------------------------------------------------- prices -- */
+
+const LINE_ART = ['composition', 'typewriter', 'alphabet', 'atlas', 'flight', 'typewriter', 'dialogue', 'numbers'];
 
 const HOUR = {unitCode: 'HUR', unitText: 'hour'};
 const DAY = {unitCode: 'DAY', unitText: 'day'};
@@ -150,6 +154,11 @@ function eurText(row) {
 
 const SlugContext = createContext(null);
 
+export function IndustryStandards() {
+  const slug = useContext(SlugContext);
+  return <StandardsTable industry={INDUSTRIES.find((item) => item.slug === slug)} />;
+}
+
 /**
  * The price block for the current page. Place it in the MDX under
  * `## Pricing`; it reads the slug from the surrounding <ServicePage>.
@@ -223,8 +232,8 @@ function buildSchema({service, title, url, faq}) {
       description: service.short,
       url,
       provider: {'@id': ORG_ID},
-      areaServed: {'@type': 'Country', name: 'United States'},
-      offers,
+      areaServed: service.areaServed || 'United States',
+      ...(offers.length > 0 && {offers}),
     },
     {
       '@type': 'BreadcrumbList',
@@ -299,7 +308,7 @@ export default function ServicePage({
   lead,
   faq = [],
   related = [],
-  ctaTitle = 'Send us what you have',
+  ctaTitle = 'Where did you get stuck?',
   ctaLead,
   children,
 }) {
@@ -316,6 +325,9 @@ export default function ServicePage({
   ]);
 
   const pageTitle = title || service.name;
+  const firstRate = PRICE_ROWS[slug]?.[0];
+  const unit = firstRate?.per ? ` per ${firstRate.per.value} ${firstRate.per.unitText}` : '';
+  const priceLabel = slug === 'ai-ready-documentation' ? 'Documentation audit for AI assistants' : service.name;
   const url = `${SITE_URL}/services/${slug}`;
 
   return (
@@ -323,21 +335,20 @@ export default function ServicePage({
       <StructuredData schema={buildSchema({service, title: pageTitle, url, faq})} />
 
       <PageHeader
-        eyebrow={service.lineName}
+        art={service.art || LINE_ART[service.line - 1]}
         title={pageTitle}
-        lead={intro.length ? undefined : lead || service.short}
-        facts={[
-          {label: 'Price', text: service.priceLine},
-          {label: 'Response', text: 'Reply within 1 business day'},
-          {label: 'After delivery', text: '30-day fix window'},
-        ]}>
+        lead={intro.length ? undefined : lead || service.short}>
         {intro.length > 0 && <div className={styles.lead}>{intro}</div>}
+        <a href="#pricing" className={styles.cost}>
+          {firstRate ? `${priceLabel} · ${usdText(firstRate)}${unit}` : service.priceLine} ↓
+        </a>
       </PageHeader>
 
       {sections.map((section, i) => (
         <Section
           key={section.id}
           id={section.id}
+          className={styles.chapter}
           title={section.title}
           ruled={i > 0}>
           <div className={styles.prose}>{section.nodes}</div>
@@ -345,7 +356,7 @@ export default function ServicePage({
       ))}
 
       {faq.length > 0 && (
-        <Section id="faq" tone="paper" title="Frequently asked questions">
+        <Section id="faq" tone="paper" title="Before we start">
           <Grid cols={2}>
             {faq.map(({q, a}) => (
               <Card key={q} title={q}>
@@ -357,7 +368,7 @@ export default function ServicePage({
       )}
 
       {related.length > 0 && (
-        <Section id="related-reading" title="Related reading">
+        <Section id="related-reading" title="Keep reading">
           <List
             items={related.map(({to, label}) => (
               <Link to={to}>{label}</Link>
@@ -370,7 +381,7 @@ export default function ServicePage({
         title={ctaTitle}
         lead={
           ctaLead ||
-          'Send a link to your docs, an export, or a few lines on what needs to change. We reply within 1 business day with questions or a quote.'
+          'Email us the page that brought you here. Tell us what your reader was trying to do. We’ll take a look and write back within one business day.'
         }>
         <Button to="/contact">Start a project</Button>
         <Button href={`mailto:${EMAIL}`} variant="secondary">

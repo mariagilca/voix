@@ -14,14 +14,6 @@ import styles from './styles.module.css';
 
 /* ----------------------------------------------------------- primitives -- */
 
-export function Eyebrow({children, clay = false, as: Tag = 'p', className}) {
-  return (
-    <Tag className={clsx(styles.eyebrow, clay && styles.eyebrowClay, className)}>
-      {children}
-    </Tag>
-  );
-}
-
 export function Container({children, narrow = false, className}) {
   return (
     <div className={clsx(narrow ? styles.narrow : styles.container, className)}>
@@ -34,11 +26,10 @@ export function Container({children, narrow = false, className}) {
 
 /**
  * A page section. `id` is required and doubles as the deep link, the rail
- * target and the anchor slug shown on hover.
+ * target and the permalink shown on hover.
  */
 export function Section({
   id,
-  eyebrow,
   title,
   lead,
   tone,
@@ -55,7 +46,7 @@ export function Section({
   // because as far as the checker knows the target does not exist.
   useBrokenLinks().collectAnchor(id);
 
-  const hasHead = eyebrow || title || lead;
+  const hasHead = title || lead;
   return (
     <section
       id={id}
@@ -73,17 +64,14 @@ export function Section({
               styles.sectionHead,
               center && styles.sectionHeadCenter,
             )}>
-            {eyebrow && <Eyebrow clay>{eyebrow}</Eyebrow>}
             {title && (
               <H className={styles.sectionTitle}>
                 {title}
-                {/* The accessible name has to start with the visible text or
-                    speech-input users cannot target it (WCAG 2.5.3). */}
                 <a
                   className={styles.anchor}
                   href={`#${id}`}
-                  aria-label={`#${id}, link to this section`}>
-                  #{id}
+                  aria-label={typeof title === 'string' ? `Link to ${title}` : 'Link to section'}>
+                  #
                 </a>
               </H>
             )}
@@ -120,7 +108,6 @@ export function Grid({cols = 3, className, children}) {
  * and the kit does not always come last.
  */
 export function Card({
-  index,
   title,
   children,
   to,
@@ -139,7 +126,6 @@ export function Card({
         to && styles.cardLink,
         className,
       )}>
-      {index && <span className={styles.cardIndex}>{index}</span>}
       {title && <h3 className={styles.cardTitle}>{title}</h3>}
       {children && <div className={styles.cardBody}>{children}</div>}
     </Wrapper>
@@ -210,29 +196,19 @@ export function ButtonRow({children, className}) {
  * landmark, which belongs to the site header, not to a page hero. Pages render
  * this inside their <main> so the skip link lands before the h1.
  */
-export function PageHeader({eyebrow, title, lead, children, facts}) {
+export function PageHeader({title, lead, children, art}) {
   return (
     <div className={styles.pageHeader}>
       <Container>
-        {eyebrow && <Eyebrow clay>{eyebrow}</Eyebrow>}
-        <h1 className={styles.pageTitle}>{title}</h1>
-        {lead && <p className={styles.pageLead}>{lead}</p>}
-        {children}
-        {facts && <FactRow facts={facts} />}
-      </Container>
-    </div>
-  );
-}
-
-export function FactRow({facts}) {
-  return (
-    <div className={styles.factRow}>
-      {facts.map(({label, text}) => (
-        <div key={label}>
-          <span className={styles.factLabel}>{label}</span>
-          <p className={styles.factText}>{text}</p>
+        <div className={art ? styles.illustrated : undefined}>
+          <div>
+            <h1 className={clsx(styles.pageTitle, 'letterpress')}>{title}</h1>
+            {lead && <p className={styles.pageLead}>{lead}</p>}
+            {children}
+          </div>
+          {art && <img className={styles.cover} src={'/img/art/' + art + '.webp'} width="1200" height="900" alt="" />}
         </div>
-      ))}
+      </Container>
     </div>
   );
 }
@@ -246,7 +222,8 @@ export function CallToAction({id = 'contact', title, lead, children}) {
       <Container>
         <div className={styles.ctaInner}>
           <div className={styles.ctaCopy}>
-            <h2 className={styles.ctaTitle}>{title}</h2>
+            <img className={styles.stamp} src="/img/ink/lips.webp" alt="" width="94" loading="lazy" />
+            <h2 className={clsx(styles.ctaTitle, 'letterpress')}>{title}</h2>
             {lead && <p className={styles.ctaLead}>{lead}</p>}
           </div>
           <ButtonRow>{children}</ButtonRow>
@@ -259,7 +236,7 @@ export function CallToAction({id = 'contact', title, lead, children}) {
 /* ------------------------------------------------------------ page rail -- */
 
 /**
- * A fixed page index. Only renders above 1500px, where there is dead space at
+ * A fixed page index. Only renders above 1720px, where there is dead space at
  * the left edge, so it never competes with the content grid.
  */
 export function PageRail({sections}) {
@@ -296,7 +273,7 @@ export function PageRail({sections}) {
 
   // The <nav> itself carries the display rule, not just the list: a named
   // landmark whose contents are display:none is a landmark with nothing in it
-  // on every viewport under 1500px.
+  // on every viewport under 1720px.
   return (
     <nav className={styles.railNav} aria-label="On this page">
       <ol className={styles.rail}>
@@ -315,73 +292,6 @@ export function PageRail({sections}) {
         ))}
       </ol>
     </nav>
-  );
-}
-
-/* --------------------------------------------------- signature: the diff -- */
-
-/**
- * An illustrative unified diff of the kind every migration produces: one
- * Zendesk Guide article export becoming Markdown with frontmatter in a Git
- * repository. It is the whole pitch, stated in the only language that cannot
- * be marketing copy.
- */
-const DIFF_LINES = [
-  {type: 'meta', text: '@@ Zendesk Guide export → docs/ in your repo @@'},
-  {type: 'minus', text: '<div class="article-body">'},
-  {type: 'minus', text: '  <h2 style="font-size:18px;color:#333">Authentication</h2>'},
-  {type: 'minus', text: '  <p><span style="font-family:Arial,sans-serif">Send your'},
-  {type: 'minus', text: '  key in the </span><code style="background:#eee">'},
-  {type: 'minus', text: '  Authorization</code><span> header.</span></p>'},
-  {type: 'minus', text: '</div>'},
-  {type: 'plus', text: '---'},
-  {type: 'plus', text: 'title: Authentication'},
-  {type: 'plus', text: 'description: Send your API key in the Authorization header.'},
-  {type: 'plus', text: 'sidebar_position: 2'},
-  {type: 'plus', text: '---'},
-  {type: 'plus', text: ''},
-  {type: 'plus', text: '## Authentication'},
-  {type: 'plus', text: ''},
-  {type: 'plus', text: 'Send your key in the `Authorization` header.'},
-];
-
-const GUTTER = {minus: '-', plus: '+', meta: ' ', context: ' '};
-
-export function MigrationDiff({caption}) {
-  return (
-    <figure style={{margin: 0}}>
-      <div className={styles.diff}>
-        <div className={styles.diffHead}>
-          <span className={styles.diffDot} aria-hidden="true" />
-          <span>docs/guides/authentication.md</span>
-        </div>
-        {/* A <div>, not a <pre>: <pre> only accepts phrasing content, and each
-            line here is a grid container. Whitespace is preserved by CSS.
-            tabIndex makes the horizontal scroll reachable by keyboard, which it
-            has to be on a phone where the diff genuinely overflows. */}
-        <div
-          className={styles.diffBody}
-          tabIndex={0}
-          role="group"
-          aria-label="Example migration diff">
-          {DIFF_LINES.map((line, i) => (
-            <div
-              key={`${line.type}-${i}`}
-              className={clsx(
-                styles.diffLine,
-                line.type === 'minus' && styles.diffMinus,
-                line.type === 'plus' && styles.diffPlus,
-                line.type === 'meta' && styles.diffMeta,
-              )}
-              style={{'--i': i}}>
-              <span className={styles.diffGutter}>{GUTTER[line.type]}</span>
-              <span>{line.text || ' '}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-      {caption && <figcaption className={styles.diffCaption}>{caption}</figcaption>}
-    </figure>
   );
 }
 

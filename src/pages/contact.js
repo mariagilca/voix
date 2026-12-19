@@ -24,7 +24,7 @@ import {
 const PAGE_URL = `${SITE_URL}/contact`;
 const MAILTO = `mailto:${EMAIL}`;
 
-const DESCRIPTION = `Email voix in ${CITY} about a docs-as-code migration, AI-ready docs, localization or docs-site work. Reply within 1 business day.`;
+const DESCRIPTION = `Send the team in ${CITY} a page from your help center and tell us where readers get stuck. We’ll reply within one business day.`;
 
 const DETAILS = [
   {
@@ -40,14 +40,13 @@ const DETAILS = [
   {term: 'Replies', description: 'Within 1 business day, in writing.'},
   {
     term: 'Languages',
-    description: 'English for all project work; Romanian and Russian as well.',
+    description: 'We do project work in English. We also speak Romanian and Russian.',
   },
   {
     term: 'Legal',
     description: (
       <>
-        Provider details are on the <Link to="/imprint">imprint</Link>; how your
-        material is handled is in the{' '}
+        See the <Link to="/imprint">imprint</Link> and our{' '}
         <Link to="/confidentiality">confidentiality policy</Link>.
       </>
     ),
@@ -58,44 +57,40 @@ const NEXT_STEPS = [
   {
     term: 'Scoping call',
     description:
-      'A short call, or a written exchange if you prefer, to confirm what moves, where it goes, what we need from you and where the review gates sit.',
+      'We can talk by phone or carry on by email. We’ll ask what needs to move, who can check it and when you need it live.',
   },
   {
     term: 'Fixed USD quote',
     description:
-      'A written scope with a fixed price in USD, based on the published prices, naming the deliverables, the timeline and what is out of scope. Nothing is billed before you accept it.',
+      'We’ll set out what we can do, how much it will cost and when we can deliver it. There’s no charge before you accept the quote.',
   },
   {
     term: 'Start',
     description:
-      'Once you accept the quote in writing, work starts on the date it names, and the first deliverable comes to you at its review gate.',
+      'Once you accept in writing, we start on the agreed date and send you the first batch for review.',
   },
 ];
 
 const ROUTES = [
   {
     to: '/pricing',
-    index: 'Pricing',
     title: 'What it costs',
-    body: 'Published USD prices for every service line, with EUR equivalents, so you know the order of magnitude before you write.',
+    body: 'Our prices in US dollars, with approximate equivalents in euros.',
   },
   {
     to: '/services',
-    index: 'Services',
     title: 'What we do',
-    body: 'Docs-as-code migrations, ticket mining, AI-ready content, localization, docs-site engineering, release ops and AI data work.',
+    body: 'Technical manuals, software guides, translation and documentation sites.',
   },
   {
     to: '/docs',
-    index: 'Handbook',
     title: 'The migration handbook',
-    body: 'The method in the open: inventory, architecture, conversion, redirects, review gates and governance, whether or not you hire us.',
+    body: 'Our guide to moving a manual, including how to decide whether it’s worth moving at all.',
   },
   {
     to: '/faq',
-    index: 'FAQ',
     title: 'Common questions',
-    body: 'Pricing, SEO during a migration, customer data in ticket exports, languages, accessibility and how we work with remote teams.',
+    body: 'What happens to old links, who sees your files and how we work across time zones.',
   },
 ];
 
@@ -122,7 +117,7 @@ const SCHEMA = {
         email: EMAIL,
         contactType: 'sales',
         availableLanguage: ['en', 'ro', 'ru'],
-        areaServed: 'US',
+        areaServed: ['US', 'LU'],
       },
     },
   ],
@@ -135,9 +130,9 @@ export default function ContactPage() {
 
       <main>
         <PageHeader
-          eyebrow="Contact"
-          title="Contact"
-          lead="Email us your docs URL, the rough page count, the platform the docs live on now and the one you want, the languages involved and any deadline. We reply within 1 business day.">
+          art="post"
+          title="Write to us."
+          lead="The person who reads your email is the person you’ll work with. You’re welcome to write in English, Romanian or Russian. We’ll reply within one business day.">
           <ButtonRow>
             <Button href={MAILTO}>Email {EMAIL}</Button>
             <Button to="/pricing" variant="secondary">
@@ -148,14 +143,13 @@ export default function ContactPage() {
 
         <Section
           id="details"
-          eyebrow="Details"
           title="How to reach us"
-          lead={`voix is a documentation studio in ${CITY}, ${COUNTRY}. Your email goes straight to the documentation lead who will scope and deliver the work, not to a sales queue.`}>
+          lead="A public link or a short description of the document is enough. If you have a standard in mind, include its name and edition. Please leave patient data, incident records and confidential files out of your email.">
           <Grid cols={2}>
             <div>
               <DescriptionList rows={DETAILS} />
             </div>
-            <Card index="Next" title="What happens next">
+            <Card title="What happens next">
               <DescriptionList rows={NEXT_STEPS} stacked />
             </Card>
           </Grid>
@@ -164,12 +158,10 @@ export default function ContactPage() {
         <Section
           id="before-you-write"
           tone="paper"
-          eyebrow="Before you write"
-          title="Useful before the first email"
-          lead="None of this is required. It just means the first reply can be a scope rather than a round of questions.">
+          title="Further reading">
           <Grid cols={2}>
-            {ROUTES.map(({to, index, title, body}) => (
-              <Card key={to} to={to} index={index} title={title}>
+            {ROUTES.map(({to, title, body}) => (
+              <Card key={to} to={to} title={title}>
                 {body}
               </Card>
             ))}
@@ -178,8 +170,8 @@ export default function ContactPage() {
 
         <CallToAction
           id="email"
-          title="Send the details"
-          lead="Docs URL, page count, source and target platform, languages and deadline. A reply comes within 1 business day.">
+          title="About a project"
+          lead="If you know roughly how many pages you have and when you need them, that’s helpful. If you’re still working it out, we can start there.">
           <Button href={MAILTO}>Email {EMAIL}</Button>
           <Button to="/process" variant="secondary">
             How a migration runs

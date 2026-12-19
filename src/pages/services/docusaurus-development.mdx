@@ -18,7 +18,9 @@ import ServicePage, {PriceRow} from '@site/src/components/ServicePage';
 
 <ServicePage
   slug="docusaurus-development"
-  title="Docusaurus development"
+  title="The right docs, two years late"
+  ctaTitle="Can you show us the bug?"
+  ctaLead="A page link, your Docusaurus version and the steps that got you there are enough. We’ll reply within one business day."
   faq={[
     {
       q: "Do you only work on Docusaurus?",
@@ -42,25 +44,22 @@ import ServicePage, {PriceRow} from '@site/src/components/ServicePage';
     },
   ]}
   related={[
-    {to: '/blog/docs-as-code-without-the-cargo-cult', label: 'Guide: docs as code without the cargo cult'},
-    {to: '/docs/operations/ci-cd-publishing', label: 'Handbook: CI/CD publishing'},
-    {to: '/docs/architecture/versioning-strategies', label: 'Handbook: versioning strategies'},
-    {to: '/blog/material-for-mkdocs-maintenance-mode', label: 'Guide: Material for MkDocs is in maintenance mode. Now what?'},
-    {to: '/services/docs-accessibility-audit', label: 'Service: docs accessibility audit'},
+    {to: '/blog/docs-as-code-without-the-cargo-cult', label: 'Docs as code without the cargo cult'},
+    {to: '/docs/operations/ci-cd-publishing', label: 'CI/CD publishing'},
+    {to: '/docs/architecture/versioning-strategies', label: 'Versioning strategies'},
+    {to: '/blog/material-for-mkdocs-maintenance-mode', label: 'Material for MkDocs is in maintenance mode. Now what?'},
+    {to: '/services/docs-accessibility-audit', label: 'Docs accessibility audit'},
   ]}>
 
-This is for teams that already run a Docusaurus site, or are about to, and need someone who understands both the framework and documentation to build and fix it. We write the React components, configure search and versioning, set up CI, and handle the swizzling and upgrades that nobody on your product team has the time to learn properly.
+Your reader searches for an error message. The first result has the exact fix, for a version you retired two years ago. We build and repair Docusaurus sites, from version filters to the React components on the page.
 
-## Who it's for
+## A search worth trying {#who-its-for}
 
-- **Docs leads** whose Docusaurus site has outgrown its defaults and needs real components: API reference layouts, tabs that remember a reader's choice, interactive examples.
-- **Engineering leads** who want the docs site maintained properly without pulling a product engineer off the roadmap to do it.
-- **Heads of support** whose help center moved to Docusaurus and now needs search that finds things, a feedback loop on every page, and layouts agents can link to with confidence.
-- **Teams stuck mid-upgrade** on an old major version, with swizzled components that no longer match the theme they were copied from.
+Open an old version of the docs and switch to the latest. Does the page stay put? Does search follow you? We start with the path your reader took, then work back through the code.
 
 If your content still lives in a hosted help center or wiki, moving it is a migration project, priced by page count. This page covers engineering work on the site itself: building it, extending it and keeping it healthy.
 
-## What you get
+## Changes in your repository {#what-you-get}
 
 Work is scoped as tasks, and each one ships as a reviewed pull request in your repository. Typical tasks include:
 
@@ -75,7 +74,7 @@ Work is scoped as tasks, and each one ships as a reviewed pull request in your r
 
 Every pull request includes a short note on what changed, how to test it, and anything your team should know before the next upgrade. Components come with usage examples in MDX, so writers can copy a working pattern instead of reading source code.
 
-## How it runs
+## Trying the build {#how-it-runs}
 
 1. **Brief.** You describe the task or send the issue. We read the repository and reply with an estimate in hours or days.
 2. **Agreement.** You approve the estimate. For open-ended work, we agree a budget cap and we report against it as we go.
@@ -97,6 +96,6 @@ What moves the estimate: how far the current site has drifted from the stock the
 
 If you want a larger piece of work done as a project, such as a full rebuild or a move from another generator, we can quote it as a fixed price instead. For content moves, see [documentation migration](/services/documentation-migration).
 
-Prices are in US dollars; the euro figures are approximate conversions for reference.
+We quote in US dollars. The euro figures are estimates.
 
 </ServicePage>

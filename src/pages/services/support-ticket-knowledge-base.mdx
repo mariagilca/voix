@@ -17,7 +17,9 @@ import ServicePage, {PriceRow} from '@site/src/components/ServicePage';
 
 <ServicePage
   slug="support-ticket-knowledge-base"
-  title="Support tickets into a knowledge base"
+  title="The reply you keep writing"
+  ctaTitle="What keeps coming up?"
+  ctaLead="Tell us which help desk you use and roughly how many tickets it holds. We can start the conversation without seeing customer data. Expect a reply within one business day."
   faq={[
     {
       q: "How many tickets do you need to start?",
@@ -41,25 +43,22 @@ import ServicePage, {PriceRow} from '@site/src/components/ServicePage';
     },
   ]}
   related={[
-    {to: '/blog/support-tickets-to-knowledge-base-method', label: 'Guide: turning support tickets into a knowledge base'},
-    {to: '/docs/architecture/content-types-and-templates', label: 'Handbook: content types and templates'},
-    {to: '/blog/documentation-content-audit', label: 'Guide: what a documentation content audit actually finds'},
-    {to: '/services/ai-ready-documentation', label: 'Service: AI-ready documentation'},
-    {to: '/services/zendesk-to-docusaurus', label: 'Service: Zendesk to Docusaurus migration'},
+    {to: '/blog/support-tickets-to-knowledge-base-method', label: 'Turning support tickets into a knowledge base'},
+    {to: '/docs/architecture/content-types-and-templates', label: 'Content types and templates'},
+    {to: '/blog/documentation-content-audit', label: 'What a documentation content audit actually finds'},
+    {to: '/services/ai-ready-documentation', label: 'AI-ready documentation'},
+    {to: '/services/zendesk-to-docusaurus', label: 'Zendesk to Docusaurus migration'},
   ]}>
 
-This is for SaaS support teams sitting on a backlog of resolved tickets that nobody has turned into documentation. Every ticket an agent answers by hand is a question the help center failed to answer first. We read those tickets in bulk, group them by the question behind them, and write the articles and structured Q&A that let customers, and your support bot, get the answer without opening a ticket.
+It’s the third time this week someone has asked how to change the email on an invoice. One agent has a beautifully clear answer tucked away in a closed ticket. We turn replies like that into help articles.
 
-## Who it's for
+## Three ways to ask {#who-its-for}
 
-- **Heads of support** watching the same questions arrive every week, answered by agents who copy and paste from old replies.
-- **Support operations leads** preparing a help center relaunch or an AI assistant, who need content grounded in real customer language rather than guesses from the product team.
-- **Docs leads** who suspect the knowledge base explains what the product team wanted to explain, not what customers actually get stuck on.
-- **Early-stage leadership teams** where the people building the product still answer support, and every repeated ticket is time taken away from building.
+“Can you reissue this?” “Our accountant’s left.” “Can I put accounts payable on the invoice?” These tickets could sit in three queues. We read the conversations together and check which ones need the same answer.
 
 It works best on a backlog where agents wrote real answers. If most tickets close with a macro and no explanation, the mining still finds the questions, but the answers need more input from your team, and we tell you that after the first batch.
 
-## What you get
+## From replies to articles {#what-you-get}
 
 The output is written for customers, not a slide deck about tickets. For each batch you receive:
 
@@ -72,7 +71,7 @@ The output is written for customers, not a slide deck about tickets. For each ba
 
 Every article is traceable to the cluster it came from, so your team can see which tickets justified it and check the answer against real cases before publishing.
 
-## How it runs
+## Reading the backlog {#how-it-runs}
 
 1. **Export.** You export resolved tickets from Zendesk, Zoho Desk or another helpdesk, as CSV, JSON or through the API. We send a short guide on which fields to include and which to strip before sharing.
 2. **Clean and cluster.** We remove noise such as auto-replies, spam and one-off billing requests, then read and group the rest by the question behind them. Tooling helps with the sorting; the reading and the judgment are ours.
@@ -90,6 +89,6 @@ Each batch of 500 resolved tickets is priced from $1,800. That covers cleaning, 
 
 What moves the price: long, multi-threaded tickets rather than short ones; tickets written in several languages; a product with many distinct areas, which produces more clusters and more articles; and whether the articles go into an existing help center or into a new structure that we also have to design. Most teams start with one batch of their most recent tickets, which shows quickly whether the rest of the backlog is worth mining.
 
-Prices are in US dollars; the euro figures are approximate conversions for reference. If your help center is also moving platforms, the mining can run alongside a [Zendesk to Docusaurus migration](/services/zendesk-to-docusaurus), so the new site launches with the missing articles already in place.
+We quote in US dollars. The euro figures are estimates. If your help center is also moving platforms, the mining can run alongside a [Zendesk to Docusaurus migration](/services/zendesk-to-docusaurus), so the new site launches with the missing articles already in place.
 
 </ServicePage>

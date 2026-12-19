@@ -17,7 +17,9 @@ import ServicePage, {PriceRow} from '@site/src/components/ServicePage';
 
 <ServicePage
   slug="release-notes"
-  title="Release notes and release ops"
+  title="The morning after release"
+  ctaTitle="When do you ship next?"
+  ctaLead="Send your last changelog and your next release date. We’ll write back within one business day."
   faq={[
     {
       q: "What do you need from us for each release?",
@@ -41,25 +43,22 @@ import ServicePage, {PriceRow} from '@site/src/components/ServicePage';
     },
   ]}
   related={[
-    {to: '/blog/saas-release-notes-template-review-gate', label: 'Guide: a SaaS release notes template with a review gate'},
-    {to: '/docs/operations/review-gates', label: 'Handbook: review gates and quality checks'},
-    {to: '/docs/architecture/versioning-strategies', label: 'Handbook: versioning strategies'},
-    {to: '/docs/operations/ci-cd-publishing', label: 'Handbook: CI/CD publishing'},
-    {to: '/services/localization-lqa', label: 'Service: localization and LQA'},
+    {to: '/blog/saas-release-notes-template-review-gate', label: 'A SaaS release notes template with a review gate'},
+    {to: '/docs/operations/review-gates', label: 'Review gates and quality checks'},
+    {to: '/docs/architecture/versioning-strategies', label: 'Versioning strategies'},
+    {to: '/docs/operations/ci-cd-publishing', label: 'CI/CD publishing'},
+    {to: '/services/localization-lqa', label: 'Localization and LQA'},
   ]}>
 
-This is for SaaS teams that ship often and document late: release notes written the night before from a list of ticket titles, a changelog that stopped being updated months ago, and screenshots of a UI that no longer exists. We take the documentation side of every release off your team's plate, covering notes, changelog, versioned docs and refreshed visuals, written from the source and checked before anything publishes.
+Yesterday a customer could find invoices under Settings. This morning they’re under Billing. We write the release note that gets them there, then replace the old screenshot in the guide.
 
-## Who it's for
+## Where the change hides {#who-its-for}
 
-- **Product and engineering leads** who want every release to ship with notes customers can read, without an engineer writing them at the last minute.
-- **Heads of support** who hear about changes from customers first, and need release notes and help articles updated before the tickets arrive.
-- **Docs leads** maintaining versioned docs by hand, who need someone to cut versions, update screenshots and keep the changelog honest.
-- **Product marketing leads** who want release communication to look as considered as the product, without hiring a full-time writer for it.
+The ticket might say “Move invoice view to billing module”. The person doing expenses wants to know whether last year’s receipts are still there. We try the new path and check with the engineer who made the change.
 
 It works best when releases follow some rhythm, even a loose one. If you ship continuously, the notes can be bundled into a regular digest instead of one note per deploy, and the retainer is scoped around that cadence. Either way, the notes stay tied to what actually shipped, not to what was planned.
 
-## What you get
+## What ships with the release {#what-you-get}
 
 A standing process, run every release, so documentation ships with the code rather than after it. It covers:
 
@@ -73,7 +72,7 @@ A standing process, run every release, so documentation ships with the code rath
 
 Each note answers the questions customers actually have: what changed, who it affects, whether they need to do anything, and where to read more. Internal detail stays out unless it helps the reader, and breaking changes go at the top, never buried in a list.
 
-## How it runs
+## A week on the release desk {#how-it-runs}
 
 1. **Setup.** We learn the product, read your past notes, and agree a template, a voice and the review gate with you.
 2. **Intake.** Before each release, we get access to the release branch, the ticket list or a demo, whichever your team already produces. If nothing is written down, a short walkthrough call works too.
@@ -93,6 +92,6 @@ If a release is much larger than usual, such as a redesign or a new product, we 
 
 Release notes can also ship in other languages through the [localization service](/services/localization-lqa), with the translated notes passing the same review gate as the English ones.
 
-Prices are in US dollars; the euro figures are approximate conversions for reference.
+We quote in US dollars. The euro figures are estimates.
 
 </ServicePage>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="76" viewBox="0 0 360 76">
+  <!-- One repeat of the flowering thread between the two profiles. -->
+  <path fill="none" stroke="#087248" stroke-width="4" d="M13 29C44 14 57 71 103 43S161 22 181 40S224 67 262 36S319 40 342 42"/>
+  <g fill="#087248">
+    <path d="M13 29Q20 5 48 9Q41 29 13 29ZM37 30Q4 28 5 56Q32 56 37 30Z"/>
+    <path d="M76 49Q57 69 36 58Q48 40 76 49ZM95 47Q64 44 66 16Q89 19 95 47Z"/>
+    <path d="M117 36Q135 34 140 64Q113 58 117 36ZM156 26Q146 3 122 9Q132 31 156 26Z"/>
+    <path d="M218 58Q192 51 203 27Q225 37 218 58ZM245 50Q261 39 284 63Q260 74 245 50Z"/>
+    <path d="M279 26Q304 27 305 4Q283 2 279 26ZM299 29Q311 63 336 61Q326 34 299 29Z"/>
+    <path d="M342 44Q320 24 337 6Q356 14 342 44ZM338 40Q354 31 358 55Q342 58 338 40Z"/>
+  </g>
+  <g transform="translate(49 35) rotate(-8)">
+    <path fill="#183da9" d="M0 0Q-26 -2 -22 -23L-10 -16L-1 -29L6 -16L22 -23Q23 -2 0 0"/>
+    <circle r="6" fill="#ffb02c"/>
+  </g>
+  <g transform="translate(107 39)">
+    <path fill="#f3b30c" d="M0 -27L6 -13L18 -21L13 -7L27 -4L13 3L24 15L9 12L5 27L-3 13L-15 24L-13 9L-26 5L-13 -2L-25 -14L-9 -12Z"/>
+    <circle r="9" fill="#cb2630"/>
+  </g>
+  <g transform="translate(180 38) rotate(9)">
+    <path fill="#ed351c" d="M-10 -11C-27 -34 9 -41 9 -14C19 -36 43 -9 16 -4C46 5 20 29 10 12C26 38 -12 39 -8 16C-31 34 -43 1 -16 5C-40 -8 -22 -29 -10 -11Z"/>
+    <circle r="10" fill="#ffda3b"/>
+  </g>
+  <g transform="translate(249 37)">
+    <path fill="#f46999" d="M0 6Q-25 3 -23 -25L-9 -17L1 -33L9 -16L24 -24Q23 3 0 6Z"/>
+    <path fill="#db1d22" d="M0 8Q-12 -1 0 -18Q13 -2 0 8Z"/>
+  </g>
+  <g transform="translate(306 35)">
+    <path fill="#183da9" d="M-8 -10C-15 -28 10 -31 8 -11C26 -21 33 4 14 5C33 18 2 27 0 13C-8 33 -30 16 -13 5C-36 2 -26 -20 -8 -10Z"/>
+    <circle r="7" fill="#ffacc2"/>
+  </g>
+</svg>

@@ -29,36 +29,14 @@ const PAGE = `${SITE_URL}/about`;
 const LOCATION = `${CITY}, ${COUNTRY}`;
 
 const TITLE = 'About voix';
-const DESCRIPTION = `voix is a documentation studio in ${LOCATION}: docs-as-code migrations, AI-ready docs and localization for SaaS teams, at EU rates.`;
-
-/** Spells a small count derived from a real array ("seven"), digits above ten. */
-const countWord = (n) =>
-  ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] ??
-  String(n);
-const capitalize = (word) => word.charAt(0).toUpperCase() + word.slice(1);
-const LINE_COUNT = countWord(SERVICE_LINES.length);
+const DESCRIPTION = `We’re voix, a technical writing studio in ${LOCATION}. We write manuals, translate interfaces and build the sites where people find them.`;
 
 const RAIL = [
-  {id: 'what-is-voix', label: 'What voix is'},
+  {id: 'what-is-voix', label: 'Words'},
   {id: 'what-we-do', label: 'What we do'},
   {id: 'how-we-work', label: 'How we work'},
   {id: 'languages-and-tools', label: 'Languages and tools'},
   {id: 'where-we-are', label: 'Where we are'},
-];
-
-const HEADER_FACTS = [
-  {
-    label: 'What',
-    text: 'A documentation studio for SaaS teams: migrations, support content, AI-ready docs, localization and docs engineering.',
-  },
-  {
-    label: 'Where',
-    text: `${LOCATION}. We work remotely with SaaS teams, in writing first.`,
-  },
-  {
-    label: 'How',
-    text: 'Written scopes, fixed USD quotes, review gates and a reply within 1 business day.',
-  },
 ];
 
 const STUDIO_ROWS = [
@@ -68,17 +46,17 @@ const STUDIO_ROWS = [
   {
     term: 'Works with',
     description:
-      'Heads of support, docs leads, engineering leads and leadership teams at SaaS companies.',
+      'Software teams, aircraft maintenance organisations, equipment and device manufacturers, and financial firms.',
   },
   {
     term: 'Languages',
     description:
-      'English as the working language; Romanian and Russian in-house; other pairs through partner linguists.',
+      'English, Romanian and Russian. We work with other linguists for additional languages.',
   },
   {
     term: 'Writes',
     description: (
-      <Link to="/blog">Guides on migrations, support content and AI-ready docs</Link>
+      <Link to="/blog">Notes from the studio</Link>
     ),
   },
   {
@@ -89,56 +67,51 @@ const STUDIO_ROWS = [
 
 /** The service lines in our own words, keyed by line number from src/site.mjs. */
 const LINE_WORDS = {
-  1: 'We move product docs off Zendesk Guide, Confluence, Word or Google Docs into Markdown in Git, published with Docusaurus, MkDocs/Zensical or GitBook, and we redirect every old URL so bookmarks and search traffic survive the move.',
-  2: 'We read your resolved Zendesk or Zoho Desk tickets, group them by the question the customer was really asking, and write the knowledge base and FAQ articles that answer it before the next ticket is opened.',
-  3: 'We restructure docs so a support bot or AI assistant retrieves one clear, current answer: consistent chunks, useful metadata, duplicates merged and stale pages retired, so it stops guessing.',
-  4: 'We localize docs and UI in any language pair and run LQA on the result. Romanian and Russian are handled in-house; other languages go to vetted partner linguists while we keep the glossary and the review.',
-  5: 'We build and fix docs sites: React and Docusaurus components, search, versioning and CI, plus accessibility remediation against WCAG 2.2 AA for teams that need to meet ADA expectations.',
-  6: 'We keep docs in step with your releases: changelogs, release notes, versioned docs and refreshed screenshots and GIFs, shipped every release through a review gate.',
-  7: 'We rate, evaluate and red-team AI model output in any language, with the same attention to meaning and tone that translation review needs.',
+  1: 'We move manuals and help centers into Git. We’re interested in what the move makes possible, particularly having a change to the instructions reviewed alongside the change to the software.',
+  2: 'We read the correspondence between a support team and its customers. It’s a good way to find out which questions a manual ought to answer and what people call things.',
+  3: 'We investigate the passages a support assistant quotes. We edit the documentation and repeat the original questions to see what difference it made.',
+  4: 'We translate interfaces and manuals. Having the two in front of us at the same time saves a good deal of guesswork.',
+  5: 'We build documentation sites with Docusaurus and review existing ones for accessibility. The search box and the table of contents get a good deal of our attention.',
+  6: 'We try out new versions of software, describe what has changed and bring the manual and its illustrations up to date.',
+  7: 'We compare answers in different languages. Much of the value of a review is in the explanation that accompanies the score.',
+  8: 'We sit down with IT, risk and compliance teams in Luxembourg to write DORA procedures. We keep the source of each instruction beside it so the next editor can check our work.',
 };
 
 const PRINCIPLES = [
   {
-    index: '01',
-    title: 'Written scope, fixed quote',
-    body: 'Every project starts with a written scope and a fixed USD quote: what we deliver, what we need from you, and what is out of scope. If something new comes up, we write it down with its price, and nothing changes until you approve it.',
+    title: 'What we agree to',
+    body: 'We write down what we’ll do, what it will cost and when you can expect it. If we discover more work, we’ll ask you about it and agree a price before going ahead.',
   },
   {
-    index: '02',
-    title: 'Async by default',
-    body: 'Most of the work is written and reviewed in pull requests, issues and email, so being in another time zone costs you nothing. We reply within 1 business day, and we book live calls for kickoff, reviews and handoff in your morning.',
+    title: 'Working in writing',
+    body: 'We use email, issues and pull requests. A useful side effect is that the person who comes along in six months can find out why a decision was made.',
   },
   {
-    index: '03',
-    title: 'Review gates, not surprises',
-    body: 'Each phase ends in something you can open and check: an inventory, a structure, a converted batch, a translated set. The next phase starts only when you approve it, so you see the work while it is still cheap to change.',
+    title: 'The first few pages',
+    body: 'We like to show you a small piece of the work early. It’s a good time to discover we’ve misunderstood something. We wait for your approval before going further.',
   },
   {
-    index: '04',
-    title: 'A 30-day fix window',
-    body: 'For 30 days after delivery, anything we delivered that does not work as scoped gets fixed at no charge. If you want ongoing help after that, the release-ops retainer covers it. If you do not, you owe nothing further.',
+    title: 'After delivery',
+    body: 'For 30 days we’ll correct anything we got wrong in the agreed work at no charge. If you’d like us to stay on and look after subsequent releases, we can arrange that separately.',
   },
   {
-    index: '05',
-    title: 'You own everything',
-    body: 'Your docs live in your Git organization from the first commit, in open formats (Markdown, frontmatter, a sidebar file) built by open-source tools. You can change hosts, tools or studios without asking us.',
+    title: 'Whose manual is it?',
+    body: 'We work in your repository from the first edit. Once you’ve paid in full, the work we produced for you is yours. We keep our existing tools and know-how.',
   },
   {
-    index: '06',
-    title: 'Saying no, in writing',
-    body: 'If a request would make your docs harder to maintain, or belongs in a tool you already pay for, we tell you that instead of quoting for it. The cheapest page is often the one nobody has to write.',
+    title: 'When to leave things alone',
+    body: 'A new site is a fairly expensive way to fix a badly named section in a manual. If we think the smaller job will do, we’ll say so.',
   },
 ];
 
 const LANGUAGE_ROWS = [
   {term: 'English', description: 'Our working language for scopes, docs, reviews and calls.'},
-  {term: 'Romanian', description: 'In-house: translation, editing and LQA.'},
-  {term: 'Russian', description: 'In-house: translation, editing and LQA.'},
+  {term: 'Romanian', description: 'We translate, edit and review the language in the studio.'},
+  {term: 'Russian', description: 'We translate, edit and review the language in the studio.'},
   {
     term: 'Any other pair',
     description:
-      'Through vetted partner linguists. We manage the project, the glossary and the LQA, so you still have one contact.',
+      'We work with partner linguists. We brief them, keep the glossary and review the finished files with you.',
   },
 ];
 
@@ -168,8 +141,7 @@ const CONTACT_ROWS = [
     term: 'Legal details',
     description: (
       <>
-        Provider details are on the <Link to="/imprint">imprint</Link>; the
-        commercial agreement is in the{' '}
+        See the <Link to="/imprint">imprint</Link> and our{' '}
         <Link to="/terms">terms of service</Link>.
       </>
     ),
@@ -201,53 +173,44 @@ export default function AboutPage() {
 
       <main>
         <PageHeader
-          eyebrow="About"
-          title="About voix"
-          lead={`voix is a documentation studio in ${LOCATION}. We migrate help centers to docs-as-code, structure documentation for AI assistants and localize it, with senior work at EU rates.`}
-          facts={HEADER_FACTS}
+          art="atlas"
+          title="We’re voix."
+          lead={`We’re a documentation studio in ${LOCATION}. We work in English, Romanian and Russian. We’re interested in the small difficulties people have with words, even when everybody speaks the same language.`}
         />
 
-        <Section
-          id="what-is-voix"
-          eyebrow="The studio"
-          title="What is voix?"
-          lead={`voix is a documentation studio in ${LOCATION}. We work with software teams on the layer between writing and engineering: where documentation lives, how it ships, and how people and machines read it.`}>
+        <Section id="what-is-voix" title="Take “workspace”">
           <div className={styles.split}>
             <div className={`${styles.prose} ${styles.flush}`}>
               <p>
-                Most of our work sits in the gap between two jobs. A technical
-                writer knows how to explain the product; a platform engineer
-                knows how to build and ship a site. Nobody owns the layer in
-                between: what counts as a page, where it lives, who reviews it,
-                how it reaches production, and what a support bot or a
-                translator does with it afterwards. That layer is what software
-                teams hire us for.
+                An engineer calls it an organization. In the software it’s a
+                workspace. The person writing to support wants to know how to
+                invite somebody to their team.
               </p>
               <p>
-                The positions on this site are ours. Documentation belongs in
-                the same repository as the product it describes. Reviewing a
-                docs change should look like reviewing a code change. A platform
-                you cannot leave is a platform you do not own. And content
-                written for people is now also read by machines, so structure is
-                no longer a nice-to-have.
+                A perfectly sensible editorial rule is to use the same word for
+                the same thing throughout. In this case we’d happily break it.
               </p>
               <p>
-                There is no client list here and no logo strip. We do not
-                publish a client&rsquo;s name or work without written consent,
-                as the{' '}
-                <Link to="/confidentiality">confidentiality policy</Link> says,
-                so the proof on offer is the method, written down in enough
-                detail to argue with. The <Link to="/services">services page</Link>{' '}
-                says what each line delivers, the{' '}
-                <Link to="/pricing">pricing page</Link> says what it costs, the{' '}
-                <Link to="/process">process page</Link> shows how a migration
-                runs, the <Link to="/case-studies">case studies</Link> are
-                labeled composites, and the <Link to="/blog">guides</Link> show
-                our reasoning before you pay for any of it.
+                We’d call the page “Invite someone to your team”, so that the
+                person looking for it has a sporting chance of finding it.
+                In the instructions we’d say “Open Workspace”, because that’s
+                what the menu says. In the API reference we’d keep
+                “organization”.
+              </p>
+              <p>
+                We’d also have a word with the people who named the menu.
+                A writer is sometimes in a good position to suggest a small
+                change to the software.
+              </p>
+              <p>
+                You can follow a move in our <Link to="/process">process guide</Link> or
+                read the <Link to="/case-studies">illustrative case studies</Link>.
+                We keep client work <Link to="/confidentiality">private</Link> unless
+                we have written permission to share it.
               </p>
             </div>
 
-            <Card index="Studio" title="voix at a glance">
+            <Card title="voix at a glance">
               {/* Stacked: this card is the narrow track of .split, so a term
                   column beside a description leaves neither room to read. */}
               <DescriptionList rows={STUDIO_ROWS} stacked />
@@ -257,43 +220,35 @@ export default function AboutPage() {
 
         <Section
           id="what-we-do"
-          eyebrow="Service lines"
-          title="What we do"
-          lead={`We offer ${LINE_COUNT} kinds of work. They share one idea: documentation is a product asset that should be structured, versioned and owned by the team that ships the product. Each card opens the service page with the scope and the price.`}
+          title="Our work"
+          lead="We write and translate technical documentation. We also take a professional interest in what becomes of it after it’s published."
           tone="paper">
           <Grid cols={2}>
             {SERVICE_LINES.map((line) => (
               <Card
                 key={line.line}
                 to={`/services/${line.primarySlug}`}
-                index={`Line 0${line.line}`}
                 title={line.name}>
-                <p className={styles.cardText}>{LINE_WORDS[line.line]}</p>
+                <p className={styles.cardText}>{line.short ?? LINE_WORDS[line.line]}</p>
               </Card>
             ))}
           </Grid>
 
           <div className={styles.prose}>
             <p>
-              Every line has a published USD price on the{' '}
-              <Link to="/pricing">pricing page</Link>, so you know the order of
-              magnitude before you write to us. The flagship is the migration,
-              and the others often follow from it: once docs are in Git, mining
-              tickets for missing articles, structuring content for an AI
-              assistant, translating it and shipping it every release all become
-              ordinary pull requests.
+              Our <Link to="/pricing">prices</Link> are in US dollars. You can
+              also ask us for a quote in euros.
             </p>
           </div>
         </Section>
 
         <Section
           id="how-we-work"
-          eyebrow="Principles"
           title="How we work"
-          lead={`${capitalize(countWord(PRINCIPLES.length))} rules decide how a project runs. Each one costs us something, which is the only reason to believe they are real.`}>
+          lead="The person who reads your first email will still be there when you publish.">
           <Grid cols={2}>
-            {PRINCIPLES.map(({index, title, body}) => (
-              <Card key={index} index={index} title={title}>
+            {PRINCIPLES.map(({title, body}) => (
+              <Card key={title} title={title}>
                 <p className={styles.cardText}>{body}</p>
               </Card>
             ))}
@@ -301,35 +256,26 @@ export default function AboutPage() {
 
           <div className={styles.prose}>
             <p>
-              These are principles, not the agreement. The{' '}
-              <Link to="/terms">terms of service</Link> set out payment,
-              defects, ownership and liability in full, the{' '}
-              <Link to="/confidentiality">confidentiality policy</Link> covers
-              how your material is handled during and after the work, and the{' '}
-              <Link to="/privacy">privacy notice</Link> covers personal data.
-            </p>
-            <p>
-              If you want the same principles as steps rather than positions,
-              the <Link to="/process">process page</Link> puts a migration in
-              order and says what we need from you at each review gate, and the{' '}
-              <Link to="/faq">FAQ</Link> answers the questions that usually come
-              before a first email.
+              We explain payment and ownership in our <Link to="/terms">terms</Link>.
+              For details on your files and personal data, read our{' '}
+              <Link to="/confidentiality">confidentiality policy</Link> and{' '}
+              <Link to="/privacy">privacy notice</Link>. You can also follow
+              a <Link to="/process">migration</Link> or browse the <Link to="/faq">FAQ</Link>.
             </p>
           </div>
         </Section>
 
         <Section
           id="languages-and-tools"
-          eyebrow="Languages and tools"
-          title="Which languages and tools do we work in?"
-          lead="English is our working language. Romanian and Russian are in-house, and partner linguists cover other pairs. The tools below are the ones we actually work in, not a wall of logos."
+          title="Languages and tools"
+          lead="We write in English, handle Romanian and Russian here in the studio and work with partner linguists for other languages."
           tone="paper">
           <div className={styles.split}>
             <div className={styles.flush}>
               <DescriptionList rows={LANGUAGE_ROWS} />
             </div>
 
-            <Card index="Toolkit" title="Tools we work in">
+            <Card title="Tools we work in">
               <List items={TOOLS} />
             </Card>
           </div>
@@ -337,35 +283,20 @@ export default function AboutPage() {
 
         <Section
           id="where-we-are"
-          eyebrow="Location and contact"
-          title="Where is voix based?"
-          lead={`In ${LOCATION}. We work remotely: in writing most of the time, on a call when a call is faster.`}
+          title="From Chișinău"
+          lead={`Our afternoon in ${LOCATION} is morning in New York.`}
           tone="sunk">
           <div className={styles.split}>
             <div className={`${styles.prose} ${styles.flush}`}>
               <p>
-                Moldova runs on Eastern European Time, so our afternoon overlaps
-                the US East Coast morning. That is enough for a kickoff, a review
-                or a handoff call. Everything else moves in pull requests and
-                email, which read the same whether the reviewer is next door or
-                an ocean away.
-              </p>
-              <p>
-                Senior work at EU rates is not a promise to cut corners. It is
-                what working from {CITY} makes possible: the same review gates,
-                the same written scope and the same care, at a price published
-                in USD and fixed before the work starts.
-              </p>
-              <p>
-                The first step is an email. Tell us where your docs live,
-                roughly how many pages there are, and what forced the question.
-                You get a reply within 1 business day, and either a scoping call
-                or a straight answer about why we are not the right fit. The{' '}
-                <Link to="/contact">contact page</Link> lists what to include.
+                That gives us time to talk through a tricky release together.
+                If you’re still asleep when we finish a batch of pages, you’ll
+                find a preview and a note about the decisions we need from you
+                when you get in.
               </p>
             </div>
 
-            <Card index="Contact" title="How to reach us">
+            <Card title="How to reach us">
               {/* Stacked for the same reason as the studio card above. */}
               <DescriptionList rows={CONTACT_ROWS} stacked />
               <ButtonRow className={styles.cardAction}>
@@ -379,8 +310,8 @@ export default function AboutPage() {
 
         <CallToAction
           id="contact"
-          title="Tell us about your docs"
-          lead="Send your docs URL and what you want to change, and you get a reply within 1 business day.">
+          title="Correspondence"
+          lead="We welcome questions about documentation, including the ones that come down to a single word. We’ll reply within one business day.">
           <Button href={`mailto:${EMAIL}`}>Email {EMAIL}</Button>
           <Button variant="secondary" to="/services">
             See all services

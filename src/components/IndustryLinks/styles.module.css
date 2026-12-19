@@ -1,0 +1,81 @@
+.industries {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.65rem, 3.4vw, 3.5rem);
+}
+
+.industries article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cover {
+  width: 100%;
+  color: var(--voix-ink);
+}
+
+.cover img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: rotate(-1.6deg);
+  transition: transform 420ms var(--voix-ease);
+}
+
+.industries article:nth-child(2) img { transform: rotate(1.8deg); }
+.industries article:nth-child(3) img { transform: rotate(-1deg); }
+
+.cover h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: clamp(1.2rem, 2.1vw, 2rem) 0 0;
+  font: 720 clamp(1.4rem, 2.55vw, 2.45rem)/1.08 var(--voix-font-display);
+  letter-spacing: -0.035em;
+  color: inherit;
+}
+
+.industries p,
+.industries ul {
+  color: var(--voix-ink-2);
+  font-size: clamp(1.03rem, 1.28vw, 1.2rem);
+  line-height: 1.46;
+  margin: 0.9rem 0 1.25rem;
+}
+
+.industries ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+.industries li { margin: 0; }
+.industries li a { color: var(--voix-blue); text-decoration: underline; }
+
+.details {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: auto;
+  color: var(--voix-clay-deep);
+  font: 640 clamp(1rem, 1.25vw, 1.2rem)/1.4 var(--voix-font-display);
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid currentColor;
+}
+
+.industries svg { flex: none; transition: transform 220ms; }
+.cover:hover { text-decoration: none; color: var(--voix-clay-deep); }
+.details:hover { text-decoration: none; color: var(--voix-blue); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .industries .cover:is(:hover, :focus-visible) img { transform: rotate(0) scale(1.035); }
+  .industries a:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
+}
+
+@media (max-width: 760px) {
+  .industries { grid-template-columns: minmax(0, 1fr); gap: 3.25rem; }
+  .cover h3 { font-size: clamp(1.7rem, 6.8vw, 2.65rem); }
+}

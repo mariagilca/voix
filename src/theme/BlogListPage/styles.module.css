@@ -4,20 +4,10 @@
   border-bottom: 1px solid var(--voix-rule);
 }
 
-.eyebrow {
-  font-family: var(--voix-font-mono);
-  font-size: var(--voix-micro);
-  font-weight: 500;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--voix-clay-deep);
-  margin: 0 0 var(--voix-s4);
-}
-
 .title {
   font-family: var(--voix-font-display);
   font-size: var(--voix-display-2);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.06;
   letter-spacing: -0.024em;
   color: var(--voix-ink);
@@ -37,7 +27,22 @@
   font-family: var(--voix-font-mono);
   font-size: var(--voix-micro);
   letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--voix-ink-3);
   margin: var(--voix-s4) 0 0;
+}
+
+.mark {
+  float: right;
+  width: clamp(3rem, 6vw, 5rem);
+  margin: 0 0 1.2rem 1rem;
+  transform: rotate(8deg);
+  transition: transform 450ms var(--voix-ease);
+}
+
+.header:hover .mark {
+  transform: rotate(-6deg);
+}
+
+[data-theme='dark'] .mark {
+  filter: invert(1);
 }

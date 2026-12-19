@@ -11,6 +11,8 @@
  * the absolute URLs in blog/authors.yml.
  */
 
+import {INDUSTRIES} from './industries.mjs';
+
 export const SITE_URL = 'https://voix.md';
 export const SITE_NAME = 'voix';
 export const EMAIL = 'mariag@voix.md';
@@ -22,7 +24,7 @@ export const COUNTRY = 'Moldova';
 export const COUNTRY_CODE = 'MD';
 
 export const POSITIONING =
-  'Docs-as-code migrations and AI-ready documentation. Senior work, EU rates.';
+  'We write and translate technical documentation from our studio in Chișinău, Moldova.';
 
 export const OG_IMAGE_PATH = '/img/og-default.png';
 
@@ -97,13 +99,13 @@ const [tierS, tierM] = PRICES.migration.tiers;
 const MIGRATION_PRICE = `From ${usd(tierS.usd)} (up to ${tierS.maxPages} pages), ${usd(tierM.usd)} (up to ${tierM.maxPages} pages), custom above`;
 
 /**
- * The seven service lines. `primarySlug` is the page an Offer links to;
- * `offer` feeds the Organization's makesOffer priceSpecification.
+ * The service lines. `primarySlug` is the page an Offer links to.
+ * Only lines with a published rate supply a price specification.
  */
 export const SERVICE_LINES = [
   {
     line: 1,
-    name: 'Docs-as-code migrations',
+    name: 'Moving your docs into Git',
     slugs: ['documentation-migration', 'confluence-to-docusaurus', 'zendesk-to-docusaurus'],
     primarySlug: 'documentation-migration',
     priceLine: MIGRATION_PRICE,
@@ -111,7 +113,7 @@ export const SERVICE_LINES = [
   },
   {
     line: 2,
-    name: 'Support-ticket mining into knowledge base and FAQ',
+    name: 'Help articles from support tickets',
     slugs: ['support-ticket-knowledge-base'],
     primarySlug: 'support-ticket-knowledge-base',
     priceLine: `From ${usd(PRICES.ticketMining.usd)} per ${PRICES.ticketMining.perTickets} tickets`,
@@ -119,31 +121,31 @@ export const SERVICE_LINES = [
   },
   {
     line: 3,
-    name: 'AI-ready content structuring',
+    name: 'Docs for AI assistants',
     slugs: ['ai-ready-documentation'],
     primarySlug: 'ai-ready-documentation',
-    priceLine: `${usd(PRICES.aiReady.auditUsd)} audit; implementation from ${usd(PRICES.aiReady.implementationFromUsd)}`,
+    priceLine: `${usd(PRICES.aiReady.auditUsd)} audit. Implementation from ${usd(PRICES.aiReady.implementationFromUsd)}`,
     offer: {kind: 'from', minPrice: PRICES.aiReady.auditUsd},
   },
   {
     line: 4,
-    name: 'Localization and LQA',
+    name: 'Translation and language review',
     slugs: ['localization-lqa'],
     primarySlug: 'localization-lqa',
-    priceLine: `${usd(PRICES.localization.perWordUsd)} per word; LQA ${usd(PRICES.localization.lqaHourlyUsd)}/hour`,
+    priceLine: `${usd(PRICES.localization.perWordUsd)} per word. Language review at ${usd(PRICES.localization.lqaHourlyUsd)}/hour`,
     offer: {kind: 'rate', price: PRICES.localization.perWordUsd, unitText: 'word'},
   },
   {
     line: 5,
-    name: 'Docs-site engineering and accessibility',
+    name: 'Site development and accessibility',
     slugs: ['docusaurus-development', 'docs-accessibility-audit'],
     primarySlug: 'docusaurus-development',
-    priceLine: `${usd(PRICES.docsEngineering.hourlyUsd)}/hour or ${usd(PRICES.docsEngineering.dailyUsd)}/day; accessibility audit from ${usd(PRICES.accessibility.auditFromUsd)}`,
+    priceLine: `${usd(PRICES.docsEngineering.hourlyUsd)}/hour or ${usd(PRICES.docsEngineering.dailyUsd)}/day. Accessibility audit from ${usd(PRICES.accessibility.auditFromUsd)}`,
     offer: {kind: 'rate', price: PRICES.docsEngineering.hourlyUsd, unitCode: 'HUR', unitText: 'hour'},
   },
   {
     line: 6,
-    name: 'Release ops',
+    name: 'Release notes',
     slugs: ['release-notes'],
     primarySlug: 'release-notes',
     priceLine: `Retainer from ${usd(PRICES.releaseOps.retainerMonthlyFromUsd)}/month`,
@@ -151,17 +153,31 @@ export const SERVICE_LINES = [
   },
   {
     line: 7,
-    name: 'Multilingual AI data work',
+    name: 'Multilingual AI evaluation',
     slugs: ['multilingual-ai-evaluation'],
     primarySlug: 'multilingual-ai-evaluation',
     priceLine: `${usd(PRICES.aiEvaluation.hourlyUsd)}/hour`,
     offer: {kind: 'rate', price: PRICES.aiEvaluation.hourlyUsd, unitCode: 'HUR', unitText: 'hour'},
   },
+  {
+    line: 8,
+    name: 'DORA policies and procedures',
+    slugs: ['dora-documentation'],
+    primarySlug: 'dora-documentation',
+    priceLine: 'Fixed quote by project',
+  },
+  ...INDUSTRIES.map(({line, name, slug, short}) => ({
+    line, name, short,
+    industry: true,
+    slugs: [slug],
+    primarySlug: slug,
+    priceLine: 'Fixed quote by project',
+  })),
 ];
 
 const lineName = (n) => SERVICE_LINES.find((l) => l.line === n).name;
 
-/** The ten service pages, served at /services/<slug>. */
+/** Service pages, served at /services/<slug>. */
 export const SERVICES = [
   {
     slug: 'documentation-migration',
@@ -205,7 +221,7 @@ export const SERVICES = [
   },
   {
     slug: 'localization-lqa',
-    name: 'Localization and LQA',
+    name: 'Translation and language review',
     line: 4,
     lineName: lineName(4),
     short: 'Translation and LQA for docs and UI in any language pair: Romanian and Russian in-house, others via vetted partners.',
@@ -243,6 +259,21 @@ export const SERVICES = [
     short: 'Human rating, evaluation and red-teaming of multilingual AI model output, billed by the hour.',
     priceLine: SERVICE_LINES[6].priceLine,
   },
+  {
+    slug: 'dora-documentation',
+    name: 'DORA documentation for Luxembourg',
+    line: 8,
+    lineName: lineName(8),
+    short: 'We write ICT risk policies, incident reporting procedures, register instructions and exit plans for Luxembourg financial teams, with links to EU and CSSF sources.',
+    priceLine: SERVICE_LINES[7].priceLine,
+    areaServed: 'Luxembourg',
+  },
+  ...INDUSTRIES.map(({line, slug, name, short, art}) => ({
+    line, slug, name, short, art,
+    lineName: name,
+    priceLine: SERVICE_LINES.find((entry) => entry.line === line).priceLine,
+    areaServed: 'Worldwide, remote',
+  })),
 ];
 
 /** Topics for knowsAbout and meta keywords. */

@@ -17,7 +17,9 @@ import ServicePage, {PriceRow} from '@site/src/components/ServicePage';
 
 <ServicePage
   slug="zendesk-to-docusaurus"
-  title="Zendesk to Docusaurus migration"
+  title="Moving out of Zendesk Guide"
+  ctaTitle="Got a help link handy?"
+  ctaLead="Send your Zendesk Guide address and the languages you publish in. We’ll write back within one business day."
   faq={[
     {
       q: "Will we lose search rankings?",
@@ -41,25 +43,22 @@ import ServicePage, {PriceRow} from '@site/src/components/ServicePage';
     },
   ]}
   related={[
-    {to: '/blog/zendesk-to-docusaurus-without-losing-seo', label: 'Guide: Zendesk to Docusaurus without losing SEO'},
-    {to: '/docs/migration/redirect-mapping', label: 'Handbook: redirect mapping'},
-    {to: '/docs/migration/qa-and-link-checking', label: 'Handbook: QA and link checking'},
-    {to: '/blog/redirect-mapping-docs-migration', label: 'Guide: redirect mapping is the part of a docs migration that breaks'},
-    {to: '/services/support-ticket-knowledge-base', label: 'Service: support tickets into a knowledge base'},
+    {to: '/blog/zendesk-to-docusaurus-without-losing-seo', label: 'Zendesk to Docusaurus without losing SEO'},
+    {to: '/docs/migration/redirect-mapping', label: 'Redirect mapping'},
+    {to: '/docs/migration/qa-and-link-checking', label: 'QA and link checking'},
+    {to: '/blog/redirect-mapping-docs-migration', label: 'Redirect mapping is the part of a docs migration that breaks'},
+    {to: '/services/support-ticket-knowledge-base', label: 'Support tickets into a knowledge base'},
   ]}>
 
-This is for SaaS support and docs teams whose help center runs on Zendesk Guide and whose articles have quietly become the product's real documentation. We move those articles into a Docusaurus site in your Git repository without breaking what already works: every article URL that ranks in search, sits in an agent macro or is linked from inside the product keeps landing on the right page.
+Your support team has been pasting the same help link into replies for years. If we moved the article tomorrow, where would all those links go? We build the Docusaurus site around that question.
 
-## Who it's for
+## An old email is a test case {#who-its-for}
 
-- **Heads of support** who keep Zendesk for tickets but want the help center versioned, reviewed and owned by the company rather than rented.
-- **Docs leads** who have hit the limits of Guide themes and want real navigation, reusable content and versioned documentation.
-- **Engineering leads** who want in-product help links and API docs served from the same repository and build as the rest of the documentation.
-- **Growth and SEO owners** whose help center brings in organic traffic they cannot afford to lose during a platform change.
+Take a reply from last year and open the article in it. It might point straight to a translated page or to a particular step halfway down. We make a list of those addresses before moving the first article.
 
 Moving the help center does not mean leaving Zendesk. Tickets, macros and the agent workspace stay exactly where they are; only the published articles move, and the new site can still link to your Zendesk request form. It is also a good moment to clean up: help centers collect near-duplicate articles over time, and the inventory marks each one to keep, merge or retire before anything moves.
 
-## What you get
+## The site and its redirects {#what-you-get}
 
 Search continuity is the reason this page exists, so most of the deliverables are about keeping every existing link alive:
 
@@ -73,7 +72,7 @@ Search continuity is the reason this page exists, so most of the deliverables ar
 
 Before cutover, you get the full redirect map as a spreadsheet you can check line by line: the old URL, the new URL, and the reason for every mapping that is not a straight match.
 
-## How it runs
+## Testing the move {#how-it-runs}
 
 1. **Scoping.** We pull the article list from the API, count articles per locale, and send a fixed quote.
 2. **Inventory and URL audit.** We record every URL, what links to it and which pages earn search traffic, using your analytics or Search Console data if you share it.
@@ -91,6 +90,6 @@ Help center migrations use the same page-count tiers as every migration, with tr
 
 What moves the price: the number of locales; customized Guide themes whose markup leaked into article bodies; articles that embed videos or files hosted in Zendesk; and how much of the help center we agree to restructure rather than move as it is. A help center with clean articles in a single language sits at the easy end. The quote itemizes locales and restructuring, so you can see what each choice costs.
 
-Prices are in US dollars; the euro figures are approximate conversions for reference. If the move is also a chance to fix what customers keep asking about, pair it with [support-ticket mining](/services/support-ticket-knowledge-base) so the new site launches with the missing articles already written.
+We quote in US dollars. The euro figures are estimates. If the move is also a chance to fix what customers keep asking about, pair it with [support-ticket mining](/services/support-ticket-knowledge-base) so the new site launches with the missing articles already written.
 
 </ServicePage>

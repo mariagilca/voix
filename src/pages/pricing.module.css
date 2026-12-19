@@ -1,11 +1,3 @@
-/**
- * Pricing page — layout only.
- *
- * This file arranges kit components on the pricing page. It does not restyle
- * them: no button, card, heading or eyebrow rules live here, and every value
- * is a token from src/css/custom.css so light and dark both come for free.
- */
-
 /* ------------------------------------------------------------- the tiers -- */
 
 /* Not the kit Grid: the migration project needs more width than the two
